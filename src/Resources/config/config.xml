@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Einstellungen je Verkaufskanal. Bearbeitet werden sie auf der Seite Einstellungen →
+    Urlaubseinstellung (Tabs „Versand &amp; Annahmeschluss“ und „Anzeige“).
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+    <card>
+        <title lang="de-DE">Versand &amp; Annahmeschluss</title>
+        <title lang="en-GB">Shipping &amp; cut-off time</title>
+        <name>shipping</name>
+
+        <input-field type="multi-select">
+            <name>shippingWeekdays</name>
+            <label lang="de-DE">Versandtage</label>
+            <label lang="en-GB">Shipping days</label>
+            <options>
+                <option><id>1</id><name lang="de-DE">Montag</name><name lang="en-GB">Monday</name></option>
+                <option><id>2</id><name lang="de-DE">Dienstag</name><name lang="en-GB">Tuesday</name></option>
+                <option><id>3</id><name lang="de-DE">Mittwoch</name><name lang="en-GB">Wednesday</name></option>
+                <option><id>4</id><name lang="de-DE">Donnerstag</name><name lang="en-GB">Thursday</name></option>
+                <option><id>5</id><name lang="de-DE">Freitag</name><name lang="en-GB">Friday</name></option>
+                <option><id>6</id><name lang="de-DE">Samstag</name><name lang="en-GB">Saturday</name></option>
+                <option><id>7</id><name lang="de-DE">Sonntag</name><name lang="en-GB">Sunday</name></option>
+            </options>
+            <defaultValue>["1","2","3","4","5"]</defaultValue>
+        </input-field>
+
+        <input-field type="text">
+            <name>cutoffMonday</name>
+            <label lang="de-DE">Annahmeschluss Montag</label>
+            <label lang="en-GB">Cut-off time Monday</label>
+            <placeholder>14:00</placeholder>
+            <defaultValue>14:00</defaultValue>
+        </input-field>
+
+        <input-field type="text">
+            <name>cutoffTuesday</name>
+            <label lang="de-DE">Annahmeschluss Dienstag</label>
+            <label lang="en-GB">Cut-off time Tuesday</label>
+            <placeholder>14:00</placeholder>
+            <defaultValue>14:00</defaultValue>
+        </input-field>
+
+        <input-field type="text">
+            <name>cutoffWednesday</name>
+            <label lang="de-DE">Annahmeschluss Mittwoch</label>
+            <label lang="en-GB">Cut-off time Wednesday</label>
+            <placeholder>14:00</placeholder>
+            <defaultValue>14:00</defaultValue>
+        </input-field>
+
+        <input-field type="text">
+            <name>cutoffThursday</name>
+            <label lang="de-DE">Annahmeschluss Donnerstag</label>
+            <label lang="en-GB">Cut-off time Thursday</label>
+            <placeholder>14:00</placeholder>
+            <defaultValue>14:00</defaultValue>
+        </input-field>
+
+        <input-field type="text">
+            <name>cutoffFriday</name>
+            <label lang="de-DE">Annahmeschluss Freitag</label>
+            <label lang="en-GB">Cut-off time Friday</label>
+            <placeholder>14:00</placeholder>
+            <defaultValue>14:00</defaultValue>
+        </input-field>
+
+        <input-field type="text">
+            <name>cutoffSaturday</name>
+            <label lang="de-DE">Annahmeschluss Samstag</label>
+            <label lang="en-GB">Cut-off time Saturday</label>
+            <placeholder>14:00</placeholder>
+        </input-field>
+
+        <input-field type="text">
+            <name>cutoffSunday</name>
+            <label lang="de-DE">Annahmeschluss Sonntag</label>
+            <label lang="en-GB">Cut-off time Sunday</label>
+            <placeholder>14:00</placeholder>
+        </input-field>
+
+        <input-field type="int">
+            <name>handlingMin</name>
+            <label lang="de-DE">Standard-Bearbeitungszeit min. (Versandtage)</label>
+            <label lang="en-GB">Default handling time min. (shipping days)</label>
+            <helpText lang="de-DE">Für Produkte ohne eigene Lieferzeit. Die Lieferzeit der Versandart wird nicht genutzt.</helpText>
+            <helpText lang="en-GB">For products without their own delivery time. The shipping method's delivery time is not used.</helpText>
+            <min>0</min>
+            <defaultValue>1</defaultValue>
+        </input-field>
+
+        <input-field type="int">
+            <name>handlingMax</name>
+            <label lang="de-DE">Standard-Bearbeitungszeit max. (Versandtage)</label>
+            <label lang="en-GB">Default handling time max. (shipping days)</label>
+            <min>0</min>
+            <defaultValue>2</defaultValue>
+        </input-field>
+
+        <component name="sw-entity-single-select">
+            <name>warehouseCountryId</name>
+            <entity>country</entity>
+            <label lang="de-DE">Land des Versandlagers</label>
+            <label lang="en-GB">Warehouse country</label>
+        </component>
+
+        <component name="sw-entity-single-select">
+            <name>warehouseStateId</name>
+            <entity>country_state</entity>
+            <label lang="de-DE">Bundesland des Versandlagers</label>
+            <label lang="en-GB">Warehouse federal state</label>
+            <helpText lang="de-DE">Feiertage dieses Bundeslands sind keine Versandtage.</helpText>
+            <helpText lang="en-GB">Public holidays of this state are not shipping days.</helpText>
+        </component>
+
+        <input-field type="text">
+            <name>timezone</name>
+            <label lang="de-DE">Zeitzone</label>
+            <label lang="en-GB">Time zone</label>
+            <defaultValue>Europe/Berlin</defaultValue>
+        </input-field>
+    </card>
+
+    <card>
+        <title lang="de-DE">Anzeige</title>
+        <title lang="en-GB">Display</title>
+        <name>display</name>
+
+        <input-field type="bool">
+            <name>showProductPage</name>
+            <label lang="de-DE">Liefertermin auf der Produktseite</label>
+            <label lang="en-GB">Delivery date on the product page</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>showListing</name>
+            <label lang="de-DE">Liefertermin im Listing</label>
+            <label lang="en-GB">Delivery date in listings</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>showCart</name>
+            <label lang="de-DE">Liefertermin im Warenkorb und Offcanvas</label>
+            <label lang="en-GB">Delivery date in cart and off-canvas</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>showCheckout</name>
+            <label lang="de-DE">Liefertermin auf der Bestellprüfung</label>
+            <label lang="en-GB">Delivery date on the confirm page</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>showFinish</name>
+            <label lang="de-DE">Liefertermin auf der Bestellabschlussseite</label>
+            <label lang="en-GB">Delivery date on the finish page</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>showCountdown</name>
+            <label lang="de-DE">Countdown bis zum Annahmeschluss</label>
+            <label lang="en-GB">Countdown to the cut-off time</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>noticeAboveHeader</name>
+            <label lang="de-DE">Urlaubshinweis über dem Header</label>
+            <label lang="en-GB">Vacation notice above the header</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>noticeBelowHeader</name>
+            <label lang="de-DE">Urlaubshinweis unter dem Header</label>
+            <label lang="en-GB">Vacation notice below the header</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>noticeBuyBox</name>
+            <label lang="de-DE">Urlaubshinweis in der Kaufbox</label>
+            <label lang="en-GB">Vacation notice in the buy box</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>noticeCart</name>
+            <label lang="de-DE">Urlaubshinweis im Warenkorb</label>
+            <label lang="en-GB">Vacation notice in the cart</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>noticeCheckout</name>
+            <label lang="de-DE">Urlaubshinweis im Checkout</label>
+            <label lang="en-GB">Vacation notice in the checkout</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>wishDateEnabled</name>
+            <label lang="de-DE">Wunschliefertermin anbieten</label>
+            <label lang="en-GB">Offer a preferred delivery date</label>
+            <helpText lang="de-DE">In Warenkorb und Checkout. Bei DHL-Versandarten mit Pickware-Wunschtag gilt das Pickware-Formular.</helpText>
+            <helpText lang="en-GB">In cart and checkout. For DHL shipping methods with Pickware preferred day the Pickware form is used.</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>wishDateRequired</name>
+            <label lang="de-DE">Wunschliefertermin ist Pflicht</label>
+            <label lang="en-GB">Preferred delivery date is required</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="int">
+            <name>wishDateDays</name>
+            <label lang="de-DE">Auswählbare Tage für den Wunschtermin</label>
+            <label lang="en-GB">Selectable days for the preferred date</label>
+            <min>1</min>
+            <defaultValue>14</defaultValue>
+        </input-field>
+    </card>
+</config>

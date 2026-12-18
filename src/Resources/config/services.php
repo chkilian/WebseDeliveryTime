@@ -1,0 +1,45 @@
+<?php declare(strict_types=1);
+
+use Doctrine\DBAL\Connection;
+use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use Webse\DeliveryTime\Calculation\DeliveryDateCalculator;
+use Webse\DeliveryTime\Calendar\HolidayCalendar;
+use Webse\DeliveryTime\Controller\DeliveryTimeAdminController;
+use Webse\DeliveryTime\Entity\HolidayDefinition;
+use Webse\DeliveryTime\Entity\TransitDefinition;
+use Webse\DeliveryTime\Entity\VacationDefinition;
+use Webse\DeliveryTime\Entity\VacationTranslationDefinition;
+use Webse\DeliveryTime\Extension\CountryExtension;
+use Webse\DeliveryTime\Service\HolidayService;
+
+use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
+
+return static function (ContainerConfigurator $configurator): void {
+    $services = $configurator->services();
+    $services->defaults()->autowire(false)->autoconfigure(false)->private();
+
+    // Entitäten
+    foreach ([
+        VacationDefinition::class => 'webse_delivery_vacation',
+        VacationTranslationDefinition::class => 'webse_delivery_vacation_translation',
+        TransitDefinition::class => 'webse_delivery_transit',
+        HolidayDefinition::class => 'webse_delivery_holiday',
+    ] as $class => $entity) {
+        $services->set($class)->tag('shopware.entity.definition', ['entity' => $entity]);
+    }
+
+    $services->set(CountryExtension::class)->tag('shopware.entity.extension');
+
+    // Rechnen
+    $services->set(HolidayCalendar::class);
+    $services->set(DeliveryDateCalculator::class);
+    $services->set(HolidayService::class)
+        ->args([service(Connection::class), service(HolidayCalendar::class)]);
+
+    // Admin-API
+    $services->set(DeliveryTimeAdminController::class)
+        ->public()
+        ->args([service(HolidayService::class), service(HolidayCalendar::class)])
+        ->call('setContainer', [service('service_container')])
+        ->tag('controller.service_arguments');
+};

@@ -1,0 +1,118 @@
+<?php declare(strict_types=1);
+
+namespace Webse\DeliveryTime;
+
+use Doctrine\DBAL\Connection;
+use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
+use Shopware\Core\Framework\Plugin;
+use Shopware\Core\Framework\Plugin\Context\InstallContext;
+use Shopware\Core\Framework\Plugin\Context\UninstallContext;
+use Shopware\Core\Framework\Plugin\Context\UpdateContext;
+use Shopware\Core\Framework\Uuid\Uuid;
+use Shopware\Core\System\CustomField\CustomFieldTypes;
+
+class WebseDeliveryTime extends Plugin
+{
+    public const CONFIG_DOMAIN = 'WebseDeliveryTime.config.';
+
+    public const FIELD_CUSTOM_ACTIVE = 'webse_delivery_custom_active';
+    public const FIELD_CUSTOM_TEXT = 'webse_delivery_custom_text';
+
+    private const CUSTOM_FIELD_SET = 'webse_delivery_time';
+
+    private const TABLES = [
+        'webse_delivery_vacation_translation',
+        'webse_delivery_vacation',
+        'webse_delivery_transit',
+        'webse_delivery_holiday',
+    ];
+
+    public function install(InstallContext $installContext): void
+    {
+        parent::install($installContext);
+        $this->upsertCustomFields($installContext->getContext());
+    }
+
+    public function update(UpdateContext $updateContext): void
+    {
+        parent::update($updateContext);
+        $this->upsertCustomFields($updateContext->getContext());
+    }
+
+    public function uninstall(UninstallContext $uninstallContext): void
+    {
+        parent::uninstall($uninstallContext);
+
+        if ($uninstallContext->keepUserData()) {
+            return;
+        }
+
+        $connection = $this->container->get(Connection::class);
+        \assert($connection instanceof Connection);
+
+        foreach (self::TABLES as $table) {
+            $connection->executeStatement('DROP TABLE IF EXISTS `' . $table . '`');
+        }
+
+        $connection->executeStatement(
+            'DELETE FROM `custom_field_set` WHERE `name` = :name',
+            ['name' => self::CUSTOM_FIELD_SET],
+        );
+        $connection->executeStatement(
+            'DELETE FROM `system_config` WHERE `configuration_key` LIKE :prefix',
+            ['prefix' => self::CONFIG_DOMAIN . '%'],
+        );
+    }
+
+    /**
+     * Zusatzfelder am Produkt: „Individuelle Lieferzeit“ (Checkbox) und der Text dazu (je Sprache).
+     * Feste IDs, damit Installation und Update dieselben Datensätze schreiben.
+     */
+    private function upsertCustomFields(Context $context): void
+    {
+        $repository = $this->container->get('custom_field_set.repository');
+        \assert($repository instanceof EntityRepository);
+
+        $setId = Uuid::fromStringToHex('webse-delivery-time.set');
+
+        $repository->upsert([[
+            'id' => $setId,
+            'name' => self::CUSTOM_FIELD_SET,
+            'config' => [
+                'label' => ['de-DE' => 'Lieferzeit & Urlaub', 'en-GB' => 'Delivery time & vacation'],
+                'translated' => true,
+            ],
+            'relations' => [[
+                'id' => Uuid::fromStringToHex('webse-delivery-time.set.product'),
+                'entityName' => 'product',
+            ]],
+            'customFields' => [
+                [
+                    'id' => Uuid::fromStringToHex('webse-delivery-time.field.active'),
+                    'name' => self::FIELD_CUSTOM_ACTIVE,
+                    'type' => CustomFieldTypes::BOOL,
+                    'config' => [
+                        'type' => 'switch',
+                        'componentName' => 'sw-field',
+                        'customFieldType' => 'switch',
+                        'customFieldPosition' => 1,
+                        'label' => ['de-DE' => 'Individuelle Lieferzeit', 'en-GB' => 'Individual delivery time'],
+                    ],
+                ],
+                [
+                    'id' => Uuid::fromStringToHex('webse-delivery-time.field.text'),
+                    'name' => self::FIELD_CUSTOM_TEXT,
+                    'type' => CustomFieldTypes::TEXT,
+                    'config' => [
+                        'type' => 'text',
+                        'componentName' => 'sw-field',
+                        'customFieldType' => 'text',
+                        'customFieldPosition' => 2,
+                        'label' => ['de-DE' => 'Text der individuellen Lieferzeit', 'en-GB' => 'Individual delivery time text'],
+                    ],
+                ],
+            ],
+        ]], $context);
+    }
+}

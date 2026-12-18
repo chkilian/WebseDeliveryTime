@@ -1,0 +1,50 @@
+{
+  "name": "webse/delivery-time",
+  "version": "0.1.0",
+  "type": "shopware-platform-plugin",
+  "description": "Concrete delivery dates from Shopware delivery times: vacation, weekends, public holidays per federal state, transit time per country and shipping method, order cut-off time.",
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "Christian Kilian | Shopware Freelancer",
+      "homepage": "https://kilian-shopware-freelancer.com",
+      "role": "Developer"
+    }
+  ],
+  "require": {
+    "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+    "shopware/core": "~6.7.0",
+    "shopware/administration": "~6.7.0"
+  },
+  "extra": {
+    "shopware-plugin-class": "Webse\\DeliveryTime\\WebseDeliveryTime",
+    "plugin-icon": "app-icon.jpg",
+    "copyright": "(c) by Christian Kilian | Shopware Freelancer",
+    "label": {
+      "de-DE": "Lieferzeit & Urlaub",
+      "en-GB": "Delivery Time & Vacation"
+    },
+    "description": {
+      "de-DE": "Rechnet aus den Shopware-Lieferzeiten ein konkretes Lieferdatum: Urlaub je Verkaufskanal, Wochenenden, Feiertage je Bundesland, Transportzeit je Land und Versandart, Bestell-Annahmeschluss. Die Shopware-Lieferzeiten bleiben unverändert.",
+      "en-GB": "Turns Shopware delivery times into concrete delivery dates: vacation per sales channel, weekends, public holidays per federal state, transit time per country and shipping method, order cut-off time. Shopware delivery times stay unchanged."
+    },
+    "manufacturerLink": {
+      "de-DE": "https://kilian-shopware-freelancer.com/",
+      "en-GB": "https://kilian-shopware-freelancer.com/"
+    },
+    "supportLink": {
+      "de-DE": "https://kilian-shopware-freelancer.com/kontakt",
+      "en-GB": "https://kilian-shopware-freelancer.com/kontakt"
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "Webse\\DeliveryTime\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Webse\\DeliveryTime\\Tests\\": "tests/"
+    }
+  }
+}
