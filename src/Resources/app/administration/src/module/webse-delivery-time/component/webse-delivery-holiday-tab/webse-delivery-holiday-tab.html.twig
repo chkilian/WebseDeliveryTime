@@ -1,0 +1,156 @@
+{% block webse_delivery_holiday_tab %}
+<div class="webse-delivery-holiday-tab">
+    <mt-card
+        position-identifier="webse-delivery-holiday"
+        :title="$t('webse-delivery-time.holiday.title')"
+        :is-loading="isLoading"
+    >
+        <template #toolbar>
+            <mt-button
+                variant="secondary"
+                size="small"
+                :disabled="!canEdit || !countryId"
+                @click="onAdd"
+            >
+                {{ $t('webse-delivery-time.holiday.add') }}
+            </mt-button>
+        </template>
+
+        <p class="webse-delivery-time-settings__help">
+            {{ $t('webse-delivery-time.holiday.help') }}
+        </p>
+
+        <sw-container
+            columns="1fr 1fr 140px"
+            gap="0 24px"
+        >
+            <sw-entity-single-select
+                :value="countryId"
+                entity="country"
+                :label="$t('webse-delivery-time.holiday.country')"
+                @update:value="onChangeCountry"
+            />
+            <sw-entity-single-select
+                v-model:value="stateId"
+                entity="country_state"
+                :criteria="stateCriteria"
+                :disabled="!countryId"
+                :label="$t('webse-delivery-time.holiday.state')"
+                :placeholder="$t('webse-delivery-time.holiday.stateNone')"
+                show-clearable-button
+                @update:value="load"
+            />
+            <mt-number-field
+                v-model="year"
+                number-type="int"
+                :min="2000"
+                :max="2100"
+                :label="$t('webse-delivery-time.holiday.year')"
+                @update:model-value="load"
+            />
+        </sw-container>
+
+        <mt-banner
+            v-if="!supported"
+            variant="info"
+        >
+            {{ $t('webse-delivery-time.holiday.notSupported') }}
+        </mt-banner>
+
+        <table
+            v-if="holidays.length > 0"
+            class="webse-delivery-table"
+        >
+            <thead>
+                <tr>
+                    <th>{{ $t('webse-delivery-time.holiday.date') }}</th>
+                    <th>{{ $t('webse-delivery-time.holiday.name') }}</th>
+                    <th>{{ $t('webse-delivery-time.holiday.source') }}</th>
+                    <th>{{ $t('webse-delivery-time.holiday.applies') }}</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr
+                    v-for="holiday in holidays"
+                    :key="holiday.date"
+                    :class="{ 'is--muted': holiday.excluded }"
+                >
+                    <td>{{ weekday(holiday.date) }}, {{ formatDate(holiday.date) }}</td>
+                    <td>{{ holiday.name }}</td>
+                    <td>
+                        <mt-badge :variant="holiday.source === 'custom' ? 'info' : 'neutral'">
+                            {{ $t('webse-delivery-time.holiday.source_' + holiday.source) }}
+                        </mt-badge>
+                    </td>
+                    <td class="is--switch">
+                        <mt-switch
+                            v-if="holiday.source === 'computed'"
+                            :model-value="!holiday.excluded"
+                            :disabled="!canEdit"
+                            @update:model-value="onToggleExcluded(holiday)"
+                        />
+                    </td>
+                    <td>
+                        <mt-button
+                            v-if="holiday.source === 'custom'"
+                            variant="secondary"
+                            size="small"
+                            :disabled="!canEdit"
+                            @click="onDeleteCustom(holiday)"
+                        >
+                            {{ $t('global.default.delete') }}
+                        </mt-button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </mt-card>
+
+    <sw-modal
+        v-if="draft"
+        :title="$t('webse-delivery-time.holiday.add')"
+        variant="small"
+        @modal-close="draft = null"
+    >
+        <mt-datepicker
+            v-model="draft.date"
+            date-type="date"
+            required
+            :label="$t('webse-delivery-time.holiday.date')"
+        />
+        <mt-text-field
+            v-model="draft.name"
+            required
+            :label="$t('webse-delivery-time.holiday.name')"
+        />
+        <sw-entity-single-select
+            v-model:value="draft.countryStateId"
+            entity="country_state"
+            :criteria="stateCriteria"
+            :label="$t('webse-delivery-time.holiday.state')"
+            :placeholder="$t('webse-delivery-time.holiday.stateNone')"
+            show-clearable-button
+        />
+        <mt-switch
+            v-model="draft.recurring"
+            :label="$t('webse-delivery-time.holiday.recurring')"
+        />
+        <template #modal-footer>
+            <mt-button
+                variant="secondary"
+                @click="draft = null"
+            >
+                {{ $t('global.default.cancel') }}
+            </mt-button>
+            <mt-button
+                variant="primary"
+                :disabled="!draft.date || !draft.name"
+                @click="onSaveDraft"
+            >
+                {{ $t('global.default.apply') }}
+            </mt-button>
+        </template>
+    </sw-modal>
+</div>
+{% endblock %}

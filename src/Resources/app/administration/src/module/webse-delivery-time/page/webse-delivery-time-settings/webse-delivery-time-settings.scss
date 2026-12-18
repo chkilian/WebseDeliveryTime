@@ -1,0 +1,46 @@
+.webse-delivery-time-settings {
+    &__help {
+        color: var(--color-text-secondary-default, #52667a);
+        font-size: var(--font-size-xs, 14px);
+        margin-top: 8px;
+    }
+
+    &__tabs {
+        margin-bottom: 24px;
+    }
+
+    .webse-delivery-table {
+        width: 100%;
+        border-collapse: collapse;
+
+        th,
+        td {
+            padding: 6px 8px;
+            text-align: left;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--color-border-primary-default, #d1d9e0);
+        }
+
+        th {
+            font-weight: 600;
+            font-size: var(--font-size-xs, 14px);
+        }
+
+        td.is--number {
+            width: 110px;
+        }
+
+        td.is--switch {
+            width: 120px;
+        }
+
+        .mt-field,
+        .sw-field {
+            margin-bottom: 0;
+        }
+
+        tr.is--muted td {
+            color: var(--color-text-secondary-default, #52667a);
+        }
+    }
+}

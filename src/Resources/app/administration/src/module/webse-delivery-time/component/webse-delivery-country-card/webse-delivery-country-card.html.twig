@@ -1,0 +1,55 @@
+{% block webse_delivery_country_card %}
+<mt-card
+    class="webse-delivery-country-card"
+    position-identifier="webse-delivery-country-card"
+    :title="$t('webse-delivery-time.countryCard.title')"
+>
+    <p class="webse-delivery-country-card__help">
+        {{ $t('webse-delivery-time.countryCard.help') }}
+    </p>
+
+    <mt-banner
+        v-if="!transits"
+        variant="info"
+    >
+        {{ $t('webse-delivery-time.countryCard.saveFirst') }}
+    </mt-banner>
+
+    <sw-container
+        v-else
+        columns="1fr 1fr 1fr"
+        gap="0 24px"
+    >
+        <mt-number-field
+            :model-value="minDays"
+            number-type="int"
+            :min="0"
+            :disabled="disabled"
+            :label="$t('webse-delivery-time.transit.minDays')"
+            @update:model-value="update('minDays', $event)"
+        />
+        <mt-number-field
+            :model-value="maxDays"
+            number-type="int"
+            :min="0"
+            :disabled="disabled"
+            :label="$t('webse-delivery-time.transit.maxDays')"
+            @update:model-value="update('maxDays', $event)"
+        />
+        <mt-switch
+            :model-value="saturdayDelivery"
+            :disabled="disabled"
+            :label="$t('webse-delivery-time.transit.saturday')"
+            bordered
+            @update:model-value="update('saturdayDelivery', $event)"
+        />
+    </sw-container>
+
+    <p class="webse-delivery-country-card__help">
+        <span v-if="deviationCount > 0">{{ $t('webse-delivery-time.countryCard.deviations', { count: deviationCount }) }}</span>
+        <router-link :to="{ name: 'webse.delivery.time.index' }">
+            {{ $t('webse-delivery-time.countryCard.openSettings') }}
+        </router-link>
+    </p>
+</mt-card>
+{% endblock %}

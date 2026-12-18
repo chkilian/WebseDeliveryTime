@@ -1,0 +1,180 @@
+{% block webse_delivery_transit_tab %}
+<div class="webse-delivery-transit-tab">
+    {% block webse_delivery_transit_countries %}
+    <mt-card
+        position-identifier="webse-delivery-transit"
+        :title="$t('webse-delivery-time.transit.title')"
+        :is-loading="isLoading"
+    >
+        <p class="webse-delivery-time-settings__help">
+            {{ $t('webse-delivery-time.transit.help') }}
+        </p>
+
+        <sw-container
+            columns="1fr auto"
+            gap="0 24px"
+            align="center"
+        >
+            <mt-text-field
+                v-model="search"
+                :placeholder="$t('webse-delivery-time.transit.search')"
+            />
+            <mt-switch
+                v-model="showInactive"
+                :label="$t('webse-delivery-time.transit.showInactive')"
+            />
+        </sw-container>
+
+        <p class="webse-delivery-time-settings__help">
+            {{ $t('webse-delivery-time.transit.configured', { count: configuredCount, total: rows.length }) }}
+        </p>
+
+        <table class="webse-delivery-table">
+            <thead>
+                <tr>
+                    <th>{{ $t('webse-delivery-time.transit.country') }}</th>
+                    <th>{{ $t('webse-delivery-time.transit.minDays') }}</th>
+                    <th>{{ $t('webse-delivery-time.transit.maxDays') }}</th>
+                    <th>{{ $t('webse-delivery-time.transit.saturday') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr
+                    v-for="row in visibleRows"
+                    :key="row.country.id"
+                    :class="{ 'is--muted': !row.country.active }"
+                >
+                    <td>
+                        <router-link :to="{ name: 'sw.settings.country.detail', params: { id: row.country.id } }">
+                            {{ row.country.translated?.name || row.country.name }}
+                        </router-link>
+                        <span v-if="row.country.iso"> ({{ row.country.iso }})</span>
+                    </td>
+                    <td class="is--number">
+                        <mt-number-field
+                            v-model="row.transit.minDays"
+                            number-type="int"
+                            :min="0"
+                            :disabled="!canEdit"
+                            size="small"
+                        />
+                    </td>
+                    <td class="is--number">
+                        <mt-number-field
+                            v-model="row.transit.maxDays"
+                            number-type="int"
+                            :min="0"
+                            :disabled="!canEdit"
+                            size="small"
+                        />
+                    </td>
+                    <td class="is--switch">
+                        <mt-switch
+                            v-model="row.transit.saturdayDelivery"
+                            :disabled="!canEdit"
+                        />
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </mt-card>
+    {% endblock %}
+
+    {% block webse_delivery_transit_deviations %}
+    <mt-card
+        position-identifier="webse-delivery-transit-deviations"
+        :title="$t('webse-delivery-time.transit.deviationsTitle')"
+        :is-loading="isLoading"
+    >
+        <template #toolbar>
+            <mt-button
+                variant="secondary"
+                size="small"
+                :disabled="!canEdit"
+                @click="onAddDeviation"
+            >
+                {{ $t('webse-delivery-time.transit.addDeviation') }}
+            </mt-button>
+        </template>
+
+        <p class="webse-delivery-time-settings__help">
+            {{ $t('webse-delivery-time.transit.deviationsHelp') }}
+        </p>
+
+        <table
+            v-if="deviations.length > 0"
+            class="webse-delivery-table"
+        >
+            <thead>
+                <tr>
+                    <th>{{ $t('webse-delivery-time.transit.country') }}</th>
+                    <th>{{ $t('webse-delivery-time.transit.shippingMethod') }}</th>
+                    <th>{{ $t('webse-delivery-time.transit.minDays') }}</th>
+                    <th>{{ $t('webse-delivery-time.transit.maxDays') }}</th>
+                    <th>{{ $t('webse-delivery-time.transit.saturday') }}</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr
+                    v-for="(deviation, index) in deviations"
+                    :key="deviation.id"
+                >
+                    <td>
+                        <sw-entity-single-select
+                            v-model:value="deviation.countryId"
+                            entity="country"
+                            :disabled="!canEdit"
+                            size="small"
+                        />
+                    </td>
+                    <td>
+                        <sw-entity-single-select
+                            v-model:value="deviation.shippingMethodId"
+                            entity="shipping_method"
+                            :criteria="shippingMethodCriteria"
+                            :disabled="!canEdit"
+                            size="small"
+                        />
+                    </td>
+                    <td class="is--number">
+                        <mt-number-field
+                            v-model="deviation.minDays"
+                            number-type="int"
+                            :min="0"
+                            :disabled="!canEdit"
+                            size="small"
+                        />
+                    </td>
+                    <td class="is--number">
+                        <mt-number-field
+                            v-model="deviation.maxDays"
+                            number-type="int"
+                            :min="0"
+                            :disabled="!canEdit"
+                            size="small"
+                        />
+                    </td>
+                    <td class="is--switch">
+                        <mt-switch
+                            v-model="deviation.saturdayDelivery"
+                            :disabled="!canEdit"
+                        />
+                    </td>
+                    <td>
+                        <mt-button
+                            variant="secondary"
+                            size="small"
+                            :disabled="!canEdit"
+                            @click="onRemoveDeviation(index)"
+                        >
+                            {{ $t('global.default.delete') }}
+                        </mt-button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </mt-card>
+    {% endblock %}
+</div>
+{% endblock %}

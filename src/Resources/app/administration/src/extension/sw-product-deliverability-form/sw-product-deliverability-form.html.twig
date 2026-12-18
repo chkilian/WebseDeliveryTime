@@ -1,0 +1,13 @@
+{% block sw_product_deliverability_form_max_purchase_field %}
+{% parent %}
+
+{% block webse_delivery_product_fields %}
+<webse-delivery-product-fields
+    v-if="showModeSetting"
+    class="webse-delivery-product-fields"
+    :product="product"
+    :parent-product="parentProduct"
+    :disabled="!allowEdit"
+/>
+{% endblock %}
+{% endblock %}

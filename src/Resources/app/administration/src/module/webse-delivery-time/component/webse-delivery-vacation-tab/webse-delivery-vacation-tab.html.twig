@@ -1,0 +1,162 @@
+{% block webse_delivery_vacation_tab %}
+<div class="webse-delivery-vacation-tab">
+    <mt-card
+        position-identifier="webse-delivery-vacation"
+        :title="$t('webse-delivery-time.vacation.title')"
+        :is-loading="isLoading"
+    >
+        <template #toolbar>
+            <mt-button
+                variant="secondary"
+                size="small"
+                :disabled="!canEdit"
+                @click="onAdd"
+            >
+                {{ $t('webse-delivery-time.vacation.add') }}
+            </mt-button>
+        </template>
+
+        <p class="webse-delivery-time-settings__help">
+            {{ salesChannelId ? $t('webse-delivery-time.vacation.helpSalesChannel') : $t('webse-delivery-time.vacation.helpAll') }}
+        </p>
+
+        <sw-data-grid
+            v-if="vacations.length > 0"
+            :data-source="vacations"
+            :columns="columns"
+            :show-selection="false"
+            :allow-inline-edit="false"
+            :compact-mode="true"
+            :plain-appearance="true"
+        >
+            <template #column-name="{ item }">
+                <a @click="onEdit(item)">{{ item.translated?.name || item.name || $t('webse-delivery-time.vacation.unnamed') }}</a>
+            </template>
+            <template #column-dateFrom="{ item }">{{ formatDate(item.dateFrom) }}</template>
+            <template #column-dateTo="{ item }">{{ formatDate(item.dateTo) }}</template>
+            <template #column-lastShippingDate="{ item }">{{ formatDate(item.lastShippingDate) }}</template>
+            <template #column-noticeFrom="{ item }">{{ formatDate(item.noticeFrom) }}</template>
+            <template #column-active="{ item }">
+                <mt-badge :variant="item.active ? 'positive' : 'neutral'">
+                    {{ item.active ? $t('webse-delivery-time.general.yes') : $t('webse-delivery-time.general.no') }}
+                </mt-badge>
+            </template>
+            <template #actions="{ item }">
+                <sw-context-menu-item @click="onEdit(item)">
+                    {{ $t('global.default.edit') }}
+                </sw-context-menu-item>
+                <sw-context-menu-item
+                    variant="danger"
+                    :disabled="!canEdit"
+                    @click="deleteCandidate = item"
+                >
+                    {{ $t('global.default.delete') }}
+                </sw-context-menu-item>
+            </template>
+        </sw-data-grid>
+
+        <p
+            v-else-if="!isLoading"
+            class="webse-delivery-time-settings__help"
+        >
+            {{ $t('webse-delivery-time.vacation.empty') }}
+        </p>
+    </mt-card>
+
+    {% block webse_delivery_vacation_modal %}
+    <sw-modal
+        v-if="draft"
+        :title="draft._isNew ? $t('webse-delivery-time.vacation.add') : $t('webse-delivery-time.vacation.edit')"
+        :is-loading="isLoading"
+        @modal-close="draft = null"
+    >
+        <mt-text-field
+            v-model="draft.name"
+            :label="$t('webse-delivery-time.vacation.name')"
+            :placeholder="$t('webse-delivery-time.vacation.namePlaceholder')"
+        />
+
+        <sw-container
+            columns="1fr 1fr"
+            gap="0 24px"
+        >
+            <mt-datepicker
+                v-model="draft.dateFrom"
+                date-type="date"
+                required
+                :label="$t('webse-delivery-time.vacation.dateFrom')"
+            />
+            <mt-datepicker
+                v-model="draft.dateTo"
+                date-type="date"
+                required
+                :label="$t('webse-delivery-time.vacation.dateTo')"
+            />
+            <mt-datepicker
+                v-model="draft.lastShippingDate"
+                date-type="date"
+                :label="$t('webse-delivery-time.vacation.lastShippingDate')"
+                :help-text="$t('webse-delivery-time.vacation.lastShippingDateHelp')"
+            />
+            <mt-datepicker
+                v-model="draft.noticeFrom"
+                date-type="date"
+                :label="$t('webse-delivery-time.vacation.noticeFrom')"
+                :help-text="$t('webse-delivery-time.vacation.noticeFromHelp')"
+            />
+        </sw-container>
+
+        <mt-textarea
+            v-model="draft.noticeText"
+            :label="$t('webse-delivery-time.vacation.noticeText')"
+            :placeholder="$t('webse-delivery-time.vacation.noticeTextPlaceholder')"
+            :help-text="$t('webse-delivery-time.vacation.placeholderHelp')"
+        />
+
+        <mt-textarea
+            v-model="draft.productNote"
+            :label="$t('webse-delivery-time.vacation.productNote')"
+            :placeholder="$t('webse-delivery-time.vacation.productNotePlaceholder')"
+            :help-text="$t('webse-delivery-time.vacation.placeholderHelp')"
+        />
+
+        <mt-switch
+            v-model="draft.active"
+            :label="$t('webse-delivery-time.vacation.active')"
+        />
+
+        <mt-banner
+            v-if="draft.dateFrom && draft.dateTo && !draftValid"
+            variant="critical"
+        >
+            {{ $t('webse-delivery-time.vacation.invalidRange') }}
+        </mt-banner>
+
+        <template #modal-footer>
+            <mt-button
+                variant="secondary"
+                @click="draft = null"
+            >
+                {{ $t('global.default.cancel') }}
+            </mt-button>
+            <mt-button
+                variant="primary"
+                :disabled="!draftValid || !canEdit"
+                @click="onSaveDraft"
+            >
+                {{ $t('global.default.apply') }}
+            </mt-button>
+        </template>
+    </sw-modal>
+    {% endblock %}
+
+    <sw-confirm-modal
+        v-if="deleteCandidate"
+        type="delete"
+        :text="$t('webse-delivery-time.vacation.deleteConfirm')"
+        @confirm="onConfirmDelete"
+        @cancel="deleteCandidate = null"
+        @close="deleteCandidate = null"
+    />
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% block webse_delivery_order_info %}
+<div
+    v-if="hasContent"
+    class="webse-delivery-order-info"
+>
+    <mt-banner
+        v-if="wishDate || dhlPreferredDay"
+        variant="attention"
+        class="webse-delivery-order-info__wish"
+    >
+        <strong v-if="wishDate">
+            {{ $t('webse-delivery-time.order.wishDate') }}: {{ formatDate(wishDate) }}
+        </strong>
+        <strong v-if="dhlPreferredDay">
+            <br v-if="wishDate">
+            {{ $t('webse-delivery-time.order.dhlPreferredDay') }}: {{ formatDate(dhlPreferredDay) }}
+        </strong>
+    </mt-banner>
+
+    <dl
+        v-if="deliveryRange"
+        class="webse-delivery-order-info__dates"
+    >
+        <dt>{{ $t('webse-delivery-time.order.deliveryDate') }}</dt>
+        <dd>{{ deliveryRange }}</dd>
+    </dl>
+</div>
+{% endblock %}

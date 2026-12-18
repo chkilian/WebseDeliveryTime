@@ -1,0 +1,24 @@
+{% block sw_settings_shipping_detail_base_content_field_delivery_time %}
+<div class="webse-delivery-shipping-hint">
+    <mt-banner variant="info">
+        {{ $t('webse-delivery-time.shippingMethod.hint') }}
+        <router-link :to="{ name: 'webse.delivery.time.index' }">
+            {{ $t('webse-delivery-time.shippingMethod.link') }}
+        </router-link>
+    </mt-banner>
+
+    <sw-entity-single-select
+        v-model:value="shippingMethod.deliveryTimeId"
+        name="sw-field--shippingMethod-deliveryTimeId"
+        class="sw-settings-shipping-detail__delivery-time"
+        entity="delivery_time"
+        :disabled="!shippingMethod.isNew() || undefined"
+        :criteria="deliveryTimeCriteria"
+        :label="$t('sw-settings-shipping.detail.labelDeliveryTime')"
+        :placeholder="$t('sw-settings-shipping.detail.placeholderDeliveryTime')"
+        :help-text="$t('webse-delivery-time.shippingMethod.fieldHelp')"
+        :error="shippingMethodDeliveryTimeIdError"
+        required
+    />
+</div>
+{% endblock %}

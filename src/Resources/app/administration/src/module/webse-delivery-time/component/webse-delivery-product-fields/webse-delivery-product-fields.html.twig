@@ -1,0 +1,47 @@
+{% block webse_delivery_product_fields %}
+<div class="webse-delivery-product-fields">
+    <sw-inherit-wrapper
+        :value="ownActive"
+        :has-parent="hasParent"
+        :inherited-value="parentActive"
+        @update:value="setActive"
+    >
+        <template #content="props">
+            <mt-switch
+                :is-inheritance-field="props.isInheritField"
+                :is-inherited="props.isInherited"
+                :model-value="props.currentValue"
+                :disabled="disabled || props.isInherited"
+                :label="$t('webse-delivery-time.product.customActive')"
+                :help-text="$t('webse-delivery-time.product.customActiveHelp')"
+                bordered
+                @update:model-value="props.updateCurrentValue"
+                @inheritance-restore="props.restoreInheritance"
+                @inheritance-remove="props.removeInheritance"
+            />
+        </template>
+    </sw-inherit-wrapper>
+
+    <sw-inherit-wrapper
+        v-if="effectiveActive"
+        :value="ownText"
+        :has-parent="hasParent"
+        :inherited-value="parentText"
+        @update:value="setText"
+    >
+        <template #content="props">
+            <mt-textarea
+                :is-inheritance-field="props.isInheritField"
+                :is-inherited="props.isInherited"
+                :model-value="props.currentValue"
+                :disabled="disabled || props.isInherited"
+                :label="$t('webse-delivery-time.product.customText')"
+                :placeholder="$t('webse-delivery-time.product.customTextPlaceholder')"
+                @update:model-value="props.updateCurrentValue"
+                @inheritance-restore="props.restoreInheritance"
+                @inheritance-remove="props.removeInheritance"
+            />
+        </template>
+    </sw-inherit-wrapper>
+</div>
+{% endblock %}

@@ -1,0 +1,147 @@
+{% block webse_delivery_config_tab %}
+<div class="webse-delivery-config-tab">
+    <mt-banner
+        v-if="isChannel"
+        variant="info"
+    >
+        {{ $t('webse-delivery-time.config.channelHint') }}
+    </mt-banner>
+
+    {% block webse_delivery_config_tab_shipping %}
+    <template v-if="section === 'shipping'">
+        <mt-card
+            position-identifier="webse-delivery-config-shipping"
+            :title="$t('webse-delivery-time.config.shippingTitle')"
+            :is-loading="isLoading"
+        >
+            <sw-multi-select
+                v-model:value="values.shippingWeekdays"
+                :options="weekdayOptions"
+                value-property="value"
+                label-property="label"
+                :disabled="!canEdit"
+                :label="label('shippingWeekdays')"
+                :placeholder="placeholder('shippingWeekdays')"
+            />
+
+            <sw-container
+                columns="1fr 1fr"
+                gap="0 24px"
+            >
+                <mt-number-field
+                    v-model="values.handlingMin"
+                    number-type="int"
+                    :min="0"
+                    :disabled="!canEdit"
+                    :label="label('handlingMin')"
+                    :placeholder="placeholder('handlingMin')"
+                    :help-text="help('handlingMin')"
+                />
+                <mt-number-field
+                    v-model="values.handlingMax"
+                    number-type="int"
+                    :min="0"
+                    :disabled="!canEdit"
+                    :label="label('handlingMax')"
+                    :placeholder="placeholder('handlingMax')"
+                />
+                <sw-entity-single-select
+                    v-model:value="values.warehouseCountryId"
+                    entity="country"
+                    :disabled="!canEdit"
+                    :label="label('warehouseCountryId')"
+                    :placeholder="placeholder('warehouseCountryId')"
+                    show-clearable-button
+                />
+                <sw-entity-single-select
+                    v-model:value="values.warehouseStateId"
+                    entity="country_state"
+                    :criteria="stateCriteria"
+                    :disabled="!canEdit"
+                    :label="label('warehouseStateId')"
+                    :placeholder="placeholder('warehouseStateId')"
+                    :help-text="help('warehouseStateId')"
+                    show-clearable-button
+                />
+                <mt-text-field
+                    v-model="values.timezone"
+                    :disabled="!canEdit"
+                    :label="label('timezone')"
+                    :placeholder="placeholder('timezone') || 'Europe/Berlin'"
+                />
+            </sw-container>
+        </mt-card>
+
+        <mt-card
+            position-identifier="webse-delivery-config-cutoff"
+            :title="$t('webse-delivery-time.config.cutoffTitle')"
+            :is-loading="isLoading"
+        >
+            <p class="webse-delivery-time-settings__help">
+                {{ $t('webse-delivery-time.config.cutoffHelp') }}
+            </p>
+            <sw-container
+                columns="repeat(4, 1fr)"
+                gap="0 24px"
+            >
+                <mt-text-field
+                    v-for="field in cutoffFields"
+                    :key="field.name"
+                    v-model="values[field.name]"
+                    :disabled="!canEdit"
+                    :label="$t('webse-delivery-time.weekday.' + field.weekday)"
+                    :placeholder="placeholder(field.name) || '14:00'"
+                />
+            </sw-container>
+        </mt-card>
+    </template>
+    {% endblock %}
+
+    {% block webse_delivery_config_tab_display %}
+    <template v-else>
+        <mt-card
+            v-for="group in displayGroups"
+            :key="group.name"
+            :position-identifier="'webse-delivery-config-display-' + group.name"
+            :title="$t('webse-delivery-time.config.group_' + group.name)"
+            :is-loading="isLoading"
+        >
+            <p
+                v-if="$te('webse-delivery-time.config.group_' + group.name + 'Help')"
+                class="webse-delivery-time-settings__help"
+            >
+                {{ $t('webse-delivery-time.config.group_' + group.name + 'Help') }}
+            </p>
+            <sw-container
+                columns="1fr 1fr"
+                gap="0 24px"
+            >
+                <template
+                    v-for="field in group.fields"
+                    :key="field.name"
+                >
+                    <mt-select
+                        v-if="field.type === 'bool'"
+                        :model-value="boolValue(field.name)"
+                        :options="boolOptions"
+                        :disabled="!canEdit"
+                        :label="label(field.name)"
+                        :help-text="help(field.name)"
+                        @update:model-value="setBool(field.name, $event)"
+                    />
+                    <mt-number-field
+                        v-else-if="field.type === 'int'"
+                        v-model="values[field.name]"
+                        number-type="int"
+                        :min="1"
+                        :disabled="!canEdit"
+                        :label="label(field.name)"
+                        :placeholder="placeholder(field.name)"
+                    />
+                </template>
+            </sw-container>
+        </mt-card>
+    </template>
+    {% endblock %}
+</div>
+{% endblock %}

@@ -1,0 +1,101 @@
+{% block webse_delivery_time_settings %}
+<sw-page class="webse-delivery-time-settings">
+    {% block webse_delivery_time_settings_header %}
+    <template #smart-bar-header>
+        <h2>
+            {{ $t('sw-settings.index.title') }}
+            <mt-icon
+                name="regular-chevron-right-xs"
+                size="12px"
+            />
+            {{ $t('webse-delivery-time.general.title') }}
+        </h2>
+    </template>
+    {% endblock %}
+
+    {% block webse_delivery_time_settings_actions %}
+    <template #smart-bar-actions>
+        <sw-button-process
+            variant="primary"
+            :is-loading="isSaving"
+            :process-success="isSaveSuccessful"
+            :disabled="!canEdit"
+            @update:process-success="isSaveSuccessful = false"
+            @click="onSave"
+        >
+            {{ $t('global.default.save') }}
+        </sw-button-process>
+    </template>
+    {% endblock %}
+
+    {% block webse_delivery_time_settings_language_switch %}
+    <template #language-switch>
+        <sw-language-switch @on-change="onChangeLanguage" />
+    </template>
+    {% endblock %}
+
+    {% block webse_delivery_time_settings_content %}
+    <template #content>
+        <sw-card-view>
+            {% block webse_delivery_time_settings_sales_channel %}
+            <mt-card
+                position-identifier="webse-delivery-time-sales-channel"
+                class="webse-delivery-time-settings__sales-channel"
+            >
+                <sw-sales-channel-switch
+                    :label="$t('webse-delivery-time.general.salesChannel')"
+                    @change-sales-channel-id="onChangeSalesChannel"
+                />
+                <p class="webse-delivery-time-settings__help">
+                    {{ $t('webse-delivery-time.general.salesChannelHelp') }}
+                </p>
+            </mt-card>
+            {% endblock %}
+
+            {% block webse_delivery_time_settings_tabs %}
+            <mt-tabs
+                class="webse-delivery-time-settings__tabs"
+                :items="tabItems"
+                default-item="vacation"
+                @new-item-active="onTabChange"
+            />
+            {% endblock %}
+
+            {% block webse_delivery_time_settings_tab_content %}
+            <webse-delivery-vacation-tab
+                v-show="activeTab === 'vacation'"
+                ref="vacation"
+                :sales-channel-id="salesChannelId"
+                :can-edit="canEdit"
+            />
+            <webse-delivery-transit-tab
+                v-show="activeTab === 'transit'"
+                ref="transit"
+                :can-edit="canEdit"
+            />
+            <webse-delivery-holiday-tab
+                v-show="activeTab === 'holiday'"
+                ref="holiday"
+                :sales-channel-id="salesChannelId"
+                :can-edit="canEdit"
+            />
+            <webse-delivery-config-tab
+                v-show="activeTab === 'shipping'"
+                ref="shipping"
+                section="shipping"
+                :sales-channel-id="salesChannelId"
+                :can-edit="canEdit"
+            />
+            <webse-delivery-config-tab
+                v-show="activeTab === 'display'"
+                ref="display"
+                section="display"
+                :sales-channel-id="salesChannelId"
+                :can-edit="canEdit"
+            />
+            {% endblock %}
+        </sw-card-view>
+    </template>
+    {% endblock %}
+</sw-page>
+{% endblock %}
