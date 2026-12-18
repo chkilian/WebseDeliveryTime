@@ -29,7 +29,7 @@ Shopware.Module.register('webse-delivery-time', {
     },
 
     settingsItem: {
-        group: 'commerce',
+        group: 'plugins',
         to: 'webse.delivery.time.index',
         icon: 'regular-calendar',
         privilege: 'system.system_config',

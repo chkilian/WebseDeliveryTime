@@ -8,7 +8,7 @@ https://claude.ai/artifact/67s89XVQZ738cgNKSMrMJb
   abweichend möglich). Die Lieferzeit der Versandart wird nicht genutzt.
 - Urlaub je Verkaufskanal, Feiertage im Bundesland des Lagers und Wochenenden sind keine
   Versandtage. Feiertage im Lieferland sind keine Zustelltage.
-- Administration: Einstellungen → Shop-Einstellungen („Commerce“) → Urlaubseinstellung.
+- Administration: Einstellungen → Erweiterungen → Urlaubseinstellung.
 
 ## Aufbau
 
