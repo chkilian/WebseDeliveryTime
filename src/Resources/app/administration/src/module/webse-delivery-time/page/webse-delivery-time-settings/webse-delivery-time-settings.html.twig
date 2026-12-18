@@ -15,6 +15,13 @@
 
     {% block webse_delivery_time_settings_actions %}
     <template #smart-bar-actions>
+        <mt-button
+            variant="secondary"
+            @click="onCancel"
+        >
+            {{ $t('global.default.cancel') }}
+        </mt-button>
+
         <sw-button-process
             variant="primary"
             :is-loading="isSaving"

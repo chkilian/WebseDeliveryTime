@@ -47,6 +47,11 @@ Shopware.Component.register('webse-delivery-time-settings', {
             this.$refs.vacation?.load();
         },
 
+        onCancel() {
+            const target = this.$router.hasRoute('sw.settings.index.plugins') ? 'sw.settings.index.plugins' : 'sw.settings.index';
+            this.$router.push({ name: target });
+        },
+
         async onSave() {
             this.isSaveSuccessful = false;
             this.isSaving = true;
