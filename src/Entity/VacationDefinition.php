@@ -27,7 +27,7 @@ class VacationDefinition extends EntityDefinition
         return self::ENTITY_NAME;
     }
 
-    protected function getDefaults(): array
+    public function getDefaults(): array
     {
         return ['active' => true];
     }

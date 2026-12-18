@@ -13,7 +13,7 @@ use Webse\DeliveryTime\Calendar\HolidayCalendar;
 use Webse\DeliveryTime\Service\HolidayService;
 
 /**
- * Admin-API für die Seite „Urlaubseinstellung“.
+ * Admin-API für die Seite „Lieferzeit & Urlaub“.
  */
 #[Route(defaults: [PlatformRequest::ATTRIBUTE_ROUTE_SCOPE => [ApiRouteScope::ID]])]
 class DeliveryTimeAdminController extends AbstractController

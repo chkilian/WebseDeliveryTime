@@ -90,7 +90,7 @@
                     v-model="values[field.name]"
                     :disabled="!canEdit"
                     :label="$t('webse-delivery-time.weekday.' + field.weekday)"
-                    :placeholder="placeholder(field.name) || '14:00'"
+                    :placeholder="placeholder(field.name) || (['Saturday', 'Sunday'].includes(field.weekday) ? $t('webse-delivery-time.config.noCutoff') : '14:00')"
                 />
             </sw-container>
         </mt-card>

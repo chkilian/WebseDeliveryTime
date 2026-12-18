@@ -1,3 +1,4 @@
+import './scss/webse-delivery-time.scss';
 import './api';
 import './module/webse-delivery-time';
 import './extension/sw-settings-country-detail';

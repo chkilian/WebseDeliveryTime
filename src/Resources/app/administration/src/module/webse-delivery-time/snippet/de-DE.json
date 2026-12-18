@@ -116,7 +116,8 @@
             "noticeCheckout": "Im gesamten Checkout",
             "wishDateEnabled": "Wunschliefertermin anbieten",
             "wishDateRequired": "Wunschliefertermin ist Pflicht",
-            "wishDateDays": "Auswählbare Tage"
+            "wishDateDays": "Auswählbare Tage",
+            "noCutoff": "kein Annahmeschluss"
         },
         "countryCard": {
             "title": "Transportzeit",
@@ -139,7 +140,8 @@
         "order": {
             "wishDate": "Wunschliefertermin",
             "dhlPreferredDay": "DHL-Wunschtag",
-            "deliveryDate": "Voraussichtliche Zustellung"
+            "deliveryDate": "Voraussichtliche Zustellung",
+            "title": "Lieferung"
         }
     }
 }

@@ -116,7 +116,8 @@
             "noticeCheckout": "In the whole checkout",
             "wishDateEnabled": "Offer a preferred delivery date",
             "wishDateRequired": "Preferred delivery date is required",
-            "wishDateDays": "Selectable days"
+            "wishDateDays": "Selectable days",
+            "noCutoff": "no cut-off"
         },
         "countryCard": {
             "title": "Transit time",
@@ -139,7 +140,8 @@
         "order": {
             "wishDate": "Preferred delivery date",
             "dhlPreferredDay": "DHL preferred day",
-            "deliveryDate": "Expected delivery"
+            "deliveryDate": "Expected delivery",
+            "title": "Delivery"
         }
     }
 }

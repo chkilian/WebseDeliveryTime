@@ -11,6 +11,7 @@ use Shopware\Core\Framework\Plugin\Context\UninstallContext;
 use Shopware\Core\Framework\Plugin\Context\UpdateContext;
 use Shopware\Core\Framework\Uuid\Uuid;
 use Shopware\Core\System\CustomField\CustomFieldTypes;
+use Shopware\Core\System\SystemConfig\SystemConfigService;
 
 class WebseDeliveryTime extends Plugin
 {
@@ -32,12 +33,14 @@ class WebseDeliveryTime extends Plugin
     {
         parent::install($installContext);
         $this->upsertCustomFields($installContext->getContext());
+        $this->defaultWarehouseCountry();
     }
 
     public function update(UpdateContext $updateContext): void
     {
         parent::update($updateContext);
         $this->upsertCustomFields($updateContext->getContext());
+        $this->defaultWarehouseCountry();
     }
 
     public function uninstall(UninstallContext $uninstallContext): void
@@ -63,6 +66,27 @@ class WebseDeliveryTime extends Plugin
             'DELETE FROM `system_config` WHERE `configuration_key` LIKE :prefix',
             ['prefix' => self::CONFIG_DOMAIN . '%'],
         );
+    }
+
+    /**
+     * Land des Versandlagers vorbelegen (Deutschland), damit Feiertage ab der Installation greifen.
+     * Ein schon gesetzter Wert bleibt.
+     */
+    private function defaultWarehouseCountry(): void
+    {
+        $config = $this->container->get(SystemConfigService::class);
+        \assert($config instanceof SystemConfigService);
+        $key = self::CONFIG_DOMAIN . 'warehouseCountryId';
+        if ($config->get($key)) {
+            return;
+        }
+
+        $connection = $this->container->get(Connection::class);
+        \assert($connection instanceof Connection);
+        $id = $connection->fetchOne("SELECT LOWER(HEX(`id`)) FROM `country` WHERE `iso` = 'DE' LIMIT 1");
+        if (\is_string($id) && $id !== '') {
+            $config->set($key, $id);
+        }
     }
 
     /**
