@@ -52,3 +52,38 @@
         }
     }
 }
+
+// Badge „Webse“ (gleich in allen Webse-Plugins)
+.webse-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 4px;
+    background: #009ee0;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: 0.02em;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.webse-badge-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.webse-delivery-product-fields__badge {
+    margin-bottom: 8px;
+}
+
+.webse-delivery-shipping-hint .webse-badge {
+    margin-right: 8px;
+}
+
+.webse-delivery-time-settings .smart-bar__header h2 .webse-badge {
+    margin-left: 8px;
+}

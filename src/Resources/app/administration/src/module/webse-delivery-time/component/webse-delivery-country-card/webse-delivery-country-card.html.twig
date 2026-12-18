@@ -4,6 +4,13 @@
     position-identifier="webse-delivery-country-card"
     :title="$t('webse-delivery-time.countryCard.title')"
 >
+    <template #title>
+        <span class="webse-badge-title">
+            {{ $t('webse-delivery-time.countryCard.title') }}
+            <webse-badge />
+        </span>
+    </template>
+
     <p class="webse-delivery-country-card__help">
         {{ $t('webse-delivery-time.countryCard.help') }}
     </p>

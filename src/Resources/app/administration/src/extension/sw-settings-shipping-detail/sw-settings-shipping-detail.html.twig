@@ -1,6 +1,7 @@
 {% block sw_settings_shipping_detail_base_content_field_delivery_time %}
 <div class="webse-delivery-shipping-hint">
     <mt-banner variant="info">
+        <webse-badge />
         {{ $t('webse-delivery-time.shippingMethod.hint') }}
         <router-link :to="{ name: 'webse.delivery.time.index' }">
             {{ $t('webse-delivery-time.shippingMethod.link') }}
