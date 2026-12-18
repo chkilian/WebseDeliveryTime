@@ -6,5 +6,6 @@ import './extension/sw-settings-item';
 import './extension/sw-settings-country-detail';
 import './extension/sw-settings-country-general';
 import './extension/sw-settings-shipping-detail';
+import './extension/sw-settings-delivery-time-list';
 import './extension/sw-product-deliverability-form';
 import './extension/sw-order-detail-general';

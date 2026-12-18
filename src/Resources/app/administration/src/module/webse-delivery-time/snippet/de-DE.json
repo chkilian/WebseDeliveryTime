@@ -147,6 +147,10 @@
             "dhlPreferredDay": "DHL-Wunschtag",
             "deliveryDate": "Voraussichtliche Zustellung",
             "title": "Lieferung"
+        },
+        "deliveryTimeList": {
+            "hint": "Diese Lieferzeiten gelten als Bearbeitungszeit bis zum Versand. Transportzeit, Urlaub und Feiertage stellst du hier ein:",
+            "link": "Lieferzeit & Urlaub öffnen"
         }
     }
 }

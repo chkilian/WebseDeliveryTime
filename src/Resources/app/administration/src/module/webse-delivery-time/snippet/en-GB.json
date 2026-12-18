@@ -147,6 +147,10 @@
             "dhlPreferredDay": "DHL preferred day",
             "deliveryDate": "Expected delivery",
             "title": "Delivery"
+        },
+        "deliveryTimeList": {
+            "hint": "These delivery times count as handling time until shipping. Set transit time, vacation and holidays here:",
+            "link": "Open Delivery Time & Vacation"
         }
     }
 }
