@@ -132,9 +132,12 @@
             "openSettings": "Alle Länder und Abweichungen unter Lieferzeit & Urlaub"
         },
         "shippingMethod": {
-            "hint": "Die Lieferzeit kommt aus „Lieferzeit & Urlaub“: Transportzeit je Land und Versandart, dazu die Bearbeitungszeit des Produkts. Das Feld unten wird nicht gerechnet.",
+            "hint": "Die Lieferzeit kommt aus „Lieferzeit & Urlaub“: Transportzeit je Land und Versandart, dazu die Bearbeitungszeit des Produkts. Das Feld Lieferzeit unten wird nicht gerechnet.",
             "link": "Zu Lieferzeit & Urlaub",
-            "fieldHelp": "Shopware verlangt eine Lieferzeit je Versandart. Solange „Lieferzeit & Urlaub“ aktiv ist, wird sie nicht genutzt."
+            "fieldHelp": "Shopware verlangt eine Lieferzeit je Versandart. Solange „Lieferzeit & Urlaub“ aktiv ist, wird sie nicht genutzt.",
+            "hintShopware": "Diese Versandart nutzt die Shopware-Lieferzeit unten. Wochenenden, Feiertage und Urlaub aus „Lieferzeit & Urlaub“ zählen trotzdem.",
+            "usePlugin": "Lieferzeit aus „Lieferzeit & Urlaub“ berechnen",
+            "usePluginHelp": "Aus: Für diese Versandart gilt die Shopware-Lieferzeit unten, z. B. bei Abholung im Lager. Ein: Bearbeitungszeit plus Transportzeit je Land."
         },
         "product": {
             "customActive": "Individuelle Lieferzeit",

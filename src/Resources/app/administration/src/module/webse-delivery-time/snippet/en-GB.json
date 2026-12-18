@@ -132,9 +132,12 @@
             "openSettings": "All countries and deviations under Delivery Time & Vacation"
         },
         "shippingMethod": {
-            "hint": "The delivery time comes from \"Delivery Time & Vacation\": transit time per country and shipping method plus the product's handling time. The field below is not used.",
+            "hint": "The delivery time comes from \"Delivery Time & Vacation\": transit time per country and shipping method plus the product's handling time. The delivery time field below is not used.",
             "link": "Open Delivery Time & Vacation",
-            "fieldHelp": "Shopware requires a delivery time per shipping method. While \"Delivery Time & Vacation\" is active, it is not used."
+            "fieldHelp": "Shopware requires a delivery time per shipping method. While \"Delivery Time & Vacation\" is active, it is not used.",
+            "hintShopware": "This shipping method uses the Shopware delivery time below. Weekends, holidays and vacation from \"Delivery Time & Vacation\" still apply.",
+            "usePlugin": "Calculate delivery time with \"Delivery Time & Vacation\"",
+            "usePluginHelp": "Off: the Shopware delivery time below applies to this shipping method, e.g. for pickup. On: handling time plus transit time per country."
         },
         "product": {
             "customActive": "Individual delivery time",
