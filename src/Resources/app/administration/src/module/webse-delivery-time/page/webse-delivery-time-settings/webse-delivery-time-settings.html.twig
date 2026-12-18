@@ -45,6 +45,13 @@
     {% block webse_delivery_time_settings_content %}
     <template #content>
         <sw-card-view>
+            {% block webse_delivery_time_settings_plugin_info %}
+            <p class="webse-delivery-time-settings__plugin-info">
+                <webse-badge />
+                <span>{{ $t('webse-delivery-time.general.pluginInfo', { version: pluginVersion || '–' }) }}</span>
+            </p>
+            {% endblock %}
+
             {% block webse_delivery_time_settings_sales_channel %}
             <div class="webse-delivery-time-settings__sales-channel">
                 <sw-sales-channel-switch

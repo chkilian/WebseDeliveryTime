@@ -7,7 +7,8 @@
             "salesChannelHelp": "Vacation, shipping and display apply per sales channel. \"All sales channels\" is the default. Transit times and holidays apply to all sales channels.",
             "saveError": "Saving failed.",
             "yes": "Yes",
-            "no": "No"
+            "no": "No",
+            "pluginInfo": "Plugin \"Delivery Time & Vacation\" (WebseDeliveryTime), version {version}, by Webse"
         },
         "tabs": {
             "vacation": "Vacation",

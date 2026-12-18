@@ -7,7 +7,8 @@
             "salesChannelHelp": "Urlaub, Versand und Anzeige gelten je Verkaufskanal. „Alle Verkaufskanäle“ ist die Grundeinstellung. Transportzeiten und Feiertage gelten in allen Verkaufskanälen.",
             "saveError": "Speichern fehlgeschlagen.",
             "yes": "Ja",
-            "no": "Nein"
+            "no": "Nein",
+            "pluginInfo": "Plugin „Lieferzeit & Urlaub“ (WebseDeliveryTime), Version {version}, von Webse"
         },
         "tabs": {
             "vacation": "Urlaub",

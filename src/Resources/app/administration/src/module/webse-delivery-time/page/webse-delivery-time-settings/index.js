@@ -8,7 +8,7 @@ import './webse-delivery-time-settings.scss';
 Shopware.Component.register('webse-delivery-time-settings', {
     template,
 
-    inject: ['acl'],
+    inject: ['acl', 'repositoryFactory'],
 
     mixins: [Shopware.Mixin.getByName('notification')],
 
@@ -18,6 +18,7 @@ Shopware.Component.register('webse-delivery-time-settings', {
             activeTab: 'vacation',
             isSaving: false,
             isSaveSuccessful: false,
+            pluginVersion: null,
         };
     },
 
@@ -34,7 +35,23 @@ Shopware.Component.register('webse-delivery-time-settings', {
         },
     },
 
+    created() {
+        this.loadPluginVersion();
+    },
+
     methods: {
+        async loadPluginVersion() {
+            try {
+                const criteria = new Shopware.Data.Criteria(1, 1);
+                criteria.addFilter(Shopware.Data.Criteria.equals('name', 'WebseDeliveryTime'));
+                const plugin = await this.repositoryFactory.create('plugin').search(criteria).then((result) => result.first());
+                this.pluginVersion = plugin?.version ?? null;
+            } catch {
+                // Ohne Leserecht auf Plugins bleibt die Version leer.
+                this.pluginVersion = null;
+            }
+        },
+
         onTabChange(item) {
             this.activeTab = typeof item === 'string' ? item : item?.name ?? 'vacation';
         },

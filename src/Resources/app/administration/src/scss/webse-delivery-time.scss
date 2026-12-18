@@ -87,3 +87,23 @@
 .webse-delivery-time-settings .smart-bar__header h2 .webse-badge {
     margin-left: 8px;
 }
+
+// Kachel in Einstellungen → Erweiterungen
+.sw-settings-item:has(.webse-settings-item-badge) {
+    position: relative;
+}
+
+.webse-settings-item-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+}
+
+.webse-delivery-time-settings__plugin-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px;
+    color: var(--color-text-secondary-default, #52667a);
+    font-size: var(--font-size-xs, 14px);
+}
