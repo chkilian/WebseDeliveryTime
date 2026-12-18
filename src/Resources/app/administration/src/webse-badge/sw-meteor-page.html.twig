@@ -1,0 +1,12 @@
+{% block sw_meteor_page_smart_bar_meta %}
+{% parent %}
+
+{% block webse_meteor_page_badge %}
+<span
+    v-if="isWebseExtensionConfig"
+    class="webse-extension-config-badge"
+>
+    <webse-badge />
+</span>
+{% endblock %}
+{% endblock %}

@@ -53,29 +53,7 @@
     }
 }
 
-// Badge „Webse“ (gleich in allen Webse-Plugins)
-.webse-badge {
-    display: inline-flex;
-    align-items: center;
-    height: 20px;
-    padding: 0 8px;
-    border-radius: 4px;
-    background: #009ee0;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 20px;
-    letter-spacing: 0.02em;
-    vertical-align: middle;
-    white-space: nowrap;
-}
-
-.webse-badge-title {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
-
+// Badge „Webse“: allgemeine Regeln im Ordner webse-badge
 .webse-delivery-product-fields__badge {
     margin-bottom: 8px;
 }
@@ -88,16 +66,6 @@
     margin-left: 8px;
 }
 
-// Kachel in Einstellungen → Erweiterungen
-.sw-settings-item:has(.webse-settings-item-badge) {
-    position: relative;
-}
-
-.webse-settings-item-badge {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-}
 
 .webse-delivery-time-settings__plugin-info {
     display: flex;

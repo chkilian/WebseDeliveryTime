@@ -1,0 +1,25 @@
+{% block sw_admin_menu_item_text %}
+{% parent %}
+
+{% block webse_admin_menu_item_badge_parent %}
+<span
+    v-if="isWebseMenuEntry"
+    class="webse-admin-menu-badge hide-on-collapse"
+>
+    <webse-badge />
+</span>
+{% endblock %}
+{% endblock %}
+
+{% block sw_admin_menu_item_router_link %}
+{% parent %}
+
+{% block webse_admin_menu_item_badge %}
+<span
+    v-if="isWebseMenuEntry && entryPath"
+    class="webse-admin-menu-badge hide-on-collapse"
+>
+    <webse-badge />
+</span>
+{% endblock %}
+{% endblock %}
