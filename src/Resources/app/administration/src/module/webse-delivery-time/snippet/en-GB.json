@@ -63,7 +63,11 @@
             "saturday": "Saturday delivery",
             "deviationsTitle": "Deviations per shipping method",
             "deviationsHelp": "A different transit time for single shipping methods, e.g. DHL Express to Austria 1 day instead of 2–3.",
-            "addDeviation": "Add deviation"
+            "addDeviation": "Add deviation",
+            "bulkTitle": "Bulk edit for {count} countries",
+            "bulkKeep": "unchanged",
+            "bulkApply": "Apply",
+            "bulkHelp": "Empty fields stay unchanged. Use \"Save\" at the top right to save."
         },
         "holiday": {
             "title": "Public holidays",

@@ -27,6 +27,8 @@ Shopware.Component.register('webse-delivery-transit-tab', {
             rows: [],
             deviations: [],
             removedDeviationIds: [],
+            selected: {},
+            bulk: { minDays: null, maxDays: null, saturdayDelivery: 'keep' },
         };
     },
 
@@ -53,6 +55,22 @@ Shopware.Component.register('webse-delivery-transit-tab', {
 
                 return name.includes(term) || (row.country.iso || '').toLowerCase() === term;
             });
+        },
+
+        selectedCount() {
+            return Object.values(this.selected).filter(Boolean).length;
+        },
+
+        allVisibleSelected() {
+            return this.visibleRows.length > 0 && this.visibleRows.every((row) => this.selected[row.country.id]);
+        },
+
+        saturdayOptions() {
+            return [
+                { value: 'keep', label: this.$t('webse-delivery-time.transit.bulkKeep') },
+                { value: 'yes', label: this.$t('webse-delivery-time.general.yes') },
+                { value: 'no', label: this.$t('webse-delivery-time.general.no') },
+            ];
         },
 
         configuredCount() {
@@ -104,9 +122,42 @@ Shopware.Component.register('webse-delivery-transit-tab', {
                 }));
                 this.deviations = Array.from(deviations);
                 this.removedDeviationIds = [];
+                this.selected = {};
             } finally {
                 this.isLoading = false;
             }
+        },
+
+        toggleAllVisible(value) {
+            const selected = { ...this.selected };
+            this.visibleRows.forEach((row) => {
+                selected[row.country.id] = !!value;
+            });
+            this.selected = selected;
+        },
+
+        /**
+         * Mehrfachänderung: setzt die Werte für alle angehakten Länder. Gespeichert wird mit „Speichern“.
+         * Leere Felder bleiben unverändert.
+         */
+        applyBulk() {
+            const min = this.bulk.minDays;
+            const max = this.bulk.maxDays;
+            this.rows.forEach(({ country, transit }) => {
+                if (!this.selected[country.id]) {
+                    return;
+                }
+                if (min !== null && min !== '') {
+                    transit.minDays = min;
+                }
+                if (max !== null && max !== '') {
+                    transit.maxDays = max;
+                }
+                if (this.bulk.saturdayDelivery !== 'keep') {
+                    transit.saturdayDelivery = this.bulk.saturdayDelivery === 'yes';
+                }
+            });
+            this.selected = {};
         },
 
         createTransit(countryId, shippingMethodId) {

@@ -33,6 +33,11 @@
             width: 110px;
         }
 
+        th.is--check,
+        td.is--check {
+            width: 40px;
+        }
+
         td.is--switch {
             width: 120px;
         }
@@ -44,6 +49,18 @@
 
         tr.is--muted td {
             color: var(--color-text-secondary-default, #52667a);
+        }
+    }
+
+    .webse-delivery-transit-tab__bulk {
+        background: var(--color-background-primary-hover, #f0f4ff);
+        border-radius: 6px;
+        padding: 16px;
+        margin-bottom: 16px;
+
+        strong {
+            display: block;
+            margin-bottom: 12px;
         }
     }
 }

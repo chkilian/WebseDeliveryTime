@@ -29,9 +29,60 @@
             {{ $t('webse-delivery-time.transit.configured', { count: configuredCount, total: rows.length }) }}
         </p>
 
+        {% block webse_delivery_transit_bulk %}
+        <div
+            v-if="selectedCount > 0"
+            class="webse-delivery-transit-tab__bulk"
+        >
+            <strong>{{ $t('webse-delivery-time.transit.bulkTitle', { count: selectedCount }) }}</strong>
+            <sw-container
+                columns="1fr 1fr 1fr auto"
+                gap="0 16px"
+                align="end"
+            >
+                <mt-number-field
+                    v-model="bulk.minDays"
+                    number-type="int"
+                    :min="0"
+                    :label="$t('webse-delivery-time.transit.minDays')"
+                    :placeholder="$t('webse-delivery-time.transit.bulkKeep')"
+                />
+                <mt-number-field
+                    v-model="bulk.maxDays"
+                    number-type="int"
+                    :min="0"
+                    :label="$t('webse-delivery-time.transit.maxDays')"
+                    :placeholder="$t('webse-delivery-time.transit.bulkKeep')"
+                />
+                <mt-select
+                    v-model="bulk.saturdayDelivery"
+                    :options="saturdayOptions"
+                    :label="$t('webse-delivery-time.transit.saturday')"
+                />
+                <mt-button
+                    variant="primary"
+                    :disabled="!canEdit"
+                    @click="applyBulk"
+                >
+                    {{ $t('webse-delivery-time.transit.bulkApply') }}
+                </mt-button>
+            </sw-container>
+            <p class="webse-delivery-time-settings__help">
+                {{ $t('webse-delivery-time.transit.bulkHelp') }}
+            </p>
+        </div>
+        {% endblock %}
+
         <table class="webse-delivery-table">
             <thead>
                 <tr>
+                    <th class="is--check">
+                        <mt-checkbox
+                            :checked="allVisibleSelected"
+                            :disabled="!canEdit"
+                            @update:checked="toggleAllVisible"
+                        />
+                    </th>
                     <th>{{ $t('webse-delivery-time.transit.country') }}</th>
                     <th>{{ $t('webse-delivery-time.transit.minDays') }}</th>
                     <th>{{ $t('webse-delivery-time.transit.maxDays') }}</th>
@@ -44,6 +95,13 @@
                     :key="row.country.id"
                     :class="{ 'is--muted': !row.country.active }"
                 >
+                    <td class="is--check">
+                        <mt-checkbox
+                            :checked="!!selected[row.country.id]"
+                            :disabled="!canEdit"
+                            @update:checked="selected = { ...selected, [row.country.id]: $event }"
+                        />
+                    </td>
                     <td>
                         <router-link :to="{ name: 'sw.settings.country.detail', params: { id: row.country.id } }">
                             {{ row.country.translated?.name || row.country.name }}

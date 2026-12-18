@@ -63,7 +63,11 @@
             "saturday": "Zustellung samstags",
             "deviationsTitle": "Abweichungen je Versandart",
             "deviationsHelp": "Für einzelne Versandarten eine andere Transportzeit, z. B. DHL Express nach Österreich 1 Tag statt 2–3.",
-            "addDeviation": "Abweichung hinzufügen"
+            "addDeviation": "Abweichung hinzufügen",
+            "bulkTitle": "Mehrfachänderung für {count} Länder",
+            "bulkKeep": "unverändert",
+            "bulkApply": "Übernehmen",
+            "bulkHelp": "Leere Felder bleiben unverändert. Mit „Speichern“ oben rechts wird gespeichert."
         },
         "holiday": {
             "title": "Feiertage",
