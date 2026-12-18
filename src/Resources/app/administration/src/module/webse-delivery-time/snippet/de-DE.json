@@ -1,7 +1,7 @@
 {
     "webse-delivery-time": {
         "general": {
-            "title": "Urlaubseinstellung",
+            "title": "Lieferzeit & Urlaub",
             "description": "Urlaub, Transportzeiten, Feiertage und Anzeige der Liefertermine",
             "salesChannel": "Verkaufskanal",
             "salesChannelHelp": "Urlaub, Versand und Anzeige gelten je Verkaufskanal. „Alle Verkaufskanäle“ ist die Grundeinstellung. Transportzeiten und Feiertage gelten in allen Verkaufskanälen.",
@@ -123,11 +123,11 @@
             "help": "Zustelltage vom Versand bis zum Kunden in diesem Land, für alle Versandarten. Wird mit dem Land gespeichert.",
             "saveFirst": "Die Transportzeit lässt sich eintragen, sobald das Land gespeichert ist.",
             "deviations": "{count} Abweichung(en) je Versandart. ",
-            "openSettings": "Alle Länder und Abweichungen in der Urlaubseinstellung"
+            "openSettings": "Alle Länder und Abweichungen unter Lieferzeit & Urlaub"
         },
         "shippingMethod": {
             "hint": "Die Lieferzeit kommt aus „Lieferzeit & Urlaub“: Transportzeit je Land und Versandart, dazu die Bearbeitungszeit des Produkts. Das Feld unten wird nicht gerechnet.",
-            "link": "Zur Urlaubseinstellung",
+            "link": "Zu Lieferzeit & Urlaub",
             "fieldHelp": "Shopware verlangt eine Lieferzeit je Versandart. Solange „Lieferzeit & Urlaub“ aktiv ist, wird sie nicht genutzt."
         },
         "product": {

@@ -1,7 +1,7 @@
 # Changelog (Deutsch)
 
 ## 0.1.0
-- Erste Version, Teil 1 (Administration): Einstellungsseite „Urlaubseinstellung“ mit den Tabs
+- Erste Version, Teil 1 (Administration): Einstellungsseite „Lieferzeit & Urlaub“ unter Einstellungen → Erweiterungen mit den Tabs
   Urlaub, Transportzeit, Feiertage, Versand & Annahmeschluss und Anzeige, je Verkaufskanal und
   Sprache.
 - Transportzeit je Land (Karte auf der Länderseite) und Abweichungen je Versandart.

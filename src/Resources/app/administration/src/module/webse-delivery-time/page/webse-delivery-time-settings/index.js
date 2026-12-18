@@ -2,7 +2,7 @@ import template from './webse-delivery-time-settings.html.twig';
 import './webse-delivery-time-settings.scss';
 
 /**
- * Einstellungen → Urlaubseinstellung. Verkaufskanal und Sprache gelten für alle Tabs;
+ * Einstellungen → Erweiterungen → Lieferzeit & Urlaub. Verkaufskanal und Sprache gelten für alle Tabs;
  * Transportzeiten und Feiertage hängen am Land und gelten in allen Verkaufskanälen.
  */
 Shopware.Component.register('webse-delivery-time-settings', {

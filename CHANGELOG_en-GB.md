@@ -1,7 +1,7 @@
 # Changelog (English)
 
 ## 0.1.0
-- First version, part 1 (administration): settings page "Vacation settings" with the tabs
+- First version, part 1 (administration): settings page "Delivery Time & Vacation" under Settings → Extensions with the tabs
   vacation, transit time, public holidays, shipping & cut-off and display, per sales channel and
   language.
 - Transit time per country (card on the country page) and deviations per shipping method.

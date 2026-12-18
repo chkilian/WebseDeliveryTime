@@ -3,7 +3,7 @@ import template from './webse-delivery-country-card.html.twig';
 /**
  * Karte „Transportzeit“ auf der Länderseite. Bearbeitet den Eintrag ohne Versandart (gilt für
  * alle Versandarten); er wird mit dem Land gespeichert. Abweichungen je Versandart stehen im
- * Tab „Transportzeit“ der Urlaubseinstellung.
+ * Tab „Transportzeit“ der Seite Lieferzeit & Urlaub.
  */
 Shopware.Component.register('webse-delivery-country-card', {
     template,
