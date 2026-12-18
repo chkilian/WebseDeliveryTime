@@ -127,13 +127,6 @@
             "wishDateDays": "Auswählbare Tage",
             "noCutoff": "kein Annahmeschluss"
         },
-        "countryCard": {
-            "title": "Transportzeit",
-            "help": "Zustelltage vom Versand bis zum Kunden, für alle Versandarten.",
-            "saveFirst": "Die Transportzeit lässt sich eintragen, sobald das Land gespeichert ist.",
-            "deviations": "{count} Abweichung(en) je Versandart. ",
-            "openSettings": "Alle Länder und Abweichungen unter Lieferzeit & Urlaub"
-        },
         "shippingMethod": {
             "hint": "Die Lieferzeit kommt aus „Lieferzeit & Urlaub“: Transportzeit je Land und Versandart, dazu die Bearbeitungszeit des Produkts. Das Feld Lieferzeit unten wird nicht gerechnet.",
             "link": "Zu Lieferzeit & Urlaub",

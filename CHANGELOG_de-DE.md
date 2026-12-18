@@ -4,7 +4,7 @@
 - Erste Version, Teil 1 (Administration): Einstellungsseite „Lieferzeit & Urlaub“ unter Einstellungen → Erweiterungen mit den Tabs
   Urlaub, Transportzeit, Feiertage, Versand & Annahmeschluss und Anzeige, je Verkaufskanal und
   Sprache.
-- Transportzeit je Land (Karte auf der Länderseite) und Abweichungen je Versandart.
+- Transportzeit je Versandart und Land mit Standard je Land und Samstagszustellung, Mehrfachänderung.
 - Gesetzliche Feiertage für Deutschland je Bundesland, Österreich und die Schweiz, eigene
   Feiertage ergänzen und gerechnete abschalten.
 - Versandart: Hinweis, dass die Lieferzeit aus dem Plugin kommt, Shopware-Feld gesperrt.
