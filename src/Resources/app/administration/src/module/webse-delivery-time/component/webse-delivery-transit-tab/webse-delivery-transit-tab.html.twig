@@ -88,9 +88,9 @@
                 <tr>
                     <th class="is--check">
                         <mt-checkbox
-                            :checked="allVisibleSelected"
+                            :model-value="allVisibleSelected"
                             :disabled="!canEdit"
-                            @update:checked="toggleAllVisible"
+                            @update:model-value="toggleAllVisible"
                         />
                     </th>
                     <th>{{ $t('webse-delivery-time.transit.country') }}</th>
@@ -107,9 +107,9 @@
                 >
                     <td class="is--check">
                         <mt-checkbox
-                            :checked="!!selected[row.country.id]"
+                            :model-value="!!selected[row.country.id]"
                             :disabled="!canEdit"
-                            @update:checked="selected = { ...selected, [row.country.id]: $event }"
+                            @update:model-value="selected = { ...selected, [row.country.id]: $event }"
                         />
                     </td>
                     <td>
