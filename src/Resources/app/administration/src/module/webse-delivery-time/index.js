@@ -4,7 +4,6 @@ import './component/webse-delivery-vacation-tab';
 import './component/webse-delivery-transit-tab';
 import './component/webse-delivery-holiday-tab';
 import './component/webse-delivery-config-tab';
-import './component/webse-delivery-country-card';
 import './component/webse-delivery-order-info';
 import './component/webse-delivery-product-fields';
 

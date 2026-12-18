@@ -127,13 +127,6 @@
             "wishDateDays": "Selectable days",
             "noCutoff": "no cut-off"
         },
-        "countryCard": {
-            "title": "Transit time",
-            "help": "Delivery days from shipping to the customer, for all shipping methods.",
-            "saveFirst": "The transit time can be entered once the country is saved.",
-            "deviations": "{count} deviation(s) per shipping method. ",
-            "openSettings": "All countries and deviations under Delivery Time & Vacation"
-        },
         "shippingMethod": {
             "hint": "The delivery time comes from \"Delivery Time & Vacation\": transit time per country and shipping method plus the product's handling time. The delivery time field below is not used.",
             "link": "Open Delivery Time & Vacation",

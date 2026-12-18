@@ -7,8 +7,8 @@ const FIELD_USE_SHOPWARE = 'webse_delivery_use_shopware';
 
 /**
  * Tab „Transportzeit“: Versandart wählen, dann je Land die Transportzeit (min./max. Tage) und die
- * Samstagszustellung. „Alle Versandarten“ ist der Standard je Land (dieselben Werte wie auf der
- * Länderseite). Bei einer einzelnen Versandart überschreiben gefüllte Felder diesen Standard, leere
+ * Samstagszustellung. „Alle Versandarten“ ist der Standard je Land. Bei einer
+ * einzelnen Versandart überschreiben gefüllte Felder diesen Standard, leere
  * Felder übernehmen ihn. Versandarten mit Shopware-Lieferzeit stehen nicht in der Auswahl.
  * Gespeichert wird über „Speichern“ der Seite.
  */

@@ -1,16 +1,11 @@
-// Gemeinsame Stile für die Seite „Lieferzeit & Urlaub“ und die Erweiterungen an Land,
+// Gemeinsame Stile für die Seite „Lieferzeit & Urlaub“ und die Erweiterungen an
 // Versandart, Produkt und Bestellung.
 
-.webse-delivery-time-settings__help,
-.webse-delivery-country-card__help {
+.webse-delivery-time-settings__help {
     color: var(--color-text-secondary-default, #52667a);
     font-size: var(--font-size-xs, 14px);
     line-height: 1.5;
     margin: 0 0 20px;
-}
-
-.webse-delivery-country-card__help:last-child {
-    margin: 8px 0 0;
 }
 
 .webse-delivery-shipping-hint .mt-banner {
