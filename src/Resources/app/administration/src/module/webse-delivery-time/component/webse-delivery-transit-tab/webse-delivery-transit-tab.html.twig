@@ -94,9 +94,9 @@
                         />
                     </th>
                     <th>{{ $t('webse-delivery-time.transit.country') }}</th>
-                    <th>{{ $t('webse-delivery-time.transit.minDays') }}</th>
-                    <th>{{ $t('webse-delivery-time.transit.maxDays') }}</th>
-                    <th>{{ $t('webse-delivery-time.transit.saturday') }}</th>
+                    <th class="is--number">{{ $t('webse-delivery-time.transit.minDays') }}</th>
+                    <th class="is--number">{{ $t('webse-delivery-time.transit.maxDays') }}</th>
+                    <th class="is--switch">{{ $t('webse-delivery-time.transit.saturdayLong') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -140,16 +140,18 @@
                     </td>
                     <td class="is--switch">
                         <mt-switch
-                            v-if="isDefault || isFilled(row.transit)"
+                            v-if="isDefault"
                             v-model="row.transit.saturdayDelivery"
                             :disabled="!canEdit"
                         />
-                        <span
+                        <mt-select
                             v-else
-                            class="webse-delivery-transit-tab__inherited"
-                        >
-                            {{ row.fallback?.saturdayDelivery ? $t('webse-delivery-time.general.yes') : $t('webse-delivery-time.general.no') }}
-                        </span>
+                            :model-value="saturdayValue(row.transit)"
+                            :options="rowSaturdayOptions(row)"
+                            :disabled="!canEdit"
+                            small
+                            @update:model-value="setSaturday(row.transit, $event)"
+                        />
                     </td>
                 </tr>
             </tbody>
