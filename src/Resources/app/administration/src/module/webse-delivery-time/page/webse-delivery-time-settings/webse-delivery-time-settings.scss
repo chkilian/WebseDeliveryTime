@@ -1,4 +1,13 @@
 .webse-delivery-time-settings {
+    &__sales-channel {
+        margin-bottom: 8px;
+
+        .sw-field,
+        .mt-field {
+            margin-bottom: 8px;
+        }
+    }
+
     &__tabs {
         margin-bottom: 24px;
     }

@@ -38,10 +38,7 @@
     <template #content>
         <sw-card-view>
             {% block webse_delivery_time_settings_sales_channel %}
-            <mt-card
-                position-identifier="webse-delivery-time-sales-channel"
-                class="webse-delivery-time-settings__sales-channel"
-            >
+            <div class="webse-delivery-time-settings__sales-channel">
                 <sw-sales-channel-switch
                     :label="$t('webse-delivery-time.general.salesChannel')"
                     @change-sales-channel-id="onChangeSalesChannel"
@@ -49,7 +46,7 @@
                 <p class="webse-delivery-time-settings__help">
                     {{ $t('webse-delivery-time.general.salesChannelHelp') }}
                 </p>
-            </mt-card>
+            </div>
             {% endblock %}
 
             {% block webse_delivery_time_settings_tabs %}
