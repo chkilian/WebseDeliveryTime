@@ -3,6 +3,7 @@
     <mt-card
         position-identifier="webse-delivery-vacation"
         :title="$t('webse-delivery-time.vacation.title')"
+        :subtitle="salesChannelId ? $t('webse-delivery-time.vacation.helpSalesChannel') : $t('webse-delivery-time.vacation.helpAll')"
         :is-loading="isLoading"
     >
         <template #toolbar>
@@ -15,10 +16,6 @@
                 {{ $t('webse-delivery-time.vacation.add') }}
             </mt-button>
         </template>
-
-        <p class="webse-delivery-time-settings__help">
-            {{ salesChannelId ? $t('webse-delivery-time.vacation.helpSalesChannel') : $t('webse-delivery-time.vacation.helpAll') }}
-        </p>
 
         <sw-data-grid
             v-if="vacations.length > 0"

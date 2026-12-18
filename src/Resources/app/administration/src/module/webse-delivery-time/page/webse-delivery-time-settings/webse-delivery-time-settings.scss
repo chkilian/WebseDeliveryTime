@@ -1,4 +1,10 @@
 .webse-delivery-time-settings {
+    // Kopfbereich (Plugin-Zeile, Verkaufskanal, Tabs) so breit und zentriert wie die Karten.
+    &__head {
+        max-width: 960px;
+        margin: 0 auto;
+    }
+
     &__sales-channel {
         margin-bottom: 8px;
 
@@ -63,4 +69,18 @@
             margin-bottom: 12px;
         }
     }
+}
+
+.webse-delivery-transit-tab__method {
+    margin-bottom: 8px;
+}
+
+.webse-delivery-transit-tab__bulk-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.webse-delivery-transit-tab__inherited {
+    color: var(--color-text-secondary-default, #52667a);
+    font-size: var(--font-size-xs, 14px);
 }

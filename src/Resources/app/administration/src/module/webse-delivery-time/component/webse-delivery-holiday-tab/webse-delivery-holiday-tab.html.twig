@@ -3,6 +3,7 @@
     <mt-card
         position-identifier="webse-delivery-holiday"
         :title="$t('webse-delivery-time.holiday.title')"
+        :subtitle="$t('webse-delivery-time.holiday.help')"
         :is-loading="isLoading"
     >
         <template #toolbar>
@@ -15,10 +16,6 @@
                 {{ $t('webse-delivery-time.holiday.add') }}
             </mt-button>
         </template>
-
-        <p class="webse-delivery-time-settings__help">
-            {{ $t('webse-delivery-time.holiday.help') }}
-        </p>
 
         <sw-container
             columns="1fr 1fr 140px"
