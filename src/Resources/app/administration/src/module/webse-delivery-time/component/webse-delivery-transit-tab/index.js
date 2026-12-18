@@ -141,12 +141,10 @@ Shopware.Component.register('webse-delivery-transit-tab', {
                 methodCriteria.addSorting(Criteria.sort('position', 'ASC'));
                 methodCriteria.addSorting(Criteria.sort('name', 'ASC'));
 
-                const transitCriteria = new Criteria(1, 5000);
-
                 const [countries, methods, transits] = await Promise.all([
                     this.repositoryFactory.create('country').search(countryCriteria, Shopware.Context.api),
                     this.repositoryFactory.create('shipping_method').search(methodCriteria, Shopware.Context.api),
-                    this.transitRepository.search(transitCriteria, Shopware.Context.api),
+                    this.loadAllTransits(),
                 ]);
 
                 this.countries = Array.from(countries);
@@ -172,6 +170,26 @@ Shopware.Component.register('webse-delivery-transit-tab', {
             } finally {
                 this.isLoading = false;
             }
+        },
+
+        /**
+         * Alle Transportzeiten seitenweise laden (die Admin-API erlaubt höchstens 500 je Abfrage).
+         */
+        async loadAllTransits() {
+            const limit = 500;
+            const all = [];
+            for (let page = 1; page <= 50; page += 1) {
+                const criteria = new Criteria(page, limit);
+                criteria.addSorting(Criteria.sort('id', 'ASC'));
+                // eslint-disable-next-line no-await-in-loop
+                const result = Array.from(await this.transitRepository.search(criteria, Shopware.Context.api));
+                all.push(...result);
+                if (result.length < limit) {
+                    break;
+                }
+            }
+
+            return all;
         },
 
         /**
