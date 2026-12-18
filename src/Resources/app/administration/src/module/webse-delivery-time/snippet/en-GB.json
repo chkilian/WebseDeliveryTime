@@ -57,9 +57,9 @@
             "showInactive": "Show inactive countries",
             "country": "Country",
             "shippingMethod": "Shipping method",
-            "minDays": "Transit min. (days)",
-            "maxDays": "Transit max. (days)",
-            "saturday": "Saturday delivery",
+            "minDays": "Min. days",
+            "maxDays": "Max. days",
+            "saturday": "Saturday",
             "bulkTitle": "Bulk edit for {count} countries",
             "bulkKeep": "unchanged",
             "bulkApply": "Apply",
@@ -67,9 +67,11 @@
             "methodHelp": "Only active shipping methods that calculate their delivery time with \"Delivery Time & Vacation\" are listed.",
             "methodRowsHelp": "Filled fields apply to this shipping method only. Empty fields use the country default (shown in grey).",
             "shopwareMethods": "Using the Shopware delivery time, so no transit time: {names}",
-            "inherited": "Default: {value}",
             "bulkClear": "Clear values",
-            "bulkReset": "Reset to default"
+            "bulkReset": "Reset to default",
+            "standard": "Country default",
+            "standardValue": "Default ({value})",
+            "saturdayLong": "Saturday delivery"
         },
         "holiday": {
             "title": "Public holidays",

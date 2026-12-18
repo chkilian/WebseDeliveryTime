@@ -15,8 +15,9 @@ use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
 use Shopware\Core\System\Country\CountryDefinition;
 
 /**
- * Transportzeit in Zustelltagen in ein Land. Ohne Versandart gilt sie für alle Versandarten,
- * ein Eintrag mit Versandart weicht davon ab.
+ * Transportzeit in Zustelltagen in ein Land. Ohne Versandart ist es der Standard des Landes für alle
+ * Versandarten. Ein Eintrag mit Versandart überschreibt nur die gefüllten Werte, leere (NULL) kommen
+ * aus dem Standard des Landes.
  */
 class TransitDefinition extends EntityDefinition
 {
@@ -29,7 +30,7 @@ class TransitDefinition extends EntityDefinition
 
     public function getDefaults(): array
     {
-        return ['minDays' => 1, 'maxDays' => 2, 'saturdayDelivery' => false];
+        return [];
     }
 
     protected function defineFields(): FieldCollection
@@ -38,8 +39,8 @@ class TransitDefinition extends EntityDefinition
             (new IdField('id', 'id'))->addFlags(new PrimaryKey(), new Required()),
             (new FkField('country_id', 'countryId', CountryDefinition::class))->addFlags(new Required()),
             new FkField('shipping_method_id', 'shippingMethodId', ShippingMethodDefinition::class),
-            (new IntField('min_days', 'minDays', 0, 365))->addFlags(new Required()),
-            (new IntField('max_days', 'maxDays', 0, 365))->addFlags(new Required()),
+            new IntField('min_days', 'minDays', 0, 365),
+            new IntField('max_days', 'maxDays', 0, 365),
             new BoolField('saturday_delivery', 'saturdayDelivery'),
             new ManyToOneAssociationField('country', 'country_id', CountryDefinition::class, 'id', false),
             new ManyToOneAssociationField('shippingMethod', 'shipping_method_id', ShippingMethodDefinition::class, 'id', false),

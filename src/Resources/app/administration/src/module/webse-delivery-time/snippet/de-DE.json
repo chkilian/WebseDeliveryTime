@@ -57,9 +57,9 @@
             "showInactive": "Inaktive Länder zeigen",
             "country": "Land",
             "shippingMethod": "Versandart",
-            "minDays": "Transportzeit min. (Tage)",
-            "maxDays": "Transportzeit max. (Tage)",
-            "saturday": "Zustellung samstags",
+            "minDays": "Min. Tage",
+            "maxDays": "Max. Tage",
+            "saturday": "Samstag",
             "bulkTitle": "Mehrfachänderung für {count} Länder",
             "bulkKeep": "unverändert",
             "bulkApply": "Übernehmen",
@@ -67,9 +67,11 @@
             "methodHelp": "Es stehen nur aktive Versandarten zur Auswahl, die ihre Lieferzeit aus „Lieferzeit & Urlaub“ berechnen.",
             "methodRowsHelp": "Gefüllte Felder gelten nur für diese Versandart. Leere Felder übernehmen den Standard des Landes (grau angezeigt).",
             "shopwareMethods": "Mit Shopware-Lieferzeit, daher ohne Transportzeit: {names}",
-            "inherited": "Standard: {value}",
             "bulkClear": "Werte leeren",
-            "bulkReset": "Auf Standard zurücksetzen"
+            "bulkReset": "Auf Standard zurücksetzen",
+            "standard": "Standard des Landes",
+            "standardValue": "Standard ({value})",
+            "saturdayLong": "Zustellung samstags"
         },
         "holiday": {
             "title": "Feiertage",

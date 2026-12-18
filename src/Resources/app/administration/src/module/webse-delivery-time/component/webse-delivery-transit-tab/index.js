@@ -112,11 +112,16 @@ Shopware.Component.register('webse-delivery-transit-tab', {
         },
 
         saturdayOptions() {
-            return [
+            const options = [
                 { value: 'keep', label: this.$t('webse-delivery-time.transit.bulkKeep') },
                 { value: 'yes', label: this.$t('webse-delivery-time.general.yes') },
                 { value: 'no', label: this.$t('webse-delivery-time.general.no') },
             ];
+            if (!this.isDefault) {
+                options.push({ value: 'inherit', label: this.$t('webse-delivery-time.transit.standard') });
+            }
+
+            return options;
         },
 
         configuredCount() {
@@ -208,7 +213,8 @@ Shopware.Component.register('webse-delivery-transit-tab', {
                 transit.shippingMethodId = key === DEFAULT_KEY ? null : key;
                 transit.minDays = null;
                 transit.maxDays = null;
-                transit.saturdayDelivery = defaults[country.id]?.saturdayDelivery ?? false;
+                // Standard des Landes: Samstag nein; je Versandart: leer = Standard des Landes.
+                transit.saturdayDelivery = key === DEFAULT_KEY ? false : null;
                 current[country.id] = transit;
             });
             this.transits = { ...this.transits, [key]: current };
@@ -220,13 +226,38 @@ Shopware.Component.register('webse-delivery-transit-tab', {
             this.ensureRows(this.methodKey);
         },
 
+        /**
+         * Leeres Feld einer Versandart: Wert des Landes grau als Platzhalter.
+         */
         placeholder(row, field) {
             const value = row.fallback?.[field];
             if (value === null || value === undefined || value === '') {
                 return '';
             }
 
-            return this.$t('webse-delivery-time.transit.inherited', { value });
+            return String(value);
+        },
+
+        saturdayValue(transit) {
+            if (transit.saturdayDelivery === null || transit.saturdayDelivery === undefined) {
+                return 'inherit';
+            }
+
+            return transit.saturdayDelivery ? 'yes' : 'no';
+        },
+
+        setSaturday(transit, value) {
+            transit.saturdayDelivery = value === 'inherit' ? null : value === 'yes';
+        },
+
+        rowSaturdayOptions(row) {
+            const inherited = row.fallback?.saturdayDelivery ? this.$t('webse-delivery-time.general.yes') : this.$t('webse-delivery-time.general.no');
+
+            return [
+                { value: 'inherit', label: this.$t('webse-delivery-time.transit.standardValue', { value: inherited }) },
+                { value: 'yes', label: this.$t('webse-delivery-time.general.yes') },
+                { value: 'no', label: this.$t('webse-delivery-time.general.no') },
+            ];
         },
 
         toggleAllVisible(value) {
@@ -256,7 +287,7 @@ Shopware.Component.register('webse-delivery-transit-tab', {
                     transit.maxDays = max;
                 }
                 if (this.bulk.saturdayDelivery !== 'keep') {
-                    transit.saturdayDelivery = this.bulk.saturdayDelivery === 'yes';
+                    this.setSaturday(transit, this.bulk.saturdayDelivery);
                 }
             });
             this.selected = {};
@@ -270,18 +301,48 @@ Shopware.Component.register('webse-delivery-transit-tab', {
             this.selectedTransits().forEach((transit) => {
                 transit.minDays = null;
                 transit.maxDays = null;
+                if (!this.isDefault) {
+                    transit.saturdayDelivery = null;
+                }
             });
             this.selected = {};
         },
 
-        isFilled(transit) {
-            return transit.minDays !== null && transit.minDays !== undefined && transit.minDays !== '';
+        hasValue(value) {
+            return value !== null && value !== undefined && value !== '';
         },
 
+        /**
+         * Standard des Landes: gefüllt, sobald Tage eingetragen sind. Versandart: gefüllt, sobald Tage
+         * oder Samstag vom Standard abweichen.
+         */
+        isFilled(transit) {
+            if (!transit.shippingMethodId) {
+                return this.hasValue(transit.minDays) || this.hasValue(transit.maxDays);
+            }
+
+            return this.hasValue(transit.minDays) || this.hasValue(transit.maxDays) || this.hasValue(transit.saturdayDelivery);
+        },
+
+        /**
+         * Ein einzelner Tageswert gilt für beide Felder; „bis“ ist nie kleiner als „von“.
+         * Bei einer Versandart ohne Tage bleiben beide leer (nur Samstag abweichend).
+         */
         normalize(transit) {
-            transit.minDays = Math.max(0, parseInt(transit.minDays, 10) || 0);
+            const min = parseInt(transit.minDays, 10);
             const max = parseInt(transit.maxDays, 10);
-            transit.maxDays = Number.isNaN(max) ? transit.minDays : Math.max(transit.minDays, max);
+            if (Number.isNaN(min) && Number.isNaN(max)) {
+                transit.minDays = null;
+                transit.maxDays = null;
+            } else {
+                const from = Math.max(0, Number.isNaN(min) ? max : min);
+                const to = Number.isNaN(max) ? from : Math.max(from, max);
+                transit.minDays = from;
+                transit.maxDays = to;
+            }
+            if (!transit.shippingMethodId && !this.hasValue(transit.saturdayDelivery)) {
+                transit.saturdayDelivery = false;
+            }
         },
 
         async save() {

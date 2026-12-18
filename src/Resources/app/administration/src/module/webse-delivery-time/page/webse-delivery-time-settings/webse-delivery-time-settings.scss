@@ -35,8 +35,9 @@
             font-size: var(--font-size-xs, 14px);
         }
 
+        th.is--number,
         td.is--number {
-            width: 110px;
+            width: 150px;
         }
 
         th.is--check,
@@ -44,8 +45,9 @@
             width: 40px;
         }
 
+        th.is--switch,
         td.is--switch {
-            width: 120px;
+            width: 170px;
         }
 
         .mt-field,
