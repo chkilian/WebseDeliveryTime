@@ -4,7 +4,6 @@
             "title": "Delivery Time & Vacation",
             "description": "Vacation, transit times, public holidays and delivery date display",
             "salesChannel": "Sales channel",
-            "salesChannelHelp": "Vacation, shipping and display apply per sales channel. \"All sales channels\" is the default. Transit times and holidays apply to all sales channels.",
             "saveError": "Saving failed.",
             "yes": "Yes",
             "no": "No",
@@ -31,8 +30,8 @@
             "add": "Add vacation",
             "edit": "Edit vacation",
             "empty": "No vacation yet.",
-            "helpAll": "These vacations apply to all sales channels.",
-            "helpSalesChannel": "These vacations apply only to the selected sales channel, in addition to those under \"All sales channels\".",
+            "helpAll": "Applies to all sales channels.",
+            "helpSalesChannel": "Applies to this sales channel only, in addition to \"All sales channels\".",
             "name": "Name",
             "namePlaceholder": "e.g. Christmas break",
             "unnamed": "Vacation",
@@ -53,26 +52,28 @@
         },
         "transit": {
             "title": "Transit time per country",
-            "help": "Delivery days from shipping to the customer. Applies to all shipping methods, deviations below. The same values are shown on the country page. Empty fields: no transit time for this country.",
+            "help": "Delivery days from shipping to the customer.",
             "search": "Search country",
             "showInactive": "Show inactive countries",
-            "configured": "{count} of {total} countries with transit time",
             "country": "Country",
             "shippingMethod": "Shipping method",
             "minDays": "Transit min. (days)",
             "maxDays": "Transit max. (days)",
             "saturday": "Saturday delivery",
-            "deviationsTitle": "Deviations per shipping method",
-            "deviationsHelp": "A different transit time for single shipping methods, e.g. DHL Express to Austria 1 day instead of 2–3.",
-            "addDeviation": "Add deviation",
             "bulkTitle": "Bulk edit for {count} countries",
             "bulkKeep": "unchanged",
             "bulkApply": "Apply",
-            "bulkHelp": "Empty fields stay unchanged. Use \"Save\" at the top right to save."
+            "allMethods": "All shipping methods (default per country)",
+            "methodHelp": "Only active shipping methods that calculate their delivery time with \"Delivery Time & Vacation\" are listed.",
+            "methodRowsHelp": "Filled fields apply to this shipping method only. Empty fields use the country default (shown in grey).",
+            "shopwareMethods": "Using the Shopware delivery time, so no transit time: {names}",
+            "inherited": "Default: {value}",
+            "bulkClear": "Clear values",
+            "bulkReset": "Reset to default"
         },
         "holiday": {
             "title": "Public holidays",
-            "help": "No shipping on holidays in the warehouse's state, no delivery on holidays in the destination country. Statutory holidays are computed for Germany (per state), Austria and Switzerland. Add your own holidays or switch off computed ones here.",
+            "help": "Public holidays for Germany (per state), Austria and Switzerland. Add your own or switch single ones off.",
             "add": "Add holiday",
             "country": "Country",
             "state": "State",
@@ -92,7 +93,7 @@
             "channelHint": "Empty fields and \"Same as all sales channels\" use the value of \"All sales channels\".",
             "shippingTitle": "Shipping",
             "cutoffTitle": "Cut-off time",
-            "cutoffHelp": "Orders received until this time count for the same day (format 14:00). Empty: no cut-off on this day.",
+            "cutoffHelp": "Orders up to this time count for the same day. Empty: no cut-off.",
             "invalidTime": "Invalid time for \"{field}\", please use the format 14:00.",
             "shippingWeekdays": "Shipping days",
             "handlingMin": "Default handling time min. (shipping days)",
@@ -126,15 +127,18 @@
         },
         "countryCard": {
             "title": "Transit time",
-            "help": "Delivery days from shipping to the customer in this country, for all shipping methods. Saved with the country.",
+            "help": "Delivery days from shipping to the customer, for all shipping methods.",
             "saveFirst": "The transit time can be entered once the country is saved.",
             "deviations": "{count} deviation(s) per shipping method. ",
             "openSettings": "All countries and deviations under Delivery Time & Vacation"
         },
         "shippingMethod": {
-            "hint": "The delivery time comes from \"Delivery Time & Vacation\": transit time per country and shipping method plus the product's handling time. The field below is not used.",
+            "hint": "The delivery time comes from \"Delivery Time & Vacation\": transit time per country and shipping method plus the product's handling time. The delivery time field below is not used.",
             "link": "Open Delivery Time & Vacation",
-            "fieldHelp": "Shopware requires a delivery time per shipping method. While \"Delivery Time & Vacation\" is active, it is not used."
+            "fieldHelp": "Shopware requires a delivery time per shipping method. While \"Delivery Time & Vacation\" is active, it is not used.",
+            "hintShopware": "This shipping method uses the Shopware delivery time below. Weekends, holidays and vacation from \"Delivery Time & Vacation\" still apply.",
+            "usePlugin": "Calculate delivery time with \"Delivery Time & Vacation\"",
+            "usePluginHelp": "Off: the Shopware delivery time below applies to this shipping method, e.g. for pickup. On: handling time plus transit time per country."
         },
         "product": {
             "customActive": "Individual delivery time",
@@ -147,6 +151,10 @@
             "dhlPreferredDay": "DHL preferred day",
             "deliveryDate": "Expected delivery",
             "title": "Delivery"
+        },
+        "deliveryTimeList": {
+            "hint": "These delivery times count as handling time until shipping. Set transit time, vacation and holidays here:",
+            "link": "Open Delivery Time & Vacation"
         }
     }
 }

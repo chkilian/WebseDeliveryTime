@@ -3,6 +3,7 @@
     class="webse-delivery-country-card"
     position-identifier="webse-delivery-country-card"
     :title="$t('webse-delivery-time.countryCard.title')"
+    :subtitle="$t('webse-delivery-time.countryCard.help')"
 >
     <template #title>
         <span class="webse-badge-title">
@@ -10,10 +11,6 @@
             <webse-badge />
         </span>
     </template>
-
-    <p class="webse-delivery-country-card__help">
-        {{ $t('webse-delivery-time.countryCard.help') }}
-    </p>
 
     <mt-banner
         v-if="!transits"

@@ -45,22 +45,13 @@
     {% block webse_delivery_time_settings_content %}
     <template #content>
         <sw-card-view>
-            {% block webse_delivery_time_settings_plugin_info %}
-            <p class="webse-delivery-time-settings__plugin-info">
-                <webse-badge />
-                <span>{{ $t('webse-delivery-time.general.pluginInfo', { version: pluginVersion || '–' }) }}</span>
-            </p>
-            {% endblock %}
-
+            <div class="webse-delivery-time-settings__head">
             {% block webse_delivery_time_settings_sales_channel %}
             <div class="webse-delivery-time-settings__sales-channel">
                 <sw-sales-channel-switch
                     :label="$t('webse-delivery-time.general.salesChannel')"
                     @change-sales-channel-id="onChangeSalesChannel"
                 />
-                <p class="webse-delivery-time-settings__help">
-                    {{ $t('webse-delivery-time.general.salesChannelHelp') }}
-                </p>
             </div>
             {% endblock %}
 
@@ -72,6 +63,7 @@
                 @new-item-active="onTabChange"
             />
             {% endblock %}
+            </div>
 
             {% block webse_delivery_time_settings_tab_content %}
             <webse-delivery-vacation-tab
@@ -105,6 +97,13 @@
                 :sales-channel-id="salesChannelId"
                 :can-edit="canEdit"
             />
+            {% endblock %}
+
+            {% block webse_delivery_time_settings_plugin_info %}
+            <footer class="webse-delivery-time-settings__plugin-info">
+                <webse-badge />
+                <span>{{ $t('webse-delivery-time.general.pluginInfo', { version: pluginVersion || '–' }) }}</span>
+            </footer>
             {% endblock %}
         </sw-card-view>
     </template>

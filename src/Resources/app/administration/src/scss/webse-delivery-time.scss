@@ -68,10 +68,28 @@
 
 
 .webse-delivery-time-settings__plugin-info {
+    justify-content: center;
+    max-width: 960px;
+    margin: 8px auto 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border-primary-default, #d1d9e0);
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: 0 0 16px;
     color: var(--color-text-secondary-default, #52667a);
+    font-size: var(--font-size-xs, 14px);
+}
+
+// Einstellungen → Lieferzeiten
+.webse-delivery-time-list-hint {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border: 1px solid var(--color-border-primary-default, #d1d9e0);
+    border-radius: 4px;
+    background: var(--color-elevation-surface-raised, #fff);
     font-size: var(--font-size-xs, 14px);
 }

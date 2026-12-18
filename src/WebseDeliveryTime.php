@@ -20,6 +20,12 @@ class WebseDeliveryTime extends Plugin
     public const FIELD_CUSTOM_ACTIVE = 'webse_delivery_custom_active';
     public const FIELD_CUSTOM_TEXT = 'webse_delivery_custom_text';
 
+    /**
+     * Zusatzfeld der Versandart (ohne eigenes Feld-Set, der Schalter sitzt an der Lieferzeit):
+     * true = Shopware-Lieferzeit der Versandart statt Bearbeitungszeit + Transportzeit.
+     */
+    public const FIELD_SHIPPING_USE_SHOPWARE = 'webse_delivery_use_shopware';
+
     private const CUSTOM_FIELD_SET = 'webse_delivery_time';
 
     private const TABLES = [

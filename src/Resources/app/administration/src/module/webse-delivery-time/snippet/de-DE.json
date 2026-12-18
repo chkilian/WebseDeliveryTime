@@ -4,7 +4,6 @@
             "title": "Lieferzeit & Urlaub",
             "description": "Urlaub, Transportzeiten, Feiertage und Anzeige der Liefertermine",
             "salesChannel": "Verkaufskanal",
-            "salesChannelHelp": "Urlaub, Versand und Anzeige gelten je Verkaufskanal. „Alle Verkaufskanäle“ ist die Grundeinstellung. Transportzeiten und Feiertage gelten in allen Verkaufskanälen.",
             "saveError": "Speichern fehlgeschlagen.",
             "yes": "Ja",
             "no": "Nein",
@@ -31,8 +30,8 @@
             "add": "Urlaub anlegen",
             "edit": "Urlaub bearbeiten",
             "empty": "Noch kein Urlaub angelegt.",
-            "helpAll": "Diese Urlaube gelten für alle Verkaufskanäle.",
-            "helpSalesChannel": "Diese Urlaube gelten nur für den gewählten Verkaufskanal, zusätzlich zu denen unter „Alle Verkaufskanäle“.",
+            "helpAll": "Gilt für alle Verkaufskanäle.",
+            "helpSalesChannel": "Gilt nur für diesen Verkaufskanal, zusätzlich zu „Alle Verkaufskanäle“.",
             "name": "Bezeichnung",
             "namePlaceholder": "z. B. Weihnachtsurlaub",
             "unnamed": "Urlaub",
@@ -53,26 +52,28 @@
         },
         "transit": {
             "title": "Transportzeit je Land",
-            "help": "Zustelltage vom Versand bis zum Kunden. Gilt für alle Versandarten, Abweichungen stehen unten. Dieselben Werte stehen auf der Länderseite. Leere Felder: keine Transportzeit für dieses Land.",
+            "help": "Zustelltage vom Versand bis zum Kunden.",
             "search": "Land suchen",
             "showInactive": "Inaktive Länder zeigen",
-            "configured": "{count} von {total} Ländern mit Transportzeit",
             "country": "Land",
             "shippingMethod": "Versandart",
             "minDays": "Transportzeit min. (Tage)",
             "maxDays": "Transportzeit max. (Tage)",
             "saturday": "Zustellung samstags",
-            "deviationsTitle": "Abweichungen je Versandart",
-            "deviationsHelp": "Für einzelne Versandarten eine andere Transportzeit, z. B. DHL Express nach Österreich 1 Tag statt 2–3.",
-            "addDeviation": "Abweichung hinzufügen",
             "bulkTitle": "Mehrfachänderung für {count} Länder",
             "bulkKeep": "unverändert",
             "bulkApply": "Übernehmen",
-            "bulkHelp": "Leere Felder bleiben unverändert. Mit „Speichern“ oben rechts wird gespeichert."
+            "allMethods": "Alle Versandarten (Standard je Land)",
+            "methodHelp": "Es stehen nur aktive Versandarten zur Auswahl, die ihre Lieferzeit aus „Lieferzeit & Urlaub“ berechnen.",
+            "methodRowsHelp": "Gefüllte Felder gelten nur für diese Versandart. Leere Felder übernehmen den Standard des Landes (grau angezeigt).",
+            "shopwareMethods": "Mit Shopware-Lieferzeit, daher ohne Transportzeit: {names}",
+            "inherited": "Standard: {value}",
+            "bulkClear": "Werte leeren",
+            "bulkReset": "Auf Standard zurücksetzen"
         },
         "holiday": {
             "title": "Feiertage",
-            "help": "An Feiertagen im Bundesland des Lagers wird nicht versendet, an Feiertagen im Lieferland nicht zugestellt. Gerechnet werden die gesetzlichen Feiertage für Deutschland (je Bundesland), Österreich und die Schweiz. Hier lassen sich eigene Feiertage ergänzen und gerechnete abschalten.",
+            "help": "Gesetzliche Feiertage für Deutschland (je Bundesland), Österreich und die Schweiz. Eigene ergänzen oder einzelne abschalten.",
             "add": "Feiertag hinzufügen",
             "country": "Land",
             "state": "Bundesland",
@@ -92,7 +93,7 @@
             "channelHint": "Leere Felder und „Wie alle Verkaufskanäle“ übernehmen den Wert von „Alle Verkaufskanäle“.",
             "shippingTitle": "Versand",
             "cutoffTitle": "Annahmeschluss",
-            "cutoffHelp": "Bis zu dieser Uhrzeit eingegangene Bestellungen zählen für den Tag selbst (Format 14:00). Leer: kein Annahmeschluss an diesem Tag.",
+            "cutoffHelp": "Bestellungen bis zu dieser Uhrzeit zählen für denselben Tag. Leer: kein Annahmeschluss.",
             "invalidTime": "Ungültige Uhrzeit bei „{field}“, bitte im Format 14:00.",
             "shippingWeekdays": "Versandtage",
             "handlingMin": "Standard-Bearbeitungszeit min. (Versandtage)",
@@ -126,15 +127,18 @@
         },
         "countryCard": {
             "title": "Transportzeit",
-            "help": "Zustelltage vom Versand bis zum Kunden in diesem Land, für alle Versandarten. Wird mit dem Land gespeichert.",
+            "help": "Zustelltage vom Versand bis zum Kunden, für alle Versandarten.",
             "saveFirst": "Die Transportzeit lässt sich eintragen, sobald das Land gespeichert ist.",
             "deviations": "{count} Abweichung(en) je Versandart. ",
             "openSettings": "Alle Länder und Abweichungen unter Lieferzeit & Urlaub"
         },
         "shippingMethod": {
-            "hint": "Die Lieferzeit kommt aus „Lieferzeit & Urlaub“: Transportzeit je Land und Versandart, dazu die Bearbeitungszeit des Produkts. Das Feld unten wird nicht gerechnet.",
+            "hint": "Die Lieferzeit kommt aus „Lieferzeit & Urlaub“: Transportzeit je Land und Versandart, dazu die Bearbeitungszeit des Produkts. Das Feld Lieferzeit unten wird nicht gerechnet.",
             "link": "Zu Lieferzeit & Urlaub",
-            "fieldHelp": "Shopware verlangt eine Lieferzeit je Versandart. Solange „Lieferzeit & Urlaub“ aktiv ist, wird sie nicht genutzt."
+            "fieldHelp": "Shopware verlangt eine Lieferzeit je Versandart. Solange „Lieferzeit & Urlaub“ aktiv ist, wird sie nicht genutzt.",
+            "hintShopware": "Diese Versandart nutzt die Shopware-Lieferzeit unten. Wochenenden, Feiertage und Urlaub aus „Lieferzeit & Urlaub“ zählen trotzdem.",
+            "usePlugin": "Lieferzeit aus „Lieferzeit & Urlaub“ berechnen",
+            "usePluginHelp": "Aus: Für diese Versandart gilt die Shopware-Lieferzeit unten, z. B. bei Abholung im Lager. Ein: Bearbeitungszeit plus Transportzeit je Land."
         },
         "product": {
             "customActive": "Individuelle Lieferzeit",
@@ -147,6 +151,10 @@
             "dhlPreferredDay": "DHL-Wunschtag",
             "deliveryDate": "Voraussichtliche Zustellung",
             "title": "Lieferung"
+        },
+        "deliveryTimeList": {
+            "hint": "Diese Lieferzeiten gelten als Bearbeitungszeit bis zum Versand. Transportzeit, Urlaub und Feiertage stellst du hier ein:",
+            "link": "Lieferzeit & Urlaub öffnen"
         }
     }
 }

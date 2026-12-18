@@ -2,22 +2,37 @@
 <div class="webse-delivery-shipping-hint">
     <mt-banner variant="info">
         <webse-badge />
-        {{ $t('webse-delivery-time.shippingMethod.hint') }}
+        <template v-if="webseUsePluginDeliveryTime">
+            {{ $t('webse-delivery-time.shippingMethod.hint') }}
+        </template>
+        <template v-else>
+            {{ $t('webse-delivery-time.shippingMethod.hintShopware') }}
+        </template>
         <router-link :to="{ name: 'webse.delivery.time.index' }">
             {{ $t('webse-delivery-time.shippingMethod.link') }}
         </router-link>
     </mt-banner>
+
+    <mt-switch
+        v-if="shippingMethod"
+        v-model="webseUsePluginDeliveryTime"
+        class="webse-delivery-shipping-hint__switch"
+        :label="$t('webse-delivery-time.shippingMethod.usePlugin')"
+        :help-text="$t('webse-delivery-time.shippingMethod.usePluginHelp')"
+        :disabled="!acl.can('shipping.editor') || undefined"
+        bordered
+    />
 
     <sw-entity-single-select
         v-model:value="shippingMethod.deliveryTimeId"
         name="sw-field--shippingMethod-deliveryTimeId"
         class="sw-settings-shipping-detail__delivery-time"
         entity="delivery_time"
-        :disabled="!shippingMethod.isNew() || undefined"
+        :disabled="webseDeliveryTimeLocked || undefined"
         :criteria="deliveryTimeCriteria"
         :label="$t('sw-settings-shipping.detail.labelDeliveryTime')"
         :placeholder="$t('sw-settings-shipping.detail.placeholderDeliveryTime')"
-        :help-text="$t('webse-delivery-time.shippingMethod.fieldHelp')"
+        :help-text="webseUsePluginDeliveryTime ? $t('webse-delivery-time.shippingMethod.fieldHelp') : null"
         :error="shippingMethodDeliveryTimeIdError"
         required
     />

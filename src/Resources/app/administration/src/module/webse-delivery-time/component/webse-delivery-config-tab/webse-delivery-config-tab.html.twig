@@ -75,11 +75,9 @@
         <mt-card
             position-identifier="webse-delivery-config-cutoff"
             :title="$t('webse-delivery-time.config.cutoffTitle')"
+            :subtitle="$t('webse-delivery-time.config.cutoffHelp')"
             :is-loading="isLoading"
         >
-            <p class="webse-delivery-time-settings__help">
-                {{ $t('webse-delivery-time.config.cutoffHelp') }}
-            </p>
             <sw-container
                 columns="repeat(4, 1fr)"
                 gap="0 24px"
@@ -104,14 +102,9 @@
             :key="group.name"
             :position-identifier="'webse-delivery-config-display-' + group.name"
             :title="$t('webse-delivery-time.config.group_' + group.name)"
+            :subtitle="$te('webse-delivery-time.config.group_' + group.name + 'Help') ? $t('webse-delivery-time.config.group_' + group.name + 'Help') : undefined"
             :is-loading="isLoading"
         >
-            <p
-                v-if="$te('webse-delivery-time.config.group_' + group.name + 'Help')"
-                class="webse-delivery-time-settings__help"
-            >
-                {{ $t('webse-delivery-time.config.group_' + group.name + 'Help') }}
-            </p>
             <sw-container
                 columns="1fr 1fr"
                 gap="0 24px"
