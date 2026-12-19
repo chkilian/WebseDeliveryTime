@@ -150,7 +150,27 @@
             "productionMode_manualHelp": "You set the order status “In production” yourself in the order, then “In progress”. The delivery status stays “Open” until shipping.",
             "countdownMode": "Cut-off display",
             "countdownMode_deadline": "Time (\"by today, 2:00 pm\")",
-            "countdownMode_countdown": "Countdown (\"within 2 hrs 15 min\")"
+            "countdownMode_countdown": "Countdown (\"within 2 hrs 15 min\")",
+            "showOccasions": "Hint \"Arrives … days before Christmas\"",
+            "showOccasionsHelp": "Product page: next active occasion after the latest delivery day.",
+            "occasionWindow": "Occasion at most … days after delivery",
+            "group_occasion": "Occasions",
+            "group_occasionHelp": "\"Arrives 4 days before Christmas\" on the product page. Names in the sentence under text snippets.",
+            "occasionActive": "Active",
+            "occasionName": "Occasion",
+            "occasionDate": "Date (DD.MM.)",
+            "occasionNamePlaceholder": "Name in the sentence, e.g. \"Father's Day\"",
+            "occasionRule_easter": "Easter Sunday (movable)",
+            "occasionRule_mothersDay": "2nd Sunday in May",
+            "occasionAdd": "Add occasion",
+            "occasionRemove": "Remove",
+            "occasion": {
+                "valentine": "Valentine's Day",
+                "easter": "Easter",
+                "mothersDay": "Mother's Day",
+                "nicholas": "St Nicholas Day",
+                "christmas": "Christmas (Christmas Eve)"
+            }
         },
         "shippingMethod": {
             "hint": "The delivery time comes from \"Delivery Time & Vacation\": product time (the product delivery time) plus transit time per country and shipping method. The delivery time field below is not used.",
@@ -213,7 +233,16 @@
                 "orderWithinDelivery": "Countdown with delivery date",
                 "orderUntilDeadlineFree": "Cut-off with time, free shipping product",
                 "orderWithinDeliveryFree": "Cut-off with countdown, free shipping product",
-                "deliveryDateRange": "Delivery date as a range (in the cut-off)"
+                "deliveryDateRange": "Delivery date as a range (in the cut-off)",
+                "occasionHint": "Occasion: several days before",
+                "occasionHintSingle": "Occasion: one day before",
+                "occasion": {
+                    "valentine": "Name in sentence: Valentine's Day",
+                    "easter": "Name in sentence: Easter",
+                    "mothersDay": "Name in sentence: Mother's Day",
+                    "nicholas": "Name in sentence: St Nicholas",
+                    "christmas": "Name in sentence: Christmas"
+                }
             },
             "groups": {
                 "productPage": "Product page",

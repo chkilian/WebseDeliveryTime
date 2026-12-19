@@ -150,7 +150,27 @@
             "productionMode_manualHelp": "Sie setzen den Bestellstatus „In Fertigung“ selbst in der Bestellung, danach „In Bearbeitung“. Der Lieferstatus bleibt „Offen“ bis zum Versand.",
             "countdownMode": "Darstellung des Annahmeschlusses",
             "countdownMode_deadline": "Uhrzeit („bis heute, 14:00 Uhr“)",
-            "countdownMode_countdown": "Countdown („innerhalb von 2 Std. 15 Min.“)"
+            "countdownMode_countdown": "Countdown („innerhalb von 2 Std. 15 Min.“)",
+            "showOccasions": "Hinweis „Kommt … Tage vor Weihnachten an“",
+            "showOccasionsHelp": "Produktseite: nächster aktiver Anlass nach dem spätesten Liefertag.",
+            "occasionWindow": "Anlass höchstens … Tage nach der Lieferung",
+            "group_occasion": "Anlässe",
+            "group_occasionHelp": "„Kommt 4 Tage vor Weihnachten an“ auf der Produktseite. Namen im Satz unter Textbausteine.",
+            "occasionActive": "Aktiv",
+            "occasionName": "Anlass",
+            "occasionDate": "Datum (TT.MM.)",
+            "occasionNamePlaceholder": "Name im Satz, z. B. „dem Vatertag“",
+            "occasionRule_easter": "Ostersonntag (beweglich)",
+            "occasionRule_mothersDay": "2. Sonntag im Mai",
+            "occasionAdd": "Anlass hinzufügen",
+            "occasionRemove": "Entfernen",
+            "occasion": {
+                "valentine": "Valentinstag",
+                "easter": "Ostern",
+                "mothersDay": "Muttertag",
+                "nicholas": "Nikolaus",
+                "christmas": "Weihnachten (Heiligabend)"
+            }
         },
         "shippingMethod": {
             "hint": "Die Lieferzeit kommt aus „Lieferzeit & Urlaub“: Produktzeit (Lieferzeit des Produkts) plus Transportzeit je Land und Versandart. Das Feld Lieferzeit unten wird nicht gerechnet.",
@@ -213,7 +233,16 @@
                 "orderWithinDelivery": "Countdown mit Liefertermin",
                 "orderUntilDeadlineFree": "Annahmeschluss mit Uhrzeit, versandkostenfreies Produkt",
                 "orderWithinDeliveryFree": "Annahmeschluss mit Countdown, versandkostenfreies Produkt",
-                "deliveryDateRange": "Lieferdatum als Zeitraum (im Annahmeschluss)"
+                "deliveryDateRange": "Lieferdatum als Zeitraum (im Annahmeschluss)",
+                "occasionHint": "Anlass: mehrere Tage vorher",
+                "occasionHintSingle": "Anlass: einen Tag vorher",
+                "occasion": {
+                    "valentine": "Name im Satz: Valentinstag",
+                    "easter": "Name im Satz: Ostern",
+                    "mothersDay": "Name im Satz: Muttertag",
+                    "nicholas": "Name im Satz: Nikolaus",
+                    "christmas": "Name im Satz: Weihnachten"
+                }
             },
             "groups": {
                 "productPage": "Produktseite",

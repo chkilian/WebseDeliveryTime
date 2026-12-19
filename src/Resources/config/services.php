@@ -18,6 +18,7 @@ use Webse\DeliveryTime\Service\DeliveryTimeService;
 use Webse\DeliveryTime\Storefront\ProductPageSubscriber;
 use Webse\DeliveryTime\Storefront\VacationNoticeExtension;
 use Webse\DeliveryTime\Service\HolidayService;
+use Webse\DeliveryTime\Service\OccasionService;
 use Webse\DeliveryTime\Production\OrderPlacedSubscriber;
 use Webse\DeliveryTime\Production\ProductionFinishTask;
 use Webse\DeliveryTime\Production\ProductionFinishTaskHandler;
@@ -63,8 +64,10 @@ return static function (ContainerConfigurator $configurator): void {
     $services->set(CartSerializationSubscriber::class)->tag('kernel.event_subscriber');
 
     // Produktseite
+    $services->set(OccasionService::class)
+        ->args([service(SystemConfigService::class)]);
     $services->set(ProductPageSubscriber::class)
-        ->args([service(DeliveryTimeService::class), service(SystemConfigService::class)])
+        ->args([service(DeliveryTimeService::class), service(SystemConfigService::class), service(OccasionService::class)])
         ->tag('kernel.event_subscriber');
 
     // Urlaubshinweis (Twig-Funktion webse_delivery_vacation)

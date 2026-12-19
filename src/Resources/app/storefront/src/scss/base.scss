@@ -36,3 +36,10 @@
     padding: 0.5rem 0.75rem;
     font-size: 0.875rem;
 }
+
+// „Kommt 4 Tage vor Weihnachten an“: grün und fett wie im Vorbild
+.webse-delivery-occasion {
+    margin-bottom: 0.5rem;
+    color: var(--bs-success, #198754);
+    font-weight: 700;
+}

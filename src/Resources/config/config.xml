@@ -210,6 +210,21 @@
         </input-field>
 
         <input-field type="bool">
+            <name>showOccasions</name>
+            <label lang="de-DE">Hinweis „Kommt … Tage vor Weihnachten an“ (Anlässe)</label>
+            <label lang="en-GB">Hint "Arrives … days before Christmas" (occasions)</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="int">
+            <name>occasionWindow</name>
+            <label lang="de-DE">Anlass höchstens so viele Tage nach der Lieferung</label>
+            <label lang="en-GB">Occasion at most this many days after delivery</label>
+            <min>1</min>
+            <defaultValue>21</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
             <name>noticeAboveHeader</name>
             <label lang="de-DE">Urlaubshinweis über dem Header</label>
             <label lang="en-GB">Vacation notice above the header</label>

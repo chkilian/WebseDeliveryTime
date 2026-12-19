@@ -28,3 +28,6 @@
 - Mixed orders: the "being made" mail, the finish page and "My orders" show per item "Made for you"
   (with shipping date) or "Available immediately"; the cart marks made-to-order items. Unchanged mail
   texts of earlier versions are replaced on update.
+- Product page in a plain style: "(FREE) Delivery 4 – 11 January. Order within …", below it
+  "Available immediately". Occasions (display tab): "Arrives 4 days before Christmas", likewise
+  St Nicholas, Easter, Mother's Day, Valentine's Day and custom occasions, each switchable.

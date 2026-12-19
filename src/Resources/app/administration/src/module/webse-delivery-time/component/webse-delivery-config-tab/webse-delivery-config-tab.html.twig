@@ -181,6 +181,71 @@
                 </template>
             </sw-container>
 
+            {% block webse_delivery_config_tab_occasions %}
+            <div
+                v-if="group.name === 'occasion'"
+                class="webse-delivery-occasions"
+            >
+                <div class="webse-delivery-occasions__head">
+                    <span>{{ $t('webse-delivery-time.config.occasionActive') }}</span>
+                    <span>{{ $t('webse-delivery-time.config.occasionName') }}</span>
+                    <span>{{ $t('webse-delivery-time.config.occasionDate') }}</span>
+                    <span></span>
+                </div>
+                <div
+                    v-for="(row, index) in occasionRows"
+                    :key="index"
+                    class="webse-delivery-occasions__row"
+                >
+                    <mt-switch
+                        :model-value="!!row.active"
+                        :disabled="!canEdit"
+                        @update:model-value="updateOccasion(index, { active: $event })"
+                    />
+                    <span
+                        v-if="row.key"
+                        class="webse-delivery-occasions__name"
+                    >{{ occasionName(row) }}</span>
+                    <mt-text-field
+                        v-else
+                        :model-value="row.name"
+                        :disabled="!canEdit"
+                        :placeholder="$t('webse-delivery-time.config.occasionNamePlaceholder')"
+                        @update:model-value="updateOccasion(index, { name: $event })"
+                    />
+                    <span
+                        v-if="row.rule !== 'fixed'"
+                        class="webse-delivery-occasions__rule"
+                    >{{ $t('webse-delivery-time.config.occasionRule_' + row.rule) }}</span>
+                    <mt-text-field
+                        v-else
+                        :model-value="row.date"
+                        :disabled="!canEdit"
+                        placeholder="24.12."
+                        @update:model-value="updateOccasion(index, { date: $event })"
+                    />
+                    <mt-button
+                        v-if="!row.key"
+                        variant="secondary"
+                        size="small"
+                        :disabled="!canEdit"
+                        @click="removeOccasion(index)"
+                    >
+                        {{ $t('webse-delivery-time.config.occasionRemove') }}
+                    </mt-button>
+                    <span v-else></span>
+                </div>
+                <mt-button
+                    variant="secondary"
+                    size="small"
+                    :disabled="!canEdit"
+                    @click="addOccasion"
+                >
+                    {{ $t('webse-delivery-time.config.occasionAdd') }}
+                </mt-button>
+            </div>
+            {% endblock %}
+
             {% block webse_delivery_config_tab_variant %}
             <div
                 v-if="group.name === 'notice'"

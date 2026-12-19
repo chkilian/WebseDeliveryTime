@@ -35,6 +35,9 @@ export const DISPLAY_FIELDS = [
     { name: 'showFinish', type: 'bool', group: 'date' },
     { name: 'showCountdown', type: 'bool', group: 'date' },
     { name: 'countdownMode', type: 'select', group: 'date', options: ['countdown', 'deadline'] },
+    { name: 'showOccasions', type: 'bool', group: 'occasion' },
+    { name: 'occasionWindow', type: 'int', group: 'occasion' },
+    { name: 'occasions', type: 'occasions', group: 'occasion' },
     { name: 'noticeAboveHeader', type: 'bool', group: 'notice' },
     { name: 'noticeBelowHeader', type: 'bool', group: 'notice' },
     { name: 'noticeBuyBox', type: 'bool', group: 'notice' },
@@ -44,6 +47,18 @@ export const DISPLAY_FIELDS = [
     { name: 'wishDateEnabled', type: 'bool', group: 'wish' },
     { name: 'wishDateRequired', type: 'bool', group: 'wish' },
     { name: 'wishDateDays', type: 'int', group: 'wish' },
+];
+
+/**
+ * Anlässe für „Kommt 4 Tage vor Weihnachten an“, solange nichts gespeichert ist (wie OccasionService::DEFAULTS).
+ * rule: fixed (date TT.MM.), easter (Ostersonntag), mothersDay (2. Sonntag im Mai). key = fester Anlass.
+ */
+export const DEFAULT_OCCASIONS = [
+    { key: 'valentine', rule: 'fixed', date: '14.02.', active: true },
+    { key: 'easter', rule: 'easter', active: true },
+    { key: 'mothersDay', rule: 'mothersDay', active: true },
+    { key: 'nicholas', rule: 'fixed', date: '06.12.', active: true },
+    { key: 'christmas', rule: 'fixed', date: '24.12.', active: true },
 ];
 
 /**

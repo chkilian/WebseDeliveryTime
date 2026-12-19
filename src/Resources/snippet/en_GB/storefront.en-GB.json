@@ -26,6 +26,15 @@
         "wishDateHelp": "Choose the day the delivery should arrive.",
         "lineItemManufacturing": "Made for you",
         "lineItemManufacturingShip": "Made for you, expected to ship from %date%",
-        "lineItemAvailable": "Available immediately"
+        "lineItemAvailable": "Available immediately",
+        "occasionHint": "Arrives %days% days before %occasion%",
+        "occasionHintSingle": "Arrives one day before %occasion%",
+        "occasion": {
+            "valentine": "Valentine's Day",
+            "easter": "Easter",
+            "mothersDay": "Mother's Day",
+            "nicholas": "St Nicholas Day",
+            "christmas": "Christmas"
+        }
     }
 }

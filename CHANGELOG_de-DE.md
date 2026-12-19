@@ -28,3 +28,6 @@
 - Gemischte Bestellungen: Mail „wird gefertigt“, Abschlussseite und „Meine Bestellungen“ zeigen je
   Artikel „Wird für Sie gefertigt“ (mit Versanddatum) oder „Sofort lieferbar“, der Warenkorb markiert
   Artikel in Fertigung. Unveränderte Mailtexte früherer Stände werden beim Update ersetzt.
+- Produktseite schlicht wie im Vorbild: „(GRATIS) Lieferung 4. – 11. Januar. Bestellung innerhalb …“,
+  darunter „Sofort verfügbar“. Anlässe (Tab Anzeige): „Kommt 4 Tage vor Weihnachten an“, ebenso
+  Nikolaus, Ostern, Muttertag, Valentinstag und eigene Anlässe, je schaltbar.

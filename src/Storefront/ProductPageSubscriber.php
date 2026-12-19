@@ -12,6 +12,7 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Webse\DeliveryTime\Calculation\DeliveryInput;
 use Webse\DeliveryTime\Calculation\DeliveryRequest;
 use Webse\DeliveryTime\Service\DeliveryTimeService;
+use Webse\DeliveryTime\Service\OccasionService;
 use Webse\DeliveryTime\WebseDeliveryTime;
 
 /**
@@ -26,6 +27,7 @@ class ProductPageSubscriber implements EventSubscriberInterface
     public function __construct(
         private readonly DeliveryTimeService $service,
         private readonly SystemConfigService $config,
+        private readonly OccasionService $occasions,
     ) {
     }
 
@@ -122,6 +124,8 @@ class ProductPageSubscriber implements EventSubscriberInterface
             'restock' => $restockDays !== null && $manufacturing === null,
             'manufacturing' => $manufacturing !== null,
             'vacation' => $this->service->affectedByVacation($salesChannelId, $estimate),
+            // „Kommt 4 Tage vor Weihnachten an“: nächster Anlass nach dem spätesten Liefertag
+            'occasion' => $this->occasions->next($salesChannelId, $estimate->deliveryLatest),
         ];
     }
 }

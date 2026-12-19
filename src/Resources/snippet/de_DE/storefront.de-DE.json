@@ -26,6 +26,15 @@
         "wishDateHelp": "Wählen Sie einen Tag, an dem die Lieferung ankommen soll.",
         "lineItemManufacturing": "Wird für Sie gefertigt",
         "lineItemManufacturingShip": "Wird für Sie gefertigt, Versand voraussichtlich ab %date%",
-        "lineItemAvailable": "Sofort lieferbar"
+        "lineItemAvailable": "Sofort lieferbar",
+        "occasionHint": "Kommt %days% Tage vor %occasion% an",
+        "occasionHintSingle": "Kommt einen Tag vor %occasion% an",
+        "occasion": {
+            "valentine": "dem Valentinstag",
+            "easter": "Ostern",
+            "mothersDay": "dem Muttertag",
+            "nicholas": "Nikolaus",
+            "christmas": "Weihnachten"
+        }
     }
 }

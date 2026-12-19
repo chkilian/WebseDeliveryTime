@@ -49,6 +49,24 @@
         {% endblock %}
 
         {#
+            Wie im Vorbild „Kommt 4 Tage vor Weihnachten an“ (Christian 19.12.2026), für alle Anlässe aus den
+            Einstellungen (Tab Anzeige): Weihnachten, Nikolaus, Ostern, Muttertag, Valentinstag, eigene.
+            Name fester Anlässe aus webseDeliveryTime.occasion.<key> (mit Artikel: „dem Muttertag“).
+        #}
+        {% block webse_delivery_live_occasion %}
+            {% if estimate.occasion|default(null) %}
+                {% set webseOccasion = estimate.occasion.key ? ('webseDeliveryTime.occasion.' ~ estimate.occasion.key)|trans : estimate.occasion.name %}
+                <p class="webse-delivery-occasion">
+                    {% if estimate.occasion.days == 1 %}
+                        {{ 'webseDeliveryTime.occasionHintSingle'|trans({ '%occasion%': webseOccasion })|sw_sanitize }}
+                    {% else %}
+                        {{ 'webseDeliveryTime.occasionHint'|trans({ '%days%': estimate.occasion.days, '%occasion%': webseOccasion })|sw_sanitize }}
+                    {% endif %}
+                </p>
+            {% endif %}
+        {% endblock %}
+
+        {#
             Steht oben die Zeile mit Liefertermin, reicht hier die Verfügbarkeit („Sofort verfügbar“), wie im
             Vorbild. Ohne diese Zeile: Lieferzeitraum in Werktagen (Christian 19.12.2026).
         #}

@@ -168,3 +168,41 @@
         margin-right: 6px;
     }
 }
+
+// Anlässe („Kommt 4 Tage vor Weihnachten an“)
+.webse-delivery-occasions {
+    margin-top: 8px;
+
+    &__head,
+    &__row {
+        display: grid;
+        grid-template-columns: 60px 1fr 160px 110px;
+        gap: 16px;
+        align-items: center;
+    }
+
+    &__head {
+        margin-bottom: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--color-text-secondary-default, #52667a);
+    }
+
+    &__row {
+        min-height: 48px;
+        border-top: 1px solid var(--color-border-primary-default, #e0e6eb);
+
+        .mt-field,
+        .mt-switch {
+            margin-bottom: 0;
+        }
+    }
+
+    &__rule {
+        color: var(--color-text-secondary-default, #52667a);
+    }
+
+    > .mt-button {
+        margin-top: 16px;
+    }
+}

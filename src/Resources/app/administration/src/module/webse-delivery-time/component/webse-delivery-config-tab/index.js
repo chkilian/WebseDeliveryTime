@@ -1,5 +1,5 @@
 import template from './webse-delivery-config-tab.html.twig';
-import { ALERT_VARIANTS, CONFIG_DOMAIN, DISPLAY_FIELDS, SHIPPING_FIELDS, WEEKDAYS, configKey } from '../../util/config';
+import { ALERT_VARIANTS, CONFIG_DOMAIN, DEFAULT_OCCASIONS, DISPLAY_FIELDS, SHIPPING_FIELDS, WEEKDAYS, configKey } from '../../util/config';
 
 const { Criteria } = Shopware.Data;
 
@@ -54,7 +54,7 @@ Shopware.Component.register('webse-delivery-config-tab', {
         },
 
         displayGroups() {
-            return ['date', 'notice', 'wish'].map((group) => ({
+            return ['date', 'occasion', 'notice', 'wish'].map((group) => ({
                 name: group,
                 fields: this.fields.filter((field) => field.group === group),
             }));
@@ -90,6 +90,13 @@ Shopware.Component.register('webse-delivery-config-tab', {
 
         productionModeField() {
             return SHIPPING_FIELDS.find((field) => field.name === 'productionMode');
+        },
+
+        /** Anlässe: gespeicherte Liste, sonst die geerbte (Verkaufskanal), sonst die Standardliste. */
+        occasionRows() {
+            const rows = this.values.occasions ?? this.inherited.occasions ?? DEFAULT_OCCASIONS;
+
+            return Array.isArray(rows) ? rows : DEFAULT_OCCASIONS;
         },
 
         weekdayOptions() {
@@ -184,6 +191,28 @@ Shopware.Component.register('webse-delivery-config-tab', {
             }
 
             return options;
+        },
+
+        occasionName(row) {
+            return row.key ? this.$t(`webse-delivery-time.config.occasion.${row.key}`) : (row.name || '');
+        },
+
+        /** Änderung an einer Zeile: Liste kopieren, damit sie als eigener Wert gespeichert wird. */
+        updateOccasion(index, changes) {
+            const rows = this.occasionRows.map((row) => ({ ...row }));
+            rows[index] = { ...rows[index], ...changes };
+            this.values.occasions = rows;
+        },
+
+        addOccasion() {
+            this.values.occasions = [
+                ...this.occasionRows.map((row) => ({ ...row })),
+                { key: null, name: '', rule: 'fixed', date: '', active: true },
+            ];
+        },
+
+        removeOccasion(index) {
+            this.values.occasions = this.occasionRows.filter((row, position) => position !== index).map((row) => ({ ...row }));
         },
 
         setBool(name, selected) {
