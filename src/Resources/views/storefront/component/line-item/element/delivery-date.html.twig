@@ -6,12 +6,16 @@
     {% set webseCustomFields = lineItem.payload.customFields|default({}) %}
     {% if webseCustomFields.webse_delivery_custom_active|default(false) and webseCustomFields.webse_delivery_custom_text|default('')|trim is not empty %}
         {# Individuelle Lieferzeit: der Text vom Produkt statt eines Termins #}
-        {{ webseCustomFields.webse_delivery_custom_text|sw_sanitize }}
+        <div class="line-item-delivery-date">
+            {{ webseCustomFields.webse_delivery_custom_text|sw_sanitize }}
+        </div>
     {% elseif deliveryPosition is defined and deliveryPosition
         and deliveryPosition.deliveryDate.earliest|date('Y-m-d') == deliveryPosition.deliveryDate.latest|date('Y-m-d') %}
-        {{ 'webseDeliveryTime.deliveryPeriodDay'|trans({
-            '%date%': deliveryPosition.deliveryDate.earliest|format_date('short', locale=app.request.locale)
-        })|sw_sanitize }}
+        <div class="line-item-delivery-date">
+            {{ 'webseDeliveryTime.deliveryPeriodDay'|trans({
+                '%date%': deliveryPosition.deliveryDate.earliest|format_date('short', locale=app.request.locale)
+            })|sw_sanitize }}
+        </div>
     {% else %}
         {{ parent() }}
     {% endif %}
