@@ -1,9 +1,0 @@
-{% sw_extends '@Storefront/storefront/page/checkout/confirm/index.html.twig' %}
-
-{# WebseDeliveryTime: Urlaubshinweis auf der Bestellprüfung, bei den Hinweisen unter der Überschrift. #}
-{% block page_checkout_confirm_alerts %}
-    {{ parent() }}
-    {% if config('WebseDeliveryTime.config.noticeCheckout') is not same as(false) %}
-        {% sw_include '@Storefront/storefront/component/webse-vacation-notice.html.twig' with { vacation: webse_delivery_vacation(context), variant: 'box' } %}
-    {% endif %}
-{% endblock %}

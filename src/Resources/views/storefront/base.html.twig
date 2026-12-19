@@ -3,7 +3,8 @@
 {#
     WebseDeliveryTime: Urlaubshinweis als Leiste über oder unter dem Header (Einstellungen → Anzeige).
     Nicht im Checkout (Warenkorb, Anmeldung, Bestellprüfung, Abschluss), dort gelten die Einstellungen
-    „im Warenkorb“ und „im Checkout“. Nicht im Block base_header, den das Theme ersetzt.
+    „im Warenkorb“ (Box im Warenkorb) und „im gesamten Checkout“ (Leiste unter dem Kopf von Anmeldung
+    und Bestellprüfung). Nicht im Block base_header, den das Theme ersetzt.
 #}
 {% block base_esi_header %}
     {% set webseVacationRoute = app.request.attributes.get('_route')|default('') %}
@@ -16,9 +17,14 @@
 
 {% block base_main %}
     {% set webseVacationRoute = app.request.attributes.get('_route')|default('') %}
-    {% set webseVacation = webseVacationRoute starts with 'frontend.checkout.' ? null : webse_delivery_vacation(context) %}
-    {% if webseVacation and config('WebseDeliveryTime.config.noticeBelowHeader') == true %}
-        {% sw_include '@Storefront/storefront/component/webse-vacation-notice.html.twig' with { vacation: webseVacation, variant: 'bar' } %}
+    {% if webseVacationRoute in ['frontend.checkout.register.page', 'frontend.checkout.confirm.page'] %}
+        {# Kasse (Anmeldung, Bestellprüfung): eigene Einstellung „Im gesamten Checkout“. Hier statt in den
+           Checkout-Blöcken, weil der One-Page-Checkout von WebseCheckoutEnhancer diese ersetzt. #}
+        {% if config('WebseDeliveryTime.config.noticeCheckout') is not same as(false) %}
+            {% sw_include '@Storefront/storefront/component/webse-vacation-notice.html.twig' with { vacation: webse_delivery_vacation(context), variant: 'bar' } %}
+        {% endif %}
+    {% elseif not (webseVacationRoute starts with 'frontend.checkout.') and config('WebseDeliveryTime.config.noticeBelowHeader') == true %}
+        {% sw_include '@Storefront/storefront/component/webse-vacation-notice.html.twig' with { vacation: webse_delivery_vacation(context), variant: 'bar' } %}
     {% endif %}
     {{ parent() }}
 {% endblock %}
