@@ -11,6 +11,7 @@ use Webse\DeliveryTime\Entity\VacationDefinition;
 use Webse\DeliveryTime\Entity\VacationTranslationDefinition;
 use Webse\DeliveryTime\Extension\CountryExtension;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
+use Webse\DeliveryTime\Checkout\CartSerializationSubscriber;
 use Webse\DeliveryTime\Checkout\DeliveryDateProcessor;
 use Webse\DeliveryTime\Service\DeliveryTimeService;
 use Webse\DeliveryTime\Storefront\ProductPageSubscriber;
@@ -52,6 +53,7 @@ return static function (ContainerConfigurator $configurator): void {
     $services->set(DeliveryDateProcessor::class)
         ->args([service(DeliveryTimeService::class)])
         ->tag('shopware.cart.processor', ['priority' => -5050]);
+    $services->set(CartSerializationSubscriber::class)->tag('kernel.event_subscriber');
 
     // Produktseite
     $services->set(ProductPageSubscriber::class)
