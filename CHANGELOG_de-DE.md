@@ -25,3 +25,6 @@
   automatisch mit dem Zahlungseingang in Fertigung und am geplanten Fertigungsende oder beim Versand
   auf „In Bearbeitung“, oder der Händler setzt den Status per Klick. Der Lieferstatus bleibt „Offen“
   bis zum (teilweisen) Versand. Die Bestellung zeigt den geplanten Versand.
+- Gemischte Bestellungen: Mail „wird gefertigt“, Abschlussseite und „Meine Bestellungen“ zeigen je
+  Artikel „Wird für Sie gefertigt“ (mit Versanddatum) oder „Sofort lieferbar“, der Warenkorb markiert
+  Artikel in Fertigung. Unveränderte Mailtexte früherer Stände werden beim Update ersetzt.

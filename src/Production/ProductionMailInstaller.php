@@ -2,6 +2,7 @@
 
 namespace Webse\DeliveryTime\Production;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Shopware\Core\Defaults;
 use Shopware\Core\Framework\Context;
@@ -23,6 +24,15 @@ class ProductionMailInstaller
     private const SEQUENCE_ID = 'webse-delivery-time.flow.order-in-production.mail';
     /** Flow des Zwischenstands mit Lieferstatus „In Fertigung“ (nur Entwicklung), wird entfernt. */
     private const OLD_FLOW_ID = 'webse-delivery-time.flow.in-production';
+
+    /**
+     * MD5 früher ausgelieferter Standardtexte (HTML und Text, de/en). Steht in der Datenbank noch so ein
+     * unveränderter Text, ersetzt ihn das Update durch den aktuellen; geänderte Texte bleiben.
+     */
+    private const OLD_CONTENT_MD5 = [
+        '5a17d169dcbf18855479acec9f5f229e', '2d5d2b5271c9868bc22d68d1951d5f61',
+        '6fc08d9acb535cab902f9e597ca6410d', '057545d204d5988bf5e9946c37f5a648',
+    ];
 
     public function __construct(
         private readonly Connection $connection,
@@ -49,7 +59,9 @@ class ProductionMailInstaller
             ]),
         ]], $context);
 
-        if (!$this->exists($this->templateRepository, $templateId, $context)) {
+        if ($this->exists($this->templateRepository, $templateId, $context)) {
+            $this->refreshUnchangedContent($templateId, $languages);
+        } else {
             $this->templateRepository->create([[
                 'id' => $templateId,
                 'mailTemplateTypeId' => $typeId,
@@ -112,6 +124,29 @@ class ProductionMailInstaller
         $this->typeRepository->delete([['id' => Uuid::fromStringToHex(self::TYPE_ID)]], $context);
     }
 
+    /**
+     * @param array<string, 'de'|'en'> $languages
+     */
+    private function refreshUnchangedContent(string $templateId, array $languages): void
+    {
+        foreach ($languages as $languageId => $language) {
+            $this->connection->executeStatement(
+                'UPDATE `mail_template_translation`
+                    SET `content_html` = :html, `content_plain` = :plain, `updated_at` = NOW(3)
+                  WHERE `mail_template_id` = :template AND `language_id` = :language
+                    AND MD5(`content_html`) IN (:old) AND MD5(`content_plain`) IN (:old)',
+                [
+                    'html' => $language === 'de' ? self::HTML_DE : self::HTML_EN,
+                    'plain' => $language === 'de' ? self::PLAIN_DE : self::PLAIN_EN,
+                    'template' => Uuid::fromHexToBytes($templateId),
+                    'language' => Uuid::fromHexToBytes($languageId),
+                    'old' => self::OLD_CONTENT_MD5,
+                ],
+                ['old' => ArrayParameterType::STRING],
+            );
+        }
+    }
+
     private function exists(EntityRepository $repository, string $id, Context $context): bool
     {
         return $repository->searchIds(new Criteria([$id]), $context)->getTotal() > 0;
@@ -164,6 +199,9 @@ class ProductionMailInstaller
 {% set delivery = order.deliveries.first %}
 {% set shipFrom = delivery.customFields.webse_delivery_ship_from ?? null %}
 {% set productionEnd = delivery.customFields.webse_delivery_production_end ?? null %}
+{% set products = order.lineItems|filter(item => item.type == 'product') %}
+{% set mixed = products|filter(item => item.payload.customFields.webse_delivery_manufacturing|default(false))|length > 0
+    and products|filter(item => not item.payload.customFields.webse_delivery_manufacturing|default(false))|length > 0 %}
 <div style="font-family:arial; font-size:12px;">
     <p>
         {{ order.orderCustomer.salutation.translated.letterName }} {{ order.orderCustomer.firstName }} {{ order.orderCustomer.lastName }},<br>
@@ -180,6 +218,15 @@ class ProductionMailInstaller
             {% if delivery.shippingDateLatest and delivery.shippingDateLatest|date('Y-m-d') != delivery.shippingDateEarliest|date('Y-m-d') %}{{ delivery.shippingDateEarliest|date('d.m.Y') }} bis {{ delivery.shippingDateLatest|date('d.m.Y') }}{% else %}{{ delivery.shippingDateEarliest|date('d.m.Y') }}{% endif %}<br>
         {% endif %}
         <br>
+        <strong>Ihre Artikel:</strong><br>
+        {% for lineItem in order.lineItems|filter(item => item.type == 'product') %}
+            {{ lineItem.quantity }} × {{ lineItem.label }}: {% if lineItem.payload.customFields.webse_delivery_manufacturing|default(false) %}wird für Sie gefertigt{% else %}sofort lieferbar{% endif %}<br>
+        {% endfor %}
+        {% if mixed %}
+            <br>
+            Möchten Sie die sofort lieferbaren Artikel vorab erhalten? Antworten Sie einfach auf diese E-Mail. Sonst senden wir Ihnen alles zusammen in einem Paket.<br>
+        {% endif %}
+        <br>
         Sobald Ihre Bestellung unterwegs ist, erhalten Sie eine weitere Nachricht.<br>
         <br>
         Den aktuellen Status Ihrer Bestellung können Sie jederzeit auf unserer Webseite im Bereich „Mein Konto“ → „Meine Bestellungen“ abrufen:
@@ -192,6 +239,9 @@ TWIG;
 {% set delivery = order.deliveries.first %}
 {% set shipFrom = delivery.customFields.webse_delivery_ship_from ?? null %}
 {% set productionEnd = delivery.customFields.webse_delivery_production_end ?? null %}
+{% set products = order.lineItems|filter(item => item.type == 'product') %}
+{% set mixed = products|filter(item => item.payload.customFields.webse_delivery_manufacturing|default(false))|length > 0
+    and products|filter(item => not item.payload.customFields.webse_delivery_manufacturing|default(false))|length > 0 %}
 {{ order.orderCustomer.salutation.translated.letterName }} {{ order.orderCustomer.firstName }} {{ order.orderCustomer.lastName }},
 
 vielen Dank für Ihre Bestellung {{ order.orderNumber }} vom {{ order.orderDateTime|format_datetime('medium', 'none', locale='de-DE') }}.
@@ -202,6 +252,11 @@ Sie enthält Artikel, die wir eigens für Sie anfertigen. Ihre Bestellung ist je
 {% if delivery.shippingDateEarliest %}Voraussichtliche Lieferung: {% if delivery.shippingDateLatest and delivery.shippingDateLatest|date('Y-m-d') != delivery.shippingDateEarliest|date('Y-m-d') %}{{ delivery.shippingDateEarliest|date('d.m.Y') }} bis {{ delivery.shippingDateLatest|date('d.m.Y') }}{% else %}{{ delivery.shippingDateEarliest|date('d.m.Y') }}{% endif %}
 {% endif %}
 
+Ihre Artikel:
+{% for lineItem in order.lineItems|filter(item => item.type == 'product') %}{{ lineItem.quantity }} × {{ lineItem.label }}: {% if lineItem.payload.customFields.webse_delivery_manufacturing|default(false) %}wird für Sie gefertigt{% else %}sofort lieferbar{% endif %}
+{% endfor %}
+{% if mixed %}Möchten Sie die sofort lieferbaren Artikel vorab erhalten? Antworten Sie einfach auf diese E-Mail. Sonst senden wir Ihnen alles zusammen in einem Paket.
+{% endif %}
 Sobald Ihre Bestellung unterwegs ist, erhalten Sie eine weitere Nachricht.
 
 Den aktuellen Status Ihrer Bestellung können Sie jederzeit auf unserer Webseite im Bereich „Mein Konto“ → „Meine Bestellungen“ abrufen:
@@ -212,6 +267,9 @@ TWIG;
 {% set delivery = order.deliveries.first %}
 {% set shipFrom = delivery.customFields.webse_delivery_ship_from ?? null %}
 {% set productionEnd = delivery.customFields.webse_delivery_production_end ?? null %}
+{% set products = order.lineItems|filter(item => item.type == 'product') %}
+{% set mixed = products|filter(item => item.payload.customFields.webse_delivery_manufacturing|default(false))|length > 0
+    and products|filter(item => not item.payload.customFields.webse_delivery_manufacturing|default(false))|length > 0 %}
 <div style="font-family:arial; font-size:12px;">
     <p>
         {{ order.orderCustomer.salutation.translated.letterName }} {{ order.orderCustomer.firstName }} {{ order.orderCustomer.lastName }},<br>
@@ -228,6 +286,15 @@ TWIG;
             {% if delivery.shippingDateLatest and delivery.shippingDateLatest|date('Y-m-d') != delivery.shippingDateEarliest|date('Y-m-d') %}{{ delivery.shippingDateEarliest|date('d/m/Y') }} to {{ delivery.shippingDateLatest|date('d/m/Y') }}{% else %}{{ delivery.shippingDateEarliest|date('d/m/Y') }}{% endif %}<br>
         {% endif %}
         <br>
+        <strong>Your items:</strong><br>
+        {% for lineItem in order.lineItems|filter(item => item.type == 'product') %}
+            {{ lineItem.quantity }} × {{ lineItem.label }}: {% if lineItem.payload.customFields.webse_delivery_manufacturing|default(false) %}made for you{% else %}available immediately{% endif %}<br>
+        {% endfor %}
+        {% if mixed %}
+            <br>
+            Would you like to receive the items that are available immediately in advance? Simply reply to this email. Otherwise we will send everything together in one parcel.<br>
+        {% endif %}
+        <br>
         We will send you another message as soon as your order is on its way.<br>
         <br>
         You can check the current status of your order on our website under "My account" → "My orders" at any time:
@@ -240,6 +307,9 @@ TWIG;
 {% set delivery = order.deliveries.first %}
 {% set shipFrom = delivery.customFields.webse_delivery_ship_from ?? null %}
 {% set productionEnd = delivery.customFields.webse_delivery_production_end ?? null %}
+{% set products = order.lineItems|filter(item => item.type == 'product') %}
+{% set mixed = products|filter(item => item.payload.customFields.webse_delivery_manufacturing|default(false))|length > 0
+    and products|filter(item => not item.payload.customFields.webse_delivery_manufacturing|default(false))|length > 0 %}
 {{ order.orderCustomer.salutation.translated.letterName }} {{ order.orderCustomer.firstName }} {{ order.orderCustomer.lastName }},
 
 thank you for your order {{ order.orderNumber }} placed on {{ order.orderDateTime|format_datetime('medium', 'none', locale='en-GB') }}.
@@ -250,6 +320,11 @@ It contains items we make especially for you. Your order is now in production.
 {% if delivery.shippingDateEarliest %}Expected delivery: {% if delivery.shippingDateLatest and delivery.shippingDateLatest|date('Y-m-d') != delivery.shippingDateEarliest|date('Y-m-d') %}{{ delivery.shippingDateEarliest|date('d/m/Y') }} to {{ delivery.shippingDateLatest|date('d/m/Y') }}{% else %}{{ delivery.shippingDateEarliest|date('d/m/Y') }}{% endif %}
 {% endif %}
 
+Your items:
+{% for lineItem in order.lineItems|filter(item => item.type == 'product') %}{{ lineItem.quantity }} × {{ lineItem.label }}: {% if lineItem.payload.customFields.webse_delivery_manufacturing|default(false) %}made for you{% else %}available immediately{% endif %}
+{% endfor %}
+{% if mixed %}Would you like to receive the items that are available immediately in advance? Simply reply to this email. Otherwise we will send everything together in one parcel.
+{% endif %}
 We will send you another message as soon as your order is on its way.
 
 You can check the current status of your order on our website under "My account" → "My orders" at any time:

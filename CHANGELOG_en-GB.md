@@ -25,3 +25,6 @@
   to production automatically when payment is received and to "In progress" at the planned end of
   production or when shipped, or the merchant sets the status on click. The delivery status stays
   "Open" until (partial) shipping. The order shows the planned shipping date.
+- Mixed orders: the "being made" mail, the finish page and "My orders" show per item "Made for you"
+  (with shipping date) or "Available immediately"; the cart marks made-to-order items. Unchanged mail
+  texts of earlier versions are replaced on update.

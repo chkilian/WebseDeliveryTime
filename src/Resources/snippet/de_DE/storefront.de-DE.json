@@ -21,6 +21,9 @@
         "vacationNoticeProduct": "Bestellungen während unseres Urlaubs versenden wir ab %shipFrom%.",
         "wishDate": "Wunschliefertermin",
         "wishDatePlaceholder": "Frühestmöglich",
-        "wishDateHelp": "Wählen Sie einen Tag, an dem die Lieferung ankommen soll."
+        "wishDateHelp": "Wählen Sie einen Tag, an dem die Lieferung ankommen soll.",
+        "lineItemManufacturing": "Wird für Sie gefertigt",
+        "lineItemManufacturingShip": "Wird für Sie gefertigt, Versand voraussichtlich ab %date%",
+        "lineItemAvailable": "Sofort lieferbar"
     }
 }

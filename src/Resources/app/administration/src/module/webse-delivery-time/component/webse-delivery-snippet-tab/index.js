@@ -31,6 +31,9 @@ const GROUPS = [
             { key: 'deliveryPeriodRange', placeholders: '%from%, %to%' },
             { key: 'deliveryPeriodDay', placeholders: '%date%' },
             { key: 'expectedDelivery' },
+            { key: 'lineItemManufacturing' },
+            { key: 'lineItemManufacturingShip', placeholders: '%date%' },
+            { key: 'lineItemAvailable' },
         ],
     },
     {
