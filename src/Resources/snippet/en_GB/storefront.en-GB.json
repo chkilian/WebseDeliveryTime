@@ -10,7 +10,8 @@
         "hours": "%hours% hrs %minutes% min",
         "minutes": "%minutes% min",
         "expectedDelivery": "Expected delivery",
-        "vacationNotice": "We are on vacation. Orders will ship from %date%.",
+        "vacationNotice": "We are on vacation from %from% to %to%. Orders will ship from %shipFrom%.",
+        "vacationNoticeProduct": "Orders placed during our vacation will ship from %shipFrom%.",
         "wishDate": "Preferred delivery date",
         "wishDatePlaceholder": "As soon as possible",
         "wishDateHelp": "Choose the day the delivery should arrive."

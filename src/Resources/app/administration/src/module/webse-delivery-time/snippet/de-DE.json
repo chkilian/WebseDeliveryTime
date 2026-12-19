@@ -157,20 +157,27 @@
             "subtitle": "Texte im Shop. Über das Globus-Symbol je Sprache bearbeiten, gespeichert wird in der Modalbox.",
             "placeholders": "Platzhalter: {list}",
             "labels": {
-                "deliveryPeriod": "Beschriftung Lieferzeitraum",
-                "deliveryPeriodRange": "Lieferzeitraum mit Datum von–bis",
-                "deliveryPeriodDay": "Lieferung an einem Tag",
                 "available": "Sofort verfügbar",
+                "deliveryPeriodDays": "Lieferzeitraum in Werktagen, von–bis",
+                "deliveryPeriodDaysSingle": "Lieferzeitraum in Werktagen, ein Wert",
                 "orderUntil": "Annahmeschluss-Countdown",
                 "hours": "Restzeit in Stunden und Minuten",
                 "minutes": "Restzeit in Minuten",
+                "deliveryPeriod": "Beschriftung Lieferzeitraum",
+                "deliveryPeriodRange": "Lieferzeitraum mit Datum, von–bis",
+                "deliveryPeriodDay": "Lieferung an einem Tag",
                 "expectedDelivery": "Voraussichtliche Zustellung (Abschluss, Bestellung)",
                 "vacationNotice": "Urlaubshinweis (Standard, wenn am Urlaub kein Text steht)",
+                "vacationNoticeProduct": "Urlaubshinweis in der Kaufbox (Standard)",
                 "wishDate": "Wunschliefertermin",
-                "wishDatePlaceholder": "Wunschtermin: leer gelassen",
-                "wishDateHelp": "Wunschtermin: Hilfetext",
-                "deliveryPeriodDays": "Lieferzeitraum in Werktagen von–bis (Produktseite)",
-                "deliveryPeriodDaysSingle": "Lieferzeitraum in Werktagen, ein Wert (Produktseite)"
+                "wishDatePlaceholder": "Wunschtermin leer gelassen",
+                "wishDateHelp": "Wunschtermin: Hilfetext"
+            },
+            "groups": {
+                "productPage": "Produktseite",
+                "checkout": "Warenkorb, Checkout und Bestellung",
+                "vacation": "Urlaub",
+                "wishDate": "Wunschliefertermin"
             }
         }
     }

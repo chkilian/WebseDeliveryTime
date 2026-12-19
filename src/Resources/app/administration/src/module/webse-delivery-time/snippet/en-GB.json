@@ -157,20 +157,27 @@
             "subtitle": "Texts in the shop. Edit per language via the globe icon, saved in the dialog.",
             "placeholders": "Placeholders: {list}",
             "labels": {
-                "deliveryPeriod": "Label delivery period",
-                "deliveryPeriodRange": "Delivery period with dates from–to",
-                "deliveryPeriodDay": "Delivery on one day",
                 "available": "Available immediately",
+                "deliveryPeriodDays": "Delivery period in working days, from–to",
+                "deliveryPeriodDaysSingle": "Delivery period in working days, single value",
                 "orderUntil": "Cut-off countdown",
-                "hours": "Time left in hours and minutes",
-                "minutes": "Time left in minutes",
+                "hours": "Remaining time in hours and minutes",
+                "minutes": "Remaining time in minutes",
+                "deliveryPeriod": "Delivery period label",
+                "deliveryPeriodRange": "Delivery period with dates, from–to",
+                "deliveryPeriodDay": "Delivery on a single day",
                 "expectedDelivery": "Expected delivery (finish page, order)",
                 "vacationNotice": "Vacation notice (default if the vacation has no text)",
+                "vacationNoticeProduct": "Vacation notice in the buy box (default)",
                 "wishDate": "Preferred delivery date",
-                "wishDatePlaceholder": "Preferred date: left empty",
-                "wishDateHelp": "Preferred date: help text",
-                "deliveryPeriodDays": "Delivery period in working days from–to (product page)",
-                "deliveryPeriodDaysSingle": "Delivery period in working days, single value (product page)"
+                "wishDatePlaceholder": "Preferred date left empty",
+                "wishDateHelp": "Preferred date: help text"
+            },
+            "groups": {
+                "productPage": "Product page",
+                "checkout": "Cart, checkout and order",
+                "vacation": "Vacation",
+                "wishDate": "Preferred delivery date"
             }
         }
     }

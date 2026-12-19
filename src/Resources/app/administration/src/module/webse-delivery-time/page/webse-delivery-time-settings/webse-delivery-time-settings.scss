@@ -86,3 +86,26 @@
     color: var(--color-text-secondary-default, #52667a);
     font-size: var(--font-size-xs, 14px);
 }
+
+// Tab „Textbausteine“: Abstand zwischen den Feldern, Platzhalter klein unter dem Feld.
+.webse-delivery-snippet-tab {
+    &__field {
+        margin-bottom: 24px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        .sw-field,
+        .mt-field,
+        .sw-block-field {
+            margin-bottom: 0;
+        }
+    }
+
+    &__hint {
+        margin-top: 6px;
+        font-size: var(--font-size-xs, 12px);
+        color: var(--color-text-secondary-default, #52667a);
+    }
+}
