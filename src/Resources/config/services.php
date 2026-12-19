@@ -4,6 +4,7 @@ use Doctrine\DBAL\Connection;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Webse\DeliveryTime\Calculation\DeliveryDateCalculator;
 use Webse\DeliveryTime\Calendar\HolidayCalendar;
+use Webse\DeliveryTime\Controller\DeliveryInfoController;
 use Webse\DeliveryTime\Controller\DeliveryTimeAdminController;
 use Webse\DeliveryTime\Entity\HolidayDefinition;
 use Webse\DeliveryTime\Entity\TransitDefinition;
@@ -65,6 +66,13 @@ return static function (ContainerConfigurator $configurator): void {
     $services->set(VacationNoticeExtension::class)
         ->args([service(Connection::class), service(DeliveryTimeService::class)])
         ->tag('twig.extension');
+
+    // Produktseite: Lieferzeitraum und Annahmeschluss frisch nachladen (ohne HTTP-Cache)
+    $services->set(DeliveryInfoController::class)
+        ->public()
+        ->args([service('sales_channel.product.repository'), service(ProductPageSubscriber::class)])
+        ->call('setContainer', [service('service_container')])
+        ->tag('controller.service_arguments');
 
     // Admin-API
     $services->set(DeliveryTimeAdminController::class)

@@ -131,6 +131,24 @@ class DeliveryTimeService
     }
 
     /**
+     * Bis wann bestellt werden muss, damit dieser Termin gilt: Annahmeschluss am Bestelltag (heute oder,
+     * nach Annahmeschluss bzw. am Wochenende, der nächste Versandtag). null ohne Annahmeschluss an dem Tag.
+     */
+    public function orderDeadline(string $salesChannelId, DeliveryEstimate $estimate): ?\DateTimeImmutable
+    {
+        if ($estimate->cutoff !== null) {
+            return $estimate->cutoff;
+        }
+        $settings = $this->settings($salesChannelId);
+        $time = $settings['cutoffs'][(int) $estimate->orderDay->format('N')] ?? null;
+        if ($time === null || !preg_match('/^(\d{1,2}):(\d{2})$/', $time, $match)) {
+            return null;
+        }
+
+        return $estimate->orderDay->setTimezone($settings['timezone'])->setTime((int) $match[1], (int) $match[2]);
+    }
+
+    /**
      * Verschiebt ein Urlaub diesen Termin? Ja, wenn ein Urlaubszeitraum zwischen Bestelltag und spätestem
      * Versandtag liegt (für „Lieferzeitraum wegen Urlaub“).
      */

@@ -96,7 +96,22 @@ class ProductPageSubscriber implements EventSubscriberInterface
         $stateId = $location->getState()?->getId();
         $salesChannelId = $context->getSalesChannelId();
 
+        $deadline = $this->service->orderDeadline($salesChannelId, $estimate);
+        $timezone = $this->service->settings($salesChannelId)['timezone'];
+        $today = (new \DateTimeImmutable('now', $timezone))->format('Y-m-d');
+        $deadlineDate = $deadline?->format('Y-m-d');
+
         return [
+            'deadline' => $deadline?->format(\DATE_ATOM),
+            'deadlineTime' => $deadline?->format('H:i'),
+            'deadlineDate' => $deadlineDate,
+            'deadlineDay' => match (true) {
+                $deadlineDate === null => null,
+                $deadlineDate === $today => 'today',
+                $deadlineDate === (new \DateTimeImmutable($today))->modify('+1 day')->format('Y-m-d') => 'tomorrow',
+                default => 'weekday',
+            },
+            'productId' => $product->getId(),
             'daysMin' => $this->service->workdaysUntil($salesChannelId, $countryId, $stateId, $estimate->deliveryEarliest),
             'daysMax' => $this->service->workdaysUntil($salesChannelId, $countryId, $stateId, $estimate->deliveryLatest),
             'earliest' => $estimate->deliveryEarliest->format('Y-m-d'),

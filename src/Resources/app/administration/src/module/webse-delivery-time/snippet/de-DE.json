@@ -117,7 +117,7 @@
             "showCart": "Warenkorb und Offcanvas",
             "showCheckout": "Bestellprüfung",
             "showFinish": "Bestellabschlussseite",
-            "showCountdown": "Countdown bis zum Annahmeschluss",
+            "showCountdown": "Annahmeschluss mit Liefertermin",
             "noticeAboveHeader": "Über dem Header",
             "noticeBelowHeader": "Unter dem Header",
             "noticeBuyBox": "In der Kaufbox",
@@ -142,7 +142,10 @@
             "manufacturingSubtitle": "Produktzeit = Herstellungszeit statt der Lieferzeit des Produkts. Dazu kommt die Transportzeit.",
             "manufacturingMin": "Herstellungszeit min. (Werktage)",
             "manufacturingMinHelp": "Gilt für Produkte „in Fertigung“ ohne eigene Herstellungszeit am Produkt.",
-            "manufacturingMax": "Herstellungszeit max. (Werktage)"
+            "manufacturingMax": "Herstellungszeit max. (Werktage)",
+            "countdownMode": "Darstellung des Annahmeschlusses",
+            "countdownMode_deadline": "Uhrzeit („bis heute, 14:00 Uhr“)",
+            "countdownMode_countdown": "Countdown („innerhalb von 2 Std. 15 Min.“)"
         },
         "shippingMethod": {
             "hint": "Die Lieferzeit kommt aus „Lieferzeit & Urlaub“: Produktzeit (Lieferzeit des Produkts) plus Transportzeit je Land und Versandart. Das Feld Lieferzeit unten wird nicht gerechnet.",
@@ -183,9 +186,8 @@
                 "deliveryPeriodDaysSingle": "Lieferzeitraum in Werktagen, ein Wert",
                 "deliveryPeriodDaysVacation": "Lieferzeitraum während eines Urlaubs, von–bis",
                 "deliveryPeriodDaysSingleVacation": "Lieferzeitraum während eines Urlaubs, ein Wert",
-                "orderUntil": "Annahmeschluss-Countdown",
-                "hours": "Restzeit in Stunden und Minuten",
-                "minutes": "Restzeit in Minuten",
+                "hours": "Countdown: Stunden und Minuten",
+                "minutes": "Countdown: nur Minuten",
                 "deliveryPeriod": "Beschriftung Lieferzeitraum",
                 "deliveryPeriodRange": "Lieferzeitraum mit Datum, von–bis",
                 "deliveryPeriodDay": "Lieferung an einem Tag",
@@ -194,7 +196,12 @@
                 "vacationNoticeProduct": "Urlaubshinweis in der Kaufbox (Standard)",
                 "wishDate": "Wunschliefertermin",
                 "wishDatePlaceholder": "Wunschtermin leer gelassen",
-                "wishDateHelp": "Wunschtermin: Hilfetext"
+                "wishDateHelp": "Wunschtermin: Hilfetext",
+                "orderUntilDeadline": "Annahmeschluss mit Liefertermin",
+                "deadlineToday": "Annahmeschluss heute",
+                "deadlineTomorrow": "Annahmeschluss morgen",
+                "deadlineWeekday": "Annahmeschluss an einem anderen Tag",
+                "orderWithinDelivery": "Countdown mit Liefertermin"
             },
             "groups": {
                 "productPage": "Produktseite",

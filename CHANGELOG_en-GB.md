@@ -19,3 +19,5 @@
   (each switchable). The finish page shows the expected delivery.
 - Made-to-order products (product → deliverability): product time = manufacturing time (per product or
   plugin default) instead of the product delivery time, plus transit time.
+- Cut-off on the product page: "Order by today, 2:00 pm to receive your order by …" or as a
+  countdown, loaded without HTTP cache.

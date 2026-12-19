@@ -1,0 +1,97 @@
+{#
+    WebseDeliveryTime: Lieferzeitraum und Annahmeschluss auf der Produktseite. Wird beim Laden der Seite
+    über frontend.webse-delivery.product frisch nachgeladen (ohne HTTP-Cache) und nach Ablauf des
+    Annahmeschlusses erneut. Parameter: estimate (Erweiterung webseDeliveryEstimate), variant (available|restock).
+#}
+{% block webse_delivery_live %}
+    {% set webseVariant = variant|default('available') %}
+    <div class="webse-delivery-live"
+         data-webse-delivery-live="{{ path('frontend.webse-delivery.product', { productId: estimate.productId, variant: webseVariant }) }}">
+        {% block webse_delivery_live_period %}
+            <p class="delivery-information delivery-{{ webseVariant }}">
+                <span class="delivery-status-indicator {{ webseVariant == 'available' ? 'bg-success' : 'bg-warning' }}"></span>
+                {% if webseVariant == 'available' %}{{ 'webseDeliveryTime.available'|trans|sw_sanitize }}, {% endif %}
+                {% sw_include '@Storefront/storefront/component/webse-delivery-period-days.html.twig' with { estimate: estimate } %}
+            </p>
+        {% endblock %}
+
+        {% block webse_delivery_live_cutoff %}
+            {% if estimate.deadline and config('WebseDeliveryTime.config.showCountdown') is not same as(false) %}
+                {% set webseLocale = app.request.locale %}
+                {% set webseDate = estimate.latest|format_date(pattern='EEE, dd.MM.', locale=webseLocale) %}
+                {% if config('WebseDeliveryTime.config.countdownMode') == 'countdown' %}
+                    {% set webseTemplate = 'webseDeliveryTime.orderWithinDelivery'|trans({ '%time%': '%time%', '%date%': webseDate }) %}
+                    <p class="webse-delivery-cutoff"
+                       data-webse-deadline="{{ estimate.deadline }}"
+                       data-webse-countdown="{{ webseTemplate }}"
+                       data-webse-hours="{{ 'webseDeliveryTime.hours'|trans({ '%hours%': '%hours%', '%minutes%': '%minutes%' }) }}"
+                       data-webse-minutes="{{ 'webseDeliveryTime.minutes'|trans({ '%minutes%': '%minutes%' }) }}">
+                        {{ 'webseDeliveryTime.orderUntilDeadline'|trans({
+                            '%deadline%': ('webseDeliveryTime.deadline' ~ (estimate.deadlineDay == 'today' ? 'Today' : (estimate.deadlineDay == 'tomorrow' ? 'Tomorrow' : 'Weekday')))|trans({ '%time%': estimate.deadlineTime, '%weekday%': estimate.deadlineDate|format_date(pattern='EEEE', locale=webseLocale) }),
+                            '%date%': webseDate
+                        })|sw_sanitize }}
+                    </p>
+                {% else %}
+                    <p class="webse-delivery-cutoff" data-webse-deadline="{{ estimate.deadline }}">
+                        {{ 'webseDeliveryTime.orderUntilDeadline'|trans({
+                            '%deadline%': ('webseDeliveryTime.deadline' ~ (estimate.deadlineDay == 'today' ? 'Today' : (estimate.deadlineDay == 'tomorrow' ? 'Tomorrow' : 'Weekday')))|trans({ '%time%': estimate.deadlineTime, '%weekday%': estimate.deadlineDate|format_date(pattern='EEEE', locale=webseLocale) }),
+                            '%date%': webseDate
+                        })|sw_sanitize }}
+                    </p>
+                {% endif %}
+            {% endif %}
+        {% endblock %}
+    </div>
+
+    {% block webse_delivery_live_script %}
+        <script>
+            (function () {
+                if (window.webseDeliveryLive) { return; }
+                window.webseDeliveryLive = { last: {} };
+
+                function refresh(box) {
+                    if (!box) { return; }
+                    var url = box.getAttribute('data-webse-delivery-live');
+                    var now = Date.now();
+                    if (window.webseDeliveryLive.last[url] && now - window.webseDeliveryLive.last[url] < 60000) { return; }
+                    window.webseDeliveryLive.last[url] = now;
+                    fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' })
+                        .then(function (response) { return response.status === 200 ? response.text() : null; })
+                        .then(function (html) { if (html && box.isConnected) { box.outerHTML = html; tick(); } })
+                        .catch(function () {});
+                }
+
+                function tick() {
+                    document.querySelectorAll('[data-webse-deadline]').forEach(function (element) {
+                        var rest = Date.parse(element.getAttribute('data-webse-deadline')) - Date.now();
+                        if (rest <= 0) {
+                            refresh(element.closest('[data-webse-delivery-live]'));
+                            return;
+                        }
+                        var template = element.getAttribute('data-webse-countdown');
+                        if (!template) { return; }
+                        var total = Math.max(1, Math.ceil(rest / 60000));
+                        var hours = Math.floor(total / 60);
+                        var minutes = total % 60;
+                        var time = hours > 0
+                            ? element.getAttribute('data-webse-hours').replace('%hours%', hours).replace('%minutes%', minutes)
+                            : element.getAttribute('data-webse-minutes').replace('%minutes%', minutes);
+                        element.textContent = template.replace('%time%', time);
+                    });
+                }
+
+                function start() {
+                    document.querySelectorAll('[data-webse-delivery-live]').forEach(refresh);
+                    tick();
+                    window.setInterval(tick, 30000);
+                }
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', start);
+                } else {
+                    start();
+                }
+            })();
+        </script>
+    {% endblock %}
+{% endblock %}

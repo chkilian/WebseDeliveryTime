@@ -117,7 +117,7 @@
             "showCart": "Cart and off-canvas",
             "showCheckout": "Confirm page",
             "showFinish": "Finish page",
-            "showCountdown": "Countdown to the cut-off time",
+            "showCountdown": "Cut-off with delivery date",
             "noticeAboveHeader": "Above the header",
             "noticeBelowHeader": "Below the header",
             "noticeBuyBox": "In the buy box",
@@ -142,7 +142,10 @@
             "manufacturingSubtitle": "Product time = manufacturing time instead of the product delivery time. Transit time is added.",
             "manufacturingMin": "Manufacturing time min. (working days)",
             "manufacturingMinHelp": "Applies to made-to-order products without their own manufacturing time.",
-            "manufacturingMax": "Manufacturing time max. (working days)"
+            "manufacturingMax": "Manufacturing time max. (working days)",
+            "countdownMode": "Cut-off display",
+            "countdownMode_deadline": "Time (\"by today, 2:00 pm\")",
+            "countdownMode_countdown": "Countdown (\"within 2 hrs 15 min\")"
         },
         "shippingMethod": {
             "hint": "The delivery time comes from \"Delivery Time & Vacation\": product time (the product delivery time) plus transit time per country and shipping method. The delivery time field below is not used.",
@@ -183,9 +186,8 @@
                 "deliveryPeriodDaysSingle": "Delivery period in working days, single value",
                 "deliveryPeriodDaysVacation": "Delivery period during a vacation, from–to",
                 "deliveryPeriodDaysSingleVacation": "Delivery period during a vacation, single value",
-                "orderUntil": "Cut-off countdown",
-                "hours": "Remaining time in hours and minutes",
-                "minutes": "Remaining time in minutes",
+                "hours": "Countdown: hours and minutes",
+                "minutes": "Countdown: minutes only",
                 "deliveryPeriod": "Delivery period label",
                 "deliveryPeriodRange": "Delivery period with dates, from–to",
                 "deliveryPeriodDay": "Delivery on a single day",
@@ -194,7 +196,12 @@
                 "vacationNoticeProduct": "Vacation notice in the buy box (default)",
                 "wishDate": "Preferred delivery date",
                 "wishDatePlaceholder": "Preferred date left empty",
-                "wishDateHelp": "Preferred date: help text"
+                "wishDateHelp": "Preferred date: help text",
+                "orderUntilDeadline": "Cut-off with delivery date",
+                "deadlineToday": "Cut-off today",
+                "deadlineTomorrow": "Cut-off tomorrow",
+                "deadlineWeekday": "Cut-off on another day",
+                "orderWithinDelivery": "Countdown with delivery date"
             },
             "groups": {
                 "productPage": "Product page",

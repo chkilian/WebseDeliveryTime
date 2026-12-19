@@ -152,6 +152,14 @@
                         :help-text="help(field.name)"
                         @update:model-value="setBool(field.name, $event)"
                     />
+                    <mt-select
+                        v-else-if="field.type === 'select'"
+                        :model-value="values[field.name] ?? (isChannel ? 'inherit' : field.options[0])"
+                        :options="selectOptions(field)"
+                        :disabled="!canEdit"
+                        :label="label(field.name)"
+                        @update:model-value="values[field.name] = $event === 'inherit' ? null : $event"
+                    />
                     <mt-number-field
                         v-else-if="field.type === 'int'"
                         v-model="values[field.name]"

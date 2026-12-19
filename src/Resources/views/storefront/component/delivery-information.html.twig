@@ -30,11 +30,7 @@
     {% set webseEstimate = product.extensions.webseDeliveryEstimate|default(null) %}
     {% if webseEstimate %}
         <link itemprop="availability" href="http://schema.org/InStock">
-        <p class="delivery-information delivery-available">
-            <span class="delivery-status-indicator bg-success"></span>
-            {{ 'webseDeliveryTime.available'|trans|sw_sanitize }},
-            {% sw_include '@Storefront/storefront/component/webse-delivery-period-days.html.twig' with { estimate: webseEstimate } %}
-        </p>
+        {% sw_include '@Storefront/storefront/component/webse-delivery-live.html.twig' with { estimate: webseEstimate, variant: 'available' } %}
     {% else %}
         {{ parent() }}
     {% endif %}
@@ -44,10 +40,7 @@
     {% set webseEstimate = product.extensions.webseDeliveryEstimate|default(null) %}
     {% if webseEstimate %}
         <link itemprop="availability" href="http://schema.org/LimitedAvailability">
-        <p class="delivery-information delivery-restock">
-            <span class="delivery-status-indicator bg-warning"></span>
-            {% sw_include '@Storefront/storefront/component/webse-delivery-period-days.html.twig' with { estimate: webseEstimate } %}
-        </p>
+        {% sw_include '@Storefront/storefront/component/webse-delivery-live.html.twig' with { estimate: webseEstimate, variant: 'restock' } %}
     {% else %}
         {{ parent() }}
     {% endif %}

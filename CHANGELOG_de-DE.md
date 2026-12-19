@@ -19,3 +19,5 @@
   Bestellprüfung (je schaltbar). Bestellabschluss zeigt die voraussichtliche Zustellung.
 - Produkte in Fertigung (Produkt → Lieferbarkeit): Produktzeit = Herstellungszeit (je Produkt oder
   Standard der Plugin-Seite) statt der Lieferzeit des Produkts, dazu die Transportzeit.
+- Annahmeschluss auf der Produktseite: „Bestellen Sie bis heute, 14:00 Uhr, dann erhalten Sie Ihre
+  Bestellung bis …“ oder als Countdown, ohne HTTP-Cache nachgeladen.

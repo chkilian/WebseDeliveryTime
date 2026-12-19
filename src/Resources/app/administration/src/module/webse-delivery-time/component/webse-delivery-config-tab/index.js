@@ -165,6 +165,18 @@ Shopware.Component.register('webse-delivery-config-tab', {
             this.values.noticeVariant = value;
         },
 
+        selectOptions(field) {
+            const options = field.options.map((value) => ({
+                value,
+                label: this.$t(`webse-delivery-time.config.${field.name}_${value}`),
+            }));
+            if (this.isChannel) {
+                options.unshift({ value: 'inherit', label: this.$t('webse-delivery-time.config.inherit') });
+            }
+
+            return options;
+        },
+
         setBool(name, selected) {
             this.values[name] = selected === 'inherit' ? null : selected === 'true';
         },

@@ -182,9 +182,20 @@
 
         <input-field type="bool">
             <name>showCountdown</name>
-            <label lang="de-DE">Countdown bis zum Annahmeschluss</label>
-            <label lang="en-GB">Countdown to the cut-off time</label>
+            <label lang="de-DE">Annahmeschluss mit Liefertermin</label>
+            <label lang="en-GB">Cut-off with delivery date</label>
             <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="single-select">
+            <name>countdownMode</name>
+            <label lang="de-DE">Darstellung des Annahmeschlusses</label>
+            <label lang="en-GB">Cut-off display</label>
+            <options>
+                <option><id>deadline</id><name lang="de-DE">Uhrzeit</name><name lang="en-GB">Time</name></option>
+                <option><id>countdown</id><name lang="de-DE">Countdown</name><name lang="en-GB">Countdown</name></option>
+            </options>
+            <defaultValue>deadline</defaultValue>
         </input-field>
 
         <input-field type="bool">
