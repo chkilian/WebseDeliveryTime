@@ -168,7 +168,9 @@
                 "vacationNotice": "Vacation notice (default if the vacation has no text)",
                 "wishDate": "Preferred delivery date",
                 "wishDatePlaceholder": "Preferred date: left empty",
-                "wishDateHelp": "Preferred date: help text"
+                "wishDateHelp": "Preferred date: help text",
+                "deliveryPeriodDays": "Delivery period in working days from–to (product page)",
+                "deliveryPeriodDaysSingle": "Delivery period in working days, single value (product page)"
             }
         }
     }

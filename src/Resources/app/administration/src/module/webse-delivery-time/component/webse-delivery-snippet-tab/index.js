@@ -9,6 +9,8 @@ const SNIPPETS = [
     { key: 'deliveryPeriod' },
     { key: 'deliveryPeriodRange', placeholders: '%from%, %to%' },
     { key: 'deliveryPeriodDay', placeholders: '%date%' },
+    { key: 'deliveryPeriodDays', placeholders: '%from%, %to%' },
+    { key: 'deliveryPeriodDaysSingle', placeholders: '%days%' },
     { key: 'available' },
     { key: 'orderUntil', placeholders: '%time%' },
     { key: 'hours', placeholders: '%hours%, %minutes%' },

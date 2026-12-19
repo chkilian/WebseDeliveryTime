@@ -3,6 +3,8 @@
         "deliveryPeriod": "Lieferzeitraum",
         "deliveryPeriodRange": "Lieferzeitraum: %from% – %to%",
         "deliveryPeriodDay": "Lieferung am %date%",
+        "deliveryPeriodDays": "Lieferzeitraum: %from%–%to% Werktage",
+        "deliveryPeriodDaysSingle": "Lieferzeitraum: %days% Werktage",
         "available": "Sofort verfügbar",
         "orderUntil": "Bestellen Sie innerhalb von %time%, damit Ihre Bestellung noch heute bearbeitet wird.",
         "hours": "%hours% Std. %minutes% Min.",

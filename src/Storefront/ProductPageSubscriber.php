@@ -16,7 +16,8 @@ use Webse\DeliveryTime\WebseDeliveryTime;
 
 /**
  * Produktseite: derselbe Lieferzeitraum wie im Warenkorb (Versandart und Lieferland aus dem Kontext,
- * Menge = Mindestabnahme). Hängt als Erweiterung „webseDeliveryEstimate“ am Produkt.
+ * Menge = Mindestabnahme), angezeigt in Werktagen ab heute (Christian 19.12.2026: Tage statt Datum).
+ * Hängt als Erweiterung „webseDeliveryEstimate“ am Produkt.
  */
 class ProductPageSubscriber implements EventSubscriberInterface
 {
@@ -89,7 +90,13 @@ class ProductPageSubscriber implements EventSubscriberInterface
             return null;
         }
 
+        $countryId = $location->getCountry()->getId();
+        $stateId = $location->getState()?->getId();
+        $salesChannelId = $context->getSalesChannelId();
+
         return [
+            'daysMin' => $this->service->workdaysUntil($salesChannelId, $countryId, $stateId, $estimate->deliveryEarliest),
+            'daysMax' => $this->service->workdaysUntil($salesChannelId, $countryId, $stateId, $estimate->deliveryLatest),
             'earliest' => $estimate->deliveryEarliest->format('Y-m-d'),
             'latest' => $estimate->deliveryLatest->format('Y-m-d'),
             'sameDay' => $estimate->deliveryEarliest->format('Y-m-d') === $estimate->deliveryLatest->format('Y-m-d'),

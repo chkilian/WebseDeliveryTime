@@ -1,0 +1,8 @@
+{# Lieferzeitraum in Werktagen ab heute (Produktseite): „Lieferzeitraum: 6–9 Werktage“ bzw. „… 6 Werktage“. #}
+{% block webse_delivery_period_days %}
+    {%- if estimate.daysMin == estimate.daysMax -%}
+        {{ 'webseDeliveryTime.deliveryPeriodDaysSingle'|trans({ '%days%': estimate.daysMin })|sw_sanitize }}
+    {%- else -%}
+        {{ 'webseDeliveryTime.deliveryPeriodDays'|trans({ '%from%': estimate.daysMin, '%to%': estimate.daysMax })|sw_sanitize }}
+    {%- endif -%}
+{% endblock %}

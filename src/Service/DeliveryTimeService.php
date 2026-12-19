@@ -98,6 +98,27 @@ class DeliveryTimeService
     }
 
     /**
+     * Werktage (Mo–Fr ohne Feiertage im Lieferland) von heute bis $day, für „Lieferzeitraum: 6–9 Werktage“.
+     */
+    public function workdaysUntil(string $salesChannelId, string $countryId, ?string $stateId, \DateTimeImmutable $day, ?\DateTimeImmutable $now = null): int
+    {
+        $settings = $this->settings($salesChannelId);
+        $today = ($now ?? new \DateTimeImmutable())->setTimezone($settings['timezone'])->setTime(0, 0);
+        $target = $day->setTime(0, 0);
+        $years = [(int) $today->format('Y'), (int) $today->format('Y') + 1];
+        $calendar = new WorkdayCalendar([1, 2, 3, 4, 5], $this->holidays($countryId, $stateId, $years));
+
+        $count = 0;
+        for ($cursor = $today->modify('+1 day'); $cursor <= $target && $count < 400; $cursor = $cursor->modify('+1 day')) {
+            if ($calendar->isOpen($cursor)) {
+                ++$count;
+            }
+        }
+
+        return $count;
+    }
+
+    /**
      * Transportzeit: Werte der Versandart, leere Werte aus dem Standard des Landes.
      *
      * @return ?array{min: int, max: int, saturday: bool}

@@ -168,7 +168,9 @@
                 "vacationNotice": "Urlaubshinweis (Standard, wenn am Urlaub kein Text steht)",
                 "wishDate": "Wunschliefertermin",
                 "wishDatePlaceholder": "Wunschtermin: leer gelassen",
-                "wishDateHelp": "Wunschtermin: Hilfetext"
+                "wishDateHelp": "Wunschtermin: Hilfetext",
+                "deliveryPeriodDays": "Lieferzeitraum in Werktagen von–bis (Produktseite)",
+                "deliveryPeriodDaysSingle": "Lieferzeitraum in Werktagen, ein Wert (Produktseite)"
             }
         }
     }
