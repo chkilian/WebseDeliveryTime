@@ -22,19 +22,21 @@
 
         {% if webseVariant == 'bar' %}
             {% block webse_vacation_notice_bar %}
-                <div class="webse-vacation-notice webse-vacation-notice--bar" role="status">
+                <div class="alert alert-warning webse-vacation-notice webse-vacation-notice--bar" role="status">
                     <div class="container">{{ webseNoticeHtml|raw }}</div>
                 </div>
             {% endblock %}
         {% elseif webseVariant == 'product' %}
             {% block webse_vacation_notice_product %}
-                <p class="webse-vacation-notice webse-vacation-notice--product" role="status">
-                    {{ webseNoticeHtml|raw }}
-                </p>
+                <div class="alert alert-warning webse-vacation-notice webse-vacation-notice--product" role="status">
+                    <div class="alert-content-container">
+                        <div class="alert-content">{{ webseNoticeHtml|raw }}</div>
+                    </div>
+                </div>
             {% endblock %}
         {% else %}
             {% block webse_vacation_notice_box %}
-                <div class="alert alert-info webse-vacation-notice webse-vacation-notice--box" role="status">
+                <div class="alert alert-warning webse-vacation-notice webse-vacation-notice--box" role="status">
                     <div class="alert-content-container">
                         <div class="alert-content">{{ webseNoticeHtml|raw }}</div>
                     </div>
