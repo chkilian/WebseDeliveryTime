@@ -1,20 +1,12 @@
 {#
     WebseDeliveryTime: Lieferzeitraum und Annahmeschluss auf der Produktseite. Wird beim Laden der Seite
     über frontend.webse-delivery.product frisch nachgeladen (ohne HTTP-Cache) und nach Ablauf des
-    Annahmeschlusses erneut. Parameter: estimate (Erweiterung webseDeliveryEstimate), variant (available|restock).
+    Annahmeschlusses erneut. Der Annahmeschluss steht über dem Lieferzeitraum (Christian 19.12.2026). Parameter: estimate (Erweiterung webseDeliveryEstimate), variant (available|restock).
 #}
 {% block webse_delivery_live %}
     {% set webseVariant = variant|default('available') %}
     <div class="webse-delivery-live"
          data-webse-delivery-live="{{ path('frontend.webse-delivery.product', { productId: estimate.productId, variant: webseVariant }) }}">
-        {% block webse_delivery_live_period %}
-            <p class="delivery-information delivery-{{ webseVariant }}">
-                <span class="delivery-status-indicator {{ webseVariant == 'available' ? 'bg-success' : 'bg-warning' }}"></span>
-                {% if webseVariant == 'available' %}{{ 'webseDeliveryTime.available'|trans|sw_sanitize }}, {% endif %}
-                {% sw_include '@Storefront/storefront/component/webse-delivery-period-days.html.twig' with { estimate: estimate } %}
-            </p>
-        {% endblock %}
-
         {% block webse_delivery_live_cutoff %}
             {#
                 Wie im Vorbild (Christian 19.12.2026): „Lieferung <b>Montag, 21. Dezember</b>. Bestellung innerhalb
@@ -38,19 +30,29 @@
 
                 {% if config('WebseDeliveryTime.config.countdownMode')|default('countdown') == 'countdown' %}
                     {% set webseTemplate = 'webseDeliveryTime.orderWithinDelivery'|trans({ '%time%': '%time%', '%date%': webseDate })|sw_sanitize %}
-                    <p class="webse-delivery-cutoff"
-                       data-webse-deadline="{{ estimate.deadline }}"
-                       data-webse-countdown="{{ webseTemplate|e('html_attr') }}"
-                       data-webse-hours="{{ 'webseDeliveryTime.hours'|trans({ '%hours%': '%hours%', '%minutes%': '%minutes%' }) }}"
-                       data-webse-minutes="{{ 'webseDeliveryTime.minutes'|trans({ '%minutes%': '%minutes%' }) }}">
-                        {{ webseDeadlineText|raw }}
-                    </p>
+                    <div class="webse-delivery-cutoff"
+                         data-webse-deadline="{{ estimate.deadline }}"
+                         data-webse-countdown="{{ webseTemplate|e('html_attr') }}"
+                         data-webse-hours="{{ 'webseDeliveryTime.hours'|trans({ '%hours%': '%hours%', '%minutes%': '%minutes%' }) }}"
+                         data-webse-minutes="{{ 'webseDeliveryTime.minutes'|trans({ '%minutes%': '%minutes%' }) }}">
+                        <span class="webse-delivery-cutoff__icon">{% sw_icon 'clock' style { size: 'sm' } %}</span>
+                        <span class="webse-delivery-cutoff__text">{{ webseDeadlineText|raw }}</span>
+                    </div>
                 {% else %}
-                    <p class="webse-delivery-cutoff" data-webse-deadline="{{ estimate.deadline }}">
-                        {{ webseDeadlineText|raw }}
-                    </p>
+                    <div class="webse-delivery-cutoff" data-webse-deadline="{{ estimate.deadline }}">
+                        <span class="webse-delivery-cutoff__icon">{% sw_icon 'clock' style { size: 'sm' } %}</span>
+                        <span class="webse-delivery-cutoff__text">{{ webseDeadlineText|raw }}</span>
+                    </div>
                 {% endif %}
             {% endif %}
+        {% endblock %}
+
+        {% block webse_delivery_live_period %}
+            <p class="delivery-information delivery-{{ webseVariant }}">
+                <span class="delivery-status-indicator {{ webseVariant == 'available' ? 'bg-success' : 'bg-warning' }}"></span>
+                {% if webseVariant == 'available' %}{{ 'webseDeliveryTime.available'|trans|sw_sanitize }}, {% endif %}
+                {% sw_include '@Storefront/storefront/component/webse-delivery-period-days.html.twig' with { estimate: estimate } %}
+            </p>
         {% endblock %}
     </div>
 
@@ -88,14 +90,15 @@
                             ? element.getAttribute('data-webse-hours').replace('%hours%', hours).replace('%minutes%', minutes)
                             : element.getAttribute('data-webse-minutes').replace('%minutes%', minutes);
                         // Vorlage ist der vom Server bereinigte Textbaustein (sw_sanitize), eingesetzt werden nur Zahlen.
-                        element.innerHTML = template.replace('%time%', time);
+                        var text = element.querySelector('.webse-delivery-cutoff__text');
+                        if (text) { text.innerHTML = template.replace('%time%', time); }
                     });
                 }
 
                 function start() {
                     document.querySelectorAll('[data-webse-delivery-live]').forEach(refresh);
                     tick();
-                    window.setInterval(tick, 30000);
+                    window.setInterval(tick, 15000);
                 }
 
                 if (document.readyState === 'loading') {
