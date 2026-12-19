@@ -32,6 +32,9 @@ class ProductionMailInstaller
     private const OLD_CONTENT_MD5 = [
         '5a17d169dcbf18855479acec9f5f229e', '2d5d2b5271c9868bc22d68d1951d5f61',
         '6fc08d9acb535cab902f9e597ca6410d', '057545d204d5988bf5e9946c37f5a648',
+        // 3d3a315: Artikelliste mit Generator-Fehler („Cannot rewind a generator“)
+        'a81af72a988aa5d51e1026c4c33e00a5', 'b9ffd5d9229164276cf4c77777d9ab6f',
+        '23c0b26c3de8f8ffd923f0f1ca0c2d01', '16cb34e1d69a0fdf1df968405888a754',
     ];
 
     public function __construct(
@@ -199,7 +202,7 @@ class ProductionMailInstaller
 {% set delivery = order.deliveries.first %}
 {% set shipFrom = delivery.customFields.webse_delivery_ship_from ?? null %}
 {% set productionEnd = delivery.customFields.webse_delivery_production_end ?? null %}
-{% set products = order.lineItems|filter(item => item.type == 'product') %}
+{% set products = (order.lineItems ? order.lineItems.elements : [])|filter(item => item.type == 'product') %}
 {% set mixed = products|filter(item => item.payload.customFields.webse_delivery_manufacturing|default(false))|length > 0
     and products|filter(item => not item.payload.customFields.webse_delivery_manufacturing|default(false))|length > 0 %}
 <div style="font-family:arial; font-size:12px;">
@@ -219,7 +222,7 @@ class ProductionMailInstaller
         {% endif %}
         <br>
         <strong>Ihre Artikel:</strong><br>
-        {% for lineItem in order.lineItems|filter(item => item.type == 'product') %}
+        {% for lineItem in products %}
             {{ lineItem.quantity }} × {{ lineItem.label }}: {% if lineItem.payload.customFields.webse_delivery_manufacturing|default(false) %}wird für Sie gefertigt{% else %}sofort lieferbar{% endif %}<br>
         {% endfor %}
         {% if mixed %}
@@ -239,7 +242,7 @@ TWIG;
 {% set delivery = order.deliveries.first %}
 {% set shipFrom = delivery.customFields.webse_delivery_ship_from ?? null %}
 {% set productionEnd = delivery.customFields.webse_delivery_production_end ?? null %}
-{% set products = order.lineItems|filter(item => item.type == 'product') %}
+{% set products = (order.lineItems ? order.lineItems.elements : [])|filter(item => item.type == 'product') %}
 {% set mixed = products|filter(item => item.payload.customFields.webse_delivery_manufacturing|default(false))|length > 0
     and products|filter(item => not item.payload.customFields.webse_delivery_manufacturing|default(false))|length > 0 %}
 {{ order.orderCustomer.salutation.translated.letterName }} {{ order.orderCustomer.firstName }} {{ order.orderCustomer.lastName }},
@@ -247,16 +250,12 @@ TWIG;
 vielen Dank für Ihre Bestellung {{ order.orderNumber }} vom {{ order.orderDateTime|format_datetime('medium', 'none', locale='de-DE') }}.
 Sie enthält Artikel, die wir eigens für Sie anfertigen. Ihre Bestellung ist jetzt in Fertigung.
 
-{% if shipFrom %}Voraussichtlicher Versand: {% if productionEnd and productionEnd != shipFrom %}{{ shipFrom|date('d.m.Y') }} bis {{ productionEnd|date('d.m.Y') }}{% else %}{{ shipFrom|date('d.m.Y') }}{% endif %}
-{% endif %}
-{% if delivery.shippingDateEarliest %}Voraussichtliche Lieferung: {% if delivery.shippingDateLatest and delivery.shippingDateLatest|date('Y-m-d') != delivery.shippingDateEarliest|date('Y-m-d') %}{{ delivery.shippingDateEarliest|date('d.m.Y') }} bis {{ delivery.shippingDateLatest|date('d.m.Y') }}{% else %}{{ delivery.shippingDateEarliest|date('d.m.Y') }}{% endif %}
-{% endif %}
+{% if shipFrom %}Voraussichtlicher Versand: {{ shipFrom|date('d.m.Y') }}{% if productionEnd and productionEnd != shipFrom %} bis {{ productionEnd|date('d.m.Y') }}{% endif %}{{ "\n" }}{% endif %}
+{% if delivery.shippingDateEarliest %}Voraussichtliche Lieferung: {{ delivery.shippingDateEarliest|date('d.m.Y') }}{% if delivery.shippingDateLatest and delivery.shippingDateLatest|date('Y-m-d') != delivery.shippingDateEarliest|date('Y-m-d') %} bis {{ delivery.shippingDateLatest|date('d.m.Y') }}{% endif %}{{ "\n" }}{% endif %}
 
 Ihre Artikel:
-{% for lineItem in order.lineItems|filter(item => item.type == 'product') %}{{ lineItem.quantity }} × {{ lineItem.label }}: {% if lineItem.payload.customFields.webse_delivery_manufacturing|default(false) %}wird für Sie gefertigt{% else %}sofort lieferbar{% endif %}
-{% endfor %}
-{% if mixed %}Möchten Sie die sofort lieferbaren Artikel vorab erhalten? Antworten Sie einfach auf diese E-Mail. Sonst senden wir Ihnen alles zusammen in einem Paket.
-{% endif %}
+{% for lineItem in products %}{{ lineItem.quantity }} × {{ lineItem.label }}: {% if lineItem.payload.customFields.webse_delivery_manufacturing|default(false) %}wird für Sie gefertigt{% else %}sofort lieferbar{% endif %}{{ "\n" }}{% endfor %}
+{% if mixed %}{{ "\n" }}Möchten Sie die sofort lieferbaren Artikel vorab erhalten? Antworten Sie einfach auf diese E-Mail. Sonst senden wir Ihnen alles zusammen in einem Paket.{{ "\n\n" }}{% endif %}
 Sobald Ihre Bestellung unterwegs ist, erhalten Sie eine weitere Nachricht.
 
 Den aktuellen Status Ihrer Bestellung können Sie jederzeit auf unserer Webseite im Bereich „Mein Konto“ → „Meine Bestellungen“ abrufen:
@@ -267,7 +266,7 @@ TWIG;
 {% set delivery = order.deliveries.first %}
 {% set shipFrom = delivery.customFields.webse_delivery_ship_from ?? null %}
 {% set productionEnd = delivery.customFields.webse_delivery_production_end ?? null %}
-{% set products = order.lineItems|filter(item => item.type == 'product') %}
+{% set products = (order.lineItems ? order.lineItems.elements : [])|filter(item => item.type == 'product') %}
 {% set mixed = products|filter(item => item.payload.customFields.webse_delivery_manufacturing|default(false))|length > 0
     and products|filter(item => not item.payload.customFields.webse_delivery_manufacturing|default(false))|length > 0 %}
 <div style="font-family:arial; font-size:12px;">
@@ -287,7 +286,7 @@ TWIG;
         {% endif %}
         <br>
         <strong>Your items:</strong><br>
-        {% for lineItem in order.lineItems|filter(item => item.type == 'product') %}
+        {% for lineItem in products %}
             {{ lineItem.quantity }} × {{ lineItem.label }}: {% if lineItem.payload.customFields.webse_delivery_manufacturing|default(false) %}made for you{% else %}available immediately{% endif %}<br>
         {% endfor %}
         {% if mixed %}
@@ -307,7 +306,7 @@ TWIG;
 {% set delivery = order.deliveries.first %}
 {% set shipFrom = delivery.customFields.webse_delivery_ship_from ?? null %}
 {% set productionEnd = delivery.customFields.webse_delivery_production_end ?? null %}
-{% set products = order.lineItems|filter(item => item.type == 'product') %}
+{% set products = (order.lineItems ? order.lineItems.elements : [])|filter(item => item.type == 'product') %}
 {% set mixed = products|filter(item => item.payload.customFields.webse_delivery_manufacturing|default(false))|length > 0
     and products|filter(item => not item.payload.customFields.webse_delivery_manufacturing|default(false))|length > 0 %}
 {{ order.orderCustomer.salutation.translated.letterName }} {{ order.orderCustomer.firstName }} {{ order.orderCustomer.lastName }},
@@ -315,16 +314,12 @@ TWIG;
 thank you for your order {{ order.orderNumber }} placed on {{ order.orderDateTime|format_datetime('medium', 'none', locale='en-GB') }}.
 It contains items we make especially for you. Your order is now in production.
 
-{% if shipFrom %}Expected shipping: {% if productionEnd and productionEnd != shipFrom %}{{ shipFrom|date('d/m/Y') }} to {{ productionEnd|date('d/m/Y') }}{% else %}{{ shipFrom|date('d/m/Y') }}{% endif %}
-{% endif %}
-{% if delivery.shippingDateEarliest %}Expected delivery: {% if delivery.shippingDateLatest and delivery.shippingDateLatest|date('Y-m-d') != delivery.shippingDateEarliest|date('Y-m-d') %}{{ delivery.shippingDateEarliest|date('d/m/Y') }} to {{ delivery.shippingDateLatest|date('d/m/Y') }}{% else %}{{ delivery.shippingDateEarliest|date('d/m/Y') }}{% endif %}
-{% endif %}
+{% if shipFrom %}Expected shipping: {{ shipFrom|date('d/m/Y') }}{% if productionEnd and productionEnd != shipFrom %} to {{ productionEnd|date('d/m/Y') }}{% endif %}{{ "\n" }}{% endif %}
+{% if delivery.shippingDateEarliest %}Expected delivery: {{ delivery.shippingDateEarliest|date('d/m/Y') }}{% if delivery.shippingDateLatest and delivery.shippingDateLatest|date('Y-m-d') != delivery.shippingDateEarliest|date('Y-m-d') %} to {{ delivery.shippingDateLatest|date('d/m/Y') }}{% endif %}{{ "\n" }}{% endif %}
 
 Your items:
-{% for lineItem in order.lineItems|filter(item => item.type == 'product') %}{{ lineItem.quantity }} × {{ lineItem.label }}: {% if lineItem.payload.customFields.webse_delivery_manufacturing|default(false) %}made for you{% else %}available immediately{% endif %}
-{% endfor %}
-{% if mixed %}Would you like to receive the items that are available immediately in advance? Simply reply to this email. Otherwise we will send everything together in one parcel.
-{% endif %}
+{% for lineItem in products %}{{ lineItem.quantity }} × {{ lineItem.label }}: {% if lineItem.payload.customFields.webse_delivery_manufacturing|default(false) %}made for you{% else %}available immediately{% endif %}{{ "\n" }}{% endfor %}
+{% if mixed %}{{ "\n" }}Would you like to receive the items that are available immediately in advance? Simply reply to this email. Otherwise we will send everything together in one parcel.{{ "\n\n" }}{% endif %}
 We will send you another message as soon as your order is on its way.
 
 You can check the current status of your order on our website under "My account" → "My orders" at any time:
