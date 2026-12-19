@@ -54,9 +54,10 @@
     position: relative;
 }
 
+// .mt-switch hat margin-top 24px, der Rahmen beginnt also 24px unter dem Wrapper: 24 - 10 = 14px.
 .webse-delivery-product-fields__badge {
     position: absolute;
-    top: -10px;
+    top: 14px;
     right: 16px;
     z-index: 1;
     line-height: 0;
