@@ -11,7 +11,9 @@ use Webse\DeliveryTime\Entity\VacationDefinition;
 use Webse\DeliveryTime\Entity\VacationTranslationDefinition;
 use Webse\DeliveryTime\Extension\CountryExtension;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
+use Webse\DeliveryTime\Checkout\DeliveryDateProcessor;
 use Webse\DeliveryTime\Service\DeliveryTimeService;
+use Webse\DeliveryTime\Storefront\ProductPageSubscriber;
 use Webse\DeliveryTime\Service\HolidayService;
 
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
@@ -45,6 +47,16 @@ return static function (ContainerConfigurator $configurator): void {
             service(HolidayService::class),
             service(DeliveryDateCalculator::class),
         ]);
+
+    // Warenkorb: nach DeliveryProcessor (-5000), vor PromotionDeliveryProcessor (-5100)
+    $services->set(DeliveryDateProcessor::class)
+        ->args([service(DeliveryTimeService::class)])
+        ->tag('shopware.cart.processor', ['priority' => -5050]);
+
+    // Produktseite
+    $services->set(ProductPageSubscriber::class)
+        ->args([service(DeliveryTimeService::class), service(SystemConfigService::class)])
+        ->tag('kernel.event_subscriber');
 
     // Admin-API
     $services->set(DeliveryTimeAdminController::class)

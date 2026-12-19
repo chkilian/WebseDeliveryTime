@@ -24,3 +24,31 @@
         {{ parent() }}
     {% endif %}
 {% endblock %}
+
+{# Lieferzeitraum wie im Warenkorb, berechnet vom Plugin (Erweiterung webseDeliveryEstimate am Produkt). #}
+{% block component_delivery_information_available %}
+    {% set webseEstimate = product.extensions.webseDeliveryEstimate|default(null) %}
+    {% if webseEstimate %}
+        <link itemprop="availability" href="http://schema.org/InStock">
+        <p class="delivery-information delivery-available">
+            <span class="delivery-status-indicator bg-success"></span>
+            {{ 'webseDeliveryTime.available'|trans|sw_sanitize }},
+            {% sw_include '@Storefront/storefront/component/webse-delivery-period.html.twig' with { estimate: webseEstimate } %}
+        </p>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block component_delivery_information_restock %}
+    {% set webseEstimate = product.extensions.webseDeliveryEstimate|default(null) %}
+    {% if webseEstimate %}
+        <link itemprop="availability" href="http://schema.org/LimitedAvailability">
+        <p class="delivery-information delivery-restock">
+            <span class="delivery-status-indicator bg-warning"></span>
+            {% sw_include '@Storefront/storefront/component/webse-delivery-period.html.twig' with { estimate: webseEstimate } %}
+        </p>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

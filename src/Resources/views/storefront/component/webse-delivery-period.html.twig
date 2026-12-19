@@ -1,0 +1,13 @@
+{# Lieferzeitraum aus webseDeliveryEstimate: ein Tag → „Lieferung am …“, sonst „Lieferzeitraum: von – bis“. #}
+{% block webse_delivery_period %}
+    {%- if estimate.sameDay -%}
+        {{ 'webseDeliveryTime.deliveryPeriodDay'|trans({
+            '%date%': estimate.earliest|format_date('short', locale=app.request.locale)
+        })|sw_sanitize }}
+    {%- else -%}
+        {{ 'webseDeliveryTime.deliveryPeriodRange'|trans({
+            '%from%': estimate.earliest|format_date('short', locale=app.request.locale),
+            '%to%': estimate.latest|format_date('short', locale=app.request.locale)
+        })|sw_sanitize }}
+    {%- endif -%}
+{% endblock %}
