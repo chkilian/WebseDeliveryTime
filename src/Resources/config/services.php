@@ -15,6 +15,7 @@ use Webse\DeliveryTime\Checkout\CartSerializationSubscriber;
 use Webse\DeliveryTime\Checkout\DeliveryDateProcessor;
 use Webse\DeliveryTime\Service\DeliveryTimeService;
 use Webse\DeliveryTime\Storefront\ProductPageSubscriber;
+use Webse\DeliveryTime\Storefront\VacationNoticeExtension;
 use Webse\DeliveryTime\Service\HolidayService;
 
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
@@ -59,6 +60,11 @@ return static function (ContainerConfigurator $configurator): void {
     $services->set(ProductPageSubscriber::class)
         ->args([service(DeliveryTimeService::class), service(SystemConfigService::class)])
         ->tag('kernel.event_subscriber');
+
+    // Urlaubshinweis (Twig-Funktion webse_delivery_vacation)
+    $services->set(VacationNoticeExtension::class)
+        ->args([service(Connection::class), service(DeliveryTimeService::class)])
+        ->tag('twig.extension');
 
     // Admin-API
     $services->set(DeliveryTimeAdminController::class)

@@ -1,0 +1,26 @@
+{% sw_extends '@Storefront/storefront/page/checkout/finish/finish-details.html.twig' %}
+
+{#
+    WebseDeliveryTime: voraussichtliche Zustellung unter der Versandart. Datum aus der Lieferung der
+    Bestellung (vom Plugin berechnet). Nicht, wenn alle Produkte eine individuelle Lieferzeit haben.
+#}
+{% block page_checkout_finish_order_dispatch_method %}
+    {{ parent() }}
+    {% if config('WebseDeliveryTime.config.showFinish') is not same as(false) %}
+        {% set webseDelivery = page.order.deliveries.first|default(null) %}
+        {% set webseCalculated = false %}
+        {% for webseLineItem in page.order.lineItems|default([]) %}
+            {% if webseLineItem.type == 'product' and not (webseLineItem.payload.customFields.webse_delivery_custom_active|default(false)) %}
+                {% set webseCalculated = true %}
+            {% endif %}
+        {% endfor %}
+        {% if webseDelivery and webseDelivery.shippingDateEarliest and webseCalculated %}
+            {% set webseEarliest = webseDelivery.shippingDateEarliest|format_date('medium', locale=app.request.locale) %}
+            {% set webseLatest = webseDelivery.shippingDateLatest ? webseDelivery.shippingDateLatest|format_date('medium', locale=app.request.locale) : webseEarliest %}
+            <p class="webse-expected-delivery">
+                <strong>{{ 'webseDeliveryTime.expectedDelivery'|trans|sw_sanitize }}:</strong>
+                {{ webseEarliest }}{% if webseLatest != webseEarliest %} – {{ webseLatest }}{% endif %}
+            </p>
+        {% endif %}
+    {% endif %}
+{% endblock %}

@@ -119,6 +119,24 @@ class DeliveryTimeService
     }
 
     /**
+     * Erster Versandtag nach $day (Versandtage, Feiertage im Lager, Urlaub), z. B. „versand ab“ nach dem Urlaub.
+     */
+    public function nextShippingDay(string $salesChannelId, \DateTimeImmutable $day): \DateTimeImmutable
+    {
+        $settings = $this->settings($salesChannelId);
+        $years = [(int) $day->format('Y'), (int) $day->format('Y') + 1];
+        $calendar = new WorkdayCalendar(
+            $settings['weekdays'],
+            $settings['warehouseCountryId'] !== null
+                ? $this->holidays($settings['warehouseCountryId'], $settings['warehouseStateId'], $years)
+                : [],
+            $this->vacations($salesChannelId),
+        );
+
+        return $calendar->onOrAfter($day->modify('+1 day'));
+    }
+
+    /**
      * Transportzeit: Werte der Versandart, leere Werte aus dem Standard des Landes.
      *
      * @return ?array{min: int, max: int, saturday: bool}

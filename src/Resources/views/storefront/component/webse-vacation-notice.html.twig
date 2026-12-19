@@ -1,0 +1,45 @@
+{#
+    WebseDeliveryTime: Urlaubshinweis.
+    Parameter: vacation (aus webse_delivery_vacation(context)), variant = 'bar' (über/unter dem Header),
+    'box' (Warenkorb, Checkout) oder 'product' (Kaufbox).
+    Text aus dem Urlaub (Platzhalter [von], [bis], [versand_ab]), sonst die Textbausteine
+    webseDeliveryTime.vacationNotice bzw. vacationNoticeProduct (%from%, %to%, %shipFrom%).
+#}
+{% block webse_vacation_notice %}
+    {% if vacation %}
+        {% set webseVariant = variant|default('box') %}
+        {% set webseFrom = vacation.from|format_date('medium', locale=app.request.locale) %}
+        {% set webseTo = vacation.to|format_date('medium', locale=app.request.locale) %}
+        {% set webseShipFrom = vacation.shipFrom|format_date('medium', locale=app.request.locale) %}
+        {% set webseOwnText = webseVariant == 'product' ? vacation.productNote : vacation.noticeText %}
+
+        {% if webseOwnText is not empty %}
+            {% set webseNoticeHtml = webseOwnText|replace({'[von]': webseFrom, '[bis]': webseTo, '[versand_ab]': webseShipFrom})|e|nl2br %}
+        {% else %}
+            {% set webseSnippet = webseVariant == 'product' ? 'webseDeliveryTime.vacationNoticeProduct' : 'webseDeliveryTime.vacationNotice' %}
+            {% set webseNoticeHtml = webseSnippet|trans({'%from%': webseFrom, '%to%': webseTo, '%shipFrom%': webseShipFrom})|sw_sanitize %}
+        {% endif %}
+
+        {% if webseVariant == 'bar' %}
+            {% block webse_vacation_notice_bar %}
+                <div class="webse-vacation-notice webse-vacation-notice--bar" role="status">
+                    <div class="container">{{ webseNoticeHtml|raw }}</div>
+                </div>
+            {% endblock %}
+        {% elseif webseVariant == 'product' %}
+            {% block webse_vacation_notice_product %}
+                <p class="webse-vacation-notice webse-vacation-notice--product" role="status">
+                    {{ webseNoticeHtml|raw }}
+                </p>
+            {% endblock %}
+        {% else %}
+            {% block webse_vacation_notice_box %}
+                <div class="alert alert-info webse-vacation-notice webse-vacation-notice--box" role="status">
+                    <div class="alert-content-container">
+                        <div class="alert-content">{{ webseNoticeHtml|raw }}</div>
+                    </div>
+                </div>
+            {% endblock %}
+        {% endif %}
+    {% endif %}
+{% endblock %}

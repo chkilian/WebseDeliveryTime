@@ -12,4 +12,8 @@
 - Bestellung → Allgemein → Info: Wunschliefertermin, DHL-Wunschtag (Pickware) und
   voraussichtliche Zustellung.
 - Rechenkern für den Liefertermin (Annahmeschluss, Urlaub, Feiertage, Wiederauffüllzeit,
-  Transportzeit) mit Unit-Tests. Die Ausgabe im Shop folgt in Teil 2.
+  Transportzeit) mit Unit-Tests.
+- Teil 2 (Shop): Warenkorb und Checkout rechnen den Liefertermin mit dem Plugin, die Produktseite
+  zeigt den Lieferzeitraum in Werktagen. Alle Texte als Textbausteine, Tab „Textbausteine“.
+- Urlaubshinweis über oder unter dem Header, in der Kaufbox, im Warenkorb und auf der
+  Bestellprüfung (je schaltbar). Bestellabschluss zeigt die voraussichtliche Zustellung.

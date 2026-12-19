@@ -12,4 +12,8 @@
 - Order → general → info: preferred delivery date, DHL preferred day (Pickware) and expected
   delivery.
 - Calculation core for the delivery date (cut-off, vacation, holidays, restock time, transit time)
-  with unit tests. Storefront output follows in part 2.
+  with unit tests.
+- Part 2 (storefront): cart and checkout use the plugin's delivery date, the product page shows the
+  delivery period in working days. All texts as snippets, tab "Text snippets".
+- Vacation notice above or below the header, in the buy box, in the cart and on the confirm page
+  (each switchable). The finish page shows the expected delivery.
