@@ -10,6 +10,8 @@ use Webse\DeliveryTime\Entity\TransitDefinition;
 use Webse\DeliveryTime\Entity\VacationDefinition;
 use Webse\DeliveryTime\Entity\VacationTranslationDefinition;
 use Webse\DeliveryTime\Extension\CountryExtension;
+use Shopware\Core\System\SystemConfig\SystemConfigService;
+use Webse\DeliveryTime\Service\DeliveryTimeService;
 use Webse\DeliveryTime\Service\HolidayService;
 
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
@@ -35,6 +37,14 @@ return static function (ContainerConfigurator $configurator): void {
     $services->set(DeliveryDateCalculator::class);
     $services->set(HolidayService::class)
         ->args([service(Connection::class), service(HolidayCalendar::class)]);
+    $services->set(DeliveryTimeService::class)
+        ->public()
+        ->args([
+            service(SystemConfigService::class),
+            service(Connection::class),
+            service(HolidayService::class),
+            service(DeliveryDateCalculator::class),
+        ]);
 
     // Admin-API
     $services->set(DeliveryTimeAdminController::class)
