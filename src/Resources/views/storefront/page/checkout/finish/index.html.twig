@@ -1,0 +1,35 @@
+{% sw_extends '@Storefront/storefront/page/checkout/finish/index.html.twig' %}
+
+{#
+    WebseDeliveryTime: voraussichtliche Zustellung auf der Abschlussseite, über den weiteren Angaben
+    (Kommentar usw.). Block page_checkout_additional, weil die eigene Abschlussseite von
+    WebseCheckoutEnhancer die Bestelldetails selbst darstellt und diesen Block weiter ausgibt.
+    Datum aus der Lieferung der Bestellung (vom Plugin berechnet). Nicht, wenn alle Produkte eine
+    individuelle Lieferzeit haben.
+#}
+{% block page_checkout_additional %}
+    {% if config('WebseDeliveryTime.config.showFinish') is not same as(false) %}
+        {% set webseOrder = page.order|default(null) %}
+        {% set webseDelivery = webseOrder ? webseOrder.deliveries.first|default(null) : null %}
+        {% set webseCalculated = false %}
+        {% for webseLineItem in webseOrder ? webseOrder.lineItems|default([]) : [] %}
+            {% if webseLineItem.type == 'product' and not (webseLineItem.payload.customFields.webse_delivery_custom_active|default(false)) %}
+                {% set webseCalculated = true %}
+            {% endif %}
+        {% endfor %}
+        {% if webseDelivery and webseDelivery.shippingDateEarliest and webseCalculated %}
+            {% set webseEarliest = webseDelivery.shippingDateEarliest|format_date(pattern='EEEE, d. MMMM', locale=app.request.locale) %}
+            {% set webseLatest = webseDelivery.shippingDateLatest ? webseDelivery.shippingDateLatest|format_date(pattern='EEEE, d. MMMM', locale=app.request.locale) : webseEarliest %}
+            {% block webse_delivery_finish_expected %}
+                <div class="webse-delivery-cutoff webse-expected-delivery mt-4">
+                    <span class="webse-delivery-cutoff__icon">{% sw_icon 'clock' style { size: 'sm' } %}</span>
+                    <span class="webse-delivery-cutoff__text">
+                        {{ 'webseDeliveryTime.expectedDelivery'|trans|sw_sanitize }}:
+                        <strong>{{ webseEarliest }}{% if webseLatest != webseEarliest %} – {{ webseLatest }}{% endif %}</strong>
+                    </span>
+                </div>
+            {% endblock %}
+        {% endif %}
+    {% endif %}
+    {{ parent() }}
+{% endblock %}
