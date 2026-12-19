@@ -4,10 +4,11 @@ namespace Webse\DeliveryTime\Production;
 
 use Doctrine\DBAL\Connection;
 use Psr\Log\LoggerInterface;
-use Shopware\Core\Checkout\Order\Aggregate\OrderDelivery\OrderDeliveryDefinition;
 use Shopware\Core\Checkout\Order\Aggregate\OrderDelivery\OrderDeliveryStates;
 use Shopware\Core\Checkout\Order\Aggregate\OrderTransaction\OrderTransactionStates;
+use Shopware\Core\Checkout\Order\OrderDefinition;
 use Shopware\Core\Checkout\Order\OrderEntity;
+use Shopware\Core\Checkout\Order\OrderStates;
 use Shopware\Core\Defaults;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
@@ -21,10 +22,11 @@ use Webse\DeliveryTime\Service\DeliveryTimeService;
 use Webse\DeliveryTime\WebseDeliveryTime;
 
 /**
- * Lieferstatus „In Fertigung“: Bei Bestellungen mit Produkten in Fertigung merkt sich die Lieferung den
- * geplanten Versand (Zusatzfelder) und geht – im Ablauf „Automatisch“ – mit dem Zahlungseingang auf „In Fertigung“. Am
- * geplanten Fertigungsende geht sie zurück auf „Offen“ und läuft dann in den normalen Versand.
- * Im Ablauf „Per Klick“ setzt der Händler beides selbst in der Bestellung.
+ * Bestellstatus „In Fertigung“: Bei Bestellungen mit Produkten in Fertigung merkt sich die Lieferung den
+ * geplanten Versand (Zusatzfelder). Im Ablauf „Automatisch“ geht die Bestellung mit dem Zahlungseingang auf
+ * „In Fertigung“ und am geplanten Fertigungsende (oder beim Versand) auf „In Bearbeitung“. Der Lieferstatus
+ * bleibt die ganze Zeit „Offen“ und geht beim Versand wie gewohnt auf (teilweise) versendet.
+ * Im Ablauf „Per Klick“ setzt der Händler den Bestellstatus selbst.
  */
 class ProductionService
 {
@@ -54,9 +56,9 @@ class ProductionService
     public function onOrderPlaced(OrderEntity $order, string $salesChannelId, Context $context): void
     {
         try {
-            $delivery = $this->plan($order, $salesChannelId, \DateTimeImmutable::createFromInterface($order->getOrderDateTime()), $context, false);
-            if ($delivery !== null && $this->mode($salesChannelId) === ProductionState::MODE_AUTO && $this->isPaid($order->getId())) {
-                $this->transition($delivery, ProductionState::ACTION_START, $context);
+            $planned = $this->plan($order, $salesChannelId, \DateTimeImmutable::createFromInterface($order->getOrderDateTime()), $context, false);
+            if ($planned && $this->mode($salesChannelId) === ProductionState::MODE_AUTO && $this->isPaid($order->getId())) {
+                $this->transition($order->getId(), ProductionState::ACTION_START, $context);
             }
         } catch (\Throwable $exception) {
             $this->logger->error('WebseDeliveryTime: Fertigung nicht geplant: ' . $exception->getMessage(), ['orderId' => $order->getId()]);
@@ -65,8 +67,8 @@ class ProductionService
 
     /**
      * Zahlungseingang (Zahlung „Bezahlt“): Im Ablauf „Automatisch“ beginnt jetzt die Fertigung. Der geplante
-     * Versand und die Zustellung werden ab heute neu gerechnet, dann geht die Lieferung auf „In Fertigung“
-     * (Kundenmail per Flow). Nur Lieferungen im Status „Offen“.
+     * Versand und die Zustellung werden ab heute neu gerechnet, dann geht die Bestellung auf „In Fertigung“
+     * (Kundenmail per Flow). Nur Bestellungen „Offen“ oder „In Bearbeitung“ mit offener Lieferung.
      */
     public function onPaid(string $transactionId, Context $context): void
     {
@@ -82,14 +84,18 @@ class ProductionService
             $criteria = new Criteria([$orderId]);
             $criteria->addAssociation('lineItems');
             $criteria->addAssociation('deliveries.stateMachineState');
+            $criteria->addAssociation('stateMachineState');
             $order = $this->orderRepository->search($criteria, $context)->first();
             if (!$order instanceof OrderEntity || $this->mode($order->getSalesChannelId()) !== ProductionState::MODE_AUTO) {
                 return;
             }
+            $orderState = $order->getStateMachineState()?->getTechnicalName();
+            if (!\in_array($orderState, [OrderStates::STATE_OPEN, OrderStates::STATE_IN_PROGRESS], true)) {
+                return;
+            }
 
-            $delivery = $this->plan($order, $order->getSalesChannelId(), new \DateTimeImmutable(), $context, true);
-            if ($delivery !== null) {
-                $this->transition($delivery, ProductionState::ACTION_START, $context);
+            if ($this->plan($order, $order->getSalesChannelId(), new \DateTimeImmutable(), $context, true)) {
+                $this->transition($order->getId(), ProductionState::ACTION_START, $context);
             }
         } catch (\Throwable $exception) {
             $this->logger->error('WebseDeliveryTime: Status „In Fertigung“ nicht gesetzt: ' . $exception->getMessage(), ['transactionId' => $transactionId]);
@@ -100,9 +106,9 @@ class ProductionService
      * Rechnet für die Produkte in Fertigung den geplanten Versand ab $now und speichert ihn an der ersten
      * Lieferung (Zusatzfelder). Mit $updateDeliveryDate auch die voraussichtliche Zustellung der Lieferung.
      *
-     * @return ?string ID der Lieferung, wenn die Bestellung Produkte in Fertigung hat und die Lieferung „Offen“ ist
+     * @return bool true, wenn die Bestellung Produkte in Fertigung hat und die Lieferung noch nicht ganz versendet ist
      */
-    private function plan(OrderEntity $order, string $salesChannelId, \DateTimeImmutable $now, Context $context, bool $updateDeliveryDate): ?string
+    private function plan(OrderEntity $order, string $salesChannelId, \DateTimeImmutable $now, Context $context, bool $updateDeliveryDate): bool
     {
         $manufacturing = [];
         foreach ($order->getLineItems() ?? [] as $lineItem) {
@@ -117,11 +123,11 @@ class ProductionService
         }
         $delivery = $order->getDeliveries()?->first();
         if ($manufacturing === [] || $delivery === null) {
-            return null;
+            return false;
         }
         $state = $delivery->getStateMachineState()?->getTechnicalName();
-        if ($state !== null && $state !== OrderDeliveryStates::STATE_OPEN) {
-            return null;
+        if ($state !== null && !\in_array($state, [OrderDeliveryStates::STATE_OPEN, OrderDeliveryStates::STATE_PARTIALLY_SHIPPED], true)) {
+            return false;
         }
 
         $address = $this->connection->fetchAssociative(
@@ -168,7 +174,7 @@ class ProductionService
             $this->deliveryRepository->update([$update], $context);
         }
 
-        return $delivery->getId();
+        return true;
     }
 
     private function isPaid(string $orderId): bool
@@ -188,21 +194,23 @@ class ProductionService
     }
 
     /**
-     * Ablauf „Automatisch“: Lieferungen „In Fertigung“, deren geplantes Fertigungsende erreicht ist, zurück auf „Offen“.
+     * Ablauf „Automatisch“: Bestellungen „In Fertigung“, deren geplantes Fertigungsende erreicht ist, auf
+     * „In Bearbeitung“.
      *
-     * @return int Anzahl umgestellter Lieferungen
+     * @return int Anzahl umgestellter Bestellungen
      */
     public function finishDue(Context $context): int
     {
         $rows = $this->connection->fetchAllAssociative(
-            'SELECT LOWER(HEX(`delivery`.`id`)) AS `id`,
+            'SELECT LOWER(HEX(`o`.`id`)) AS `id`,
                     LOWER(HEX(`o`.`sales_channel_id`)) AS `salesChannelId`,
-                    JSON_UNQUOTE(JSON_EXTRACT(`delivery`.`custom_fields`, :path)) AS `productionEnd`
-               FROM `order_delivery` AS `delivery`
-               JOIN `order` AS `o` ON `o`.`id` = `delivery`.`order_id` AND `o`.`version_id` = `delivery`.`order_version_id`
-               JOIN `state_machine_state` AS `state` ON `state`.`id` = `delivery`.`state_id`
+                    MAX(JSON_UNQUOTE(JSON_EXTRACT(`delivery`.`custom_fields`, :path))) AS `productionEnd`
+               FROM `order` AS `o`
+               JOIN `state_machine_state` AS `state` ON `state`.`id` = `o`.`state_id`
+               JOIN `order_delivery` AS `delivery` ON `delivery`.`order_id` = `o`.`id` AND `delivery`.`order_version_id` = `o`.`version_id`
               WHERE `state`.`technical_name` = :state
-                AND `delivery`.`version_id` = :version',
+                AND `o`.`version_id` = :version
+              GROUP BY `o`.`id`, `o`.`sales_channel_id`',
             [
                 'path' => '$.' . ProductionState::FIELD_PRODUCTION_END,
                 'state' => ProductionState::STATE,
@@ -225,17 +233,46 @@ class ProductionService
                 $this->transition((string) $row['id'], ProductionState::ACTION_DONE, $context);
                 ++$count;
             } catch (\Throwable $exception) {
-                $this->logger->error('WebseDeliveryTime: Fertigung nicht abgeschlossen: ' . $exception->getMessage(), ['deliveryId' => $row['id']]);
+                $this->logger->error('WebseDeliveryTime: Fertigung nicht abgeschlossen: ' . $exception->getMessage(), ['orderId' => $row['id']]);
             }
         }
 
         return $count;
     }
 
-    private function transition(string $deliveryId, string $action, Context $context): void
+    /**
+     * Ablauf „Automatisch“: Geht die Lieferung ganz auf „Versendet“, während die Bestellung „In Fertigung“ ist,
+     * ist die Fertigung vorbei: Bestellung auf „In Bearbeitung“. „Teilweise versendet“ (gemischter Warenkorb)
+     * ändert den Bestellstatus nicht.
+     */
+    public function onDeliveryShipped(string $deliveryId, Context $context): void
+    {
+        try {
+            $row = $this->connection->fetchAssociative(
+                'SELECT LOWER(HEX(`o`.`id`)) AS `id`, LOWER(HEX(`o`.`sales_channel_id`)) AS `salesChannelId`
+                   FROM `order_delivery` AS `delivery`
+                   JOIN `order` AS `o` ON `o`.`id` = `delivery`.`order_id` AND `o`.`version_id` = `delivery`.`order_version_id`
+                   JOIN `state_machine_state` AS `state` ON `state`.`id` = `o`.`state_id`
+                  WHERE `delivery`.`id` = :id AND `delivery`.`version_id` = :version AND `state`.`technical_name` = :state',
+                [
+                    'id' => Uuid::fromHexToBytes($deliveryId),
+                    'version' => Uuid::fromHexToBytes(Defaults::LIVE_VERSION),
+                    'state' => ProductionState::STATE,
+                ],
+            );
+            if ($row === false || $this->mode((string) $row['salesChannelId']) !== ProductionState::MODE_AUTO) {
+                return;
+            }
+            $this->transition((string) $row['id'], ProductionState::ACTION_DONE, $context);
+        } catch (\Throwable $exception) {
+            $this->logger->error('WebseDeliveryTime: Fertigung beim Versand nicht abgeschlossen: ' . $exception->getMessage(), ['deliveryId' => $deliveryId]);
+        }
+    }
+
+    private function transition(string $orderId, string $action, Context $context): void
     {
         $this->stateMachineRegistry->transition(
-            new Transition(OrderDeliveryDefinition::ENTITY_NAME, $deliveryId, $action, 'stateId'),
+            new Transition(OrderDefinition::ENTITY_NAME, $orderId, $action, 'stateId'),
             $context,
         );
     }

@@ -85,7 +85,7 @@ class WebseDeliveryTime extends Plugin
     }
 
     /**
-     * Kundenmail und Flow zum Lieferstatus „In Fertigung“. Im Lifecycle stehen die Plugin-Services
+     * Kundenmail und Flow zum Bestellstatus „In Fertigung“. Im Lifecycle stehen die Plugin-Services
      * noch nicht im Container, daher hier von Hand gebaut.
      */
     private function mailInstaller(): ProductionMailInstaller

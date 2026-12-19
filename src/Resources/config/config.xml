@@ -118,8 +118,8 @@
 
         <input-field type="single-select">
             <name>productionMode</name>
-            <label lang="de-DE">Lieferstatus „In Fertigung“</label>
-            <label lang="en-GB">Delivery status “In production”</label>
+            <label lang="de-DE">Bestellstatus „In Fertigung“</label>
+            <label lang="en-GB">Order status “In production”</label>
             <options>
                 <option><id>auto</id><name lang="de-DE">Automatisch</name><name lang="en-GB">Automatic</name></option>
                 <option><id>manual</id><name lang="de-DE">Per Klick</name><name lang="en-GB">On click</name></option>

@@ -5,7 +5,7 @@ namespace Webse\DeliveryTime\Production;
 use Shopware\Core\Framework\MessageQueue\ScheduledTask\ScheduledTask;
 
 /**
- * Stündlich: Lieferungen „In Fertigung“ am geplanten Fertigungsende zurück auf „Offen“ (Ablauf „Automatisch“).
+ * Stündlich: Bestellungen „In Fertigung“ am geplanten Fertigungsende auf „In Bearbeitung“ (Ablauf „Automatisch“).
  */
 class ProductionFinishTask extends ScheduledTask
 {

@@ -79,7 +79,7 @@ return static function (ContainerConfigurator $configurator): void {
         ->call('setContainer', [service('service_container')])
         ->tag('controller.service_arguments');
 
-    // Lieferstatus „In Fertigung“: beim Bestellabschluss setzen (Ablauf „Automatisch“), stündlich beenden
+    // Bestellstatus „In Fertigung“: mit dem Zahlungseingang setzen (Ablauf „Automatisch“), stündlich oder beim Versand beenden
     $services->set(ProductionService::class)
         ->public()
         ->args([

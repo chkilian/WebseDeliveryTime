@@ -10,8 +10,8 @@ use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\Uuid\Uuid;
 
 /**
- * Kundenmail zum Lieferstatus „In Fertigung“: Mail-Template-Typ, Mail-Vorlage (de/en) und Flow
- * „Lieferstatus wechselt zu In Fertigung → E-Mail senden“. Feste IDs, damit Installation und Update
+ * Kundenmail zum Bestellstatus „In Fertigung“: Mail-Template-Typ, Mail-Vorlage (de/en) und Flow
+ * „Bestellstatus wechselt zu In Fertigung → E-Mail senden“. Feste IDs, damit Installation und Update
  * dieselben Datensätze treffen. Vorlage und Flow werden nur angelegt, wenn es sie noch nicht gibt:
  * Änderungen des Händlers bleiben bei Updates erhalten.
  */
@@ -19,8 +19,10 @@ class ProductionMailInstaller
 {
     private const TYPE_ID = 'webse-delivery-time.mail-type.in-production';
     private const TEMPLATE_ID = 'webse-delivery-time.mail-template.in-production';
-    private const FLOW_ID = 'webse-delivery-time.flow.in-production';
-    private const SEQUENCE_ID = 'webse-delivery-time.flow.in-production.mail';
+    private const FLOW_ID = 'webse-delivery-time.flow.order-in-production';
+    private const SEQUENCE_ID = 'webse-delivery-time.flow.order-in-production.mail';
+    /** Flow des Zwischenstands mit Lieferstatus „In Fertigung“ (nur Entwicklung), wird entfernt. */
+    private const OLD_FLOW_ID = 'webse-delivery-time.flow.in-production';
 
     public function __construct(
         private readonly Connection $connection,
@@ -42,8 +44,8 @@ class ProductionMailInstaller
             'technicalName' => ProductionState::MAIL_TYPE,
             'availableEntities' => ['order' => 'order', 'salesChannel' => 'sales_channel'],
             'translations' => $this->translate($languages, [
-                'de' => ['name' => 'Lieferstatus: In Fertigung'],
-                'en' => ['name' => 'Delivery state: In production'],
+                'de' => ['name' => 'Bestellstatus: In Fertigung'],
+                'en' => ['name' => 'Order state: In production'],
             ]),
         ]], $context);
 
@@ -55,14 +57,14 @@ class ProductionMailInstaller
                 'translations' => $this->translate($languages, [
                     'de' => [
                         'subject' => 'Ihre Bestellung {{ order.orderNumber }} wird gefertigt',
-                        'description' => 'Lieferstatus „In Fertigung“ (Webse Lieferzeit & Urlaub)',
+                        'description' => 'Bestellstatus „In Fertigung“ (Webse Lieferzeit & Urlaub)',
                         'senderName' => '{{ salesChannel.translated.name }}',
                         'contentHtml' => self::HTML_DE,
                         'contentPlain' => self::PLAIN_DE,
                     ],
                     'en' => [
                         'subject' => 'Your order {{ order.orderNumber }} is being made',
-                        'description' => 'Delivery state “In production” (Webse Delivery time & vacation)',
+                        'description' => 'Order state “In production” (Webse Delivery time & vacation)',
                         'senderName' => '{{ salesChannel.translated.name }}',
                         'contentHtml' => self::HTML_EN,
                         'contentPlain' => self::PLAIN_EN,
@@ -71,10 +73,15 @@ class ProductionMailInstaller
             ]], $context);
         }
 
+        $oldFlowId = Uuid::fromStringToHex(self::OLD_FLOW_ID);
+        if ($this->exists($this->flowRepository, $oldFlowId, $context)) {
+            $this->flowRepository->delete([['id' => $oldFlowId]], $context);
+        }
+
         if (!$this->exists($this->flowRepository, $flowId, $context)) {
             $this->flowRepository->create([[
                 'id' => $flowId,
-                'name' => 'Lieferstatus „In Fertigung“: Kundenmail (Webse)',
+                'name' => 'Bestellstatus „In Fertigung“: Kundenmail (Webse)',
                 'eventName' => ProductionState::EVENT,
                 'priority' => 1,
                 'active' => true,
