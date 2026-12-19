@@ -1,0 +1,26 @@
+{% sw_extends '@Storefront/storefront/component/delivery-information.html.twig' %}
+
+{#
+    WebseDeliveryTime: Produkt mit „Individuelle Lieferzeit“ (Produkt → Lieferbarkeit) zeigt statt der
+    Shopware-Lieferzeit den eigenen Text. Der Liefertermin aus Transportzeit, Feiertagen und Urlaub
+    folgt mit dem Storefront-Teil des Plugins.
+#}
+{% block component_delivery_information %}
+    {% set webseDeliveryProduct = (product is defined and product) ? product : (page.product|default(null)) %}
+    {% set webseDeliveryFields = webseDeliveryProduct ? (webseDeliveryProduct.translated.customFields|default(webseDeliveryProduct.customFields|default({}))) : {} %}
+    {% set webseDeliveryActive = webseDeliveryFields.webse_delivery_custom_active|default(false) %}
+    {% set webseDeliveryText = webseDeliveryFields.webse_delivery_custom_text|default('')|trim %}
+
+    {% if webseDeliveryProduct and webseDeliveryActive and webseDeliveryText is not empty %}
+        <div class="product-delivery-information">
+            {% block component_delivery_information_webse_custom %}
+                <p class="delivery-information delivery-webse-custom">
+                    <span class="delivery-status-indicator bg-warning"></span>
+                    {{ webseDeliveryText|sw_sanitize }}
+                </p>
+            {% endblock %}
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

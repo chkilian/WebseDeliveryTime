@@ -1,9 +1,9 @@
 {% block webse_delivery_product_fields %}
 <div class="webse-delivery-product-fields">
-    <div class="webse-delivery-product-fields__badge">
+    <div class="webse-delivery-product-fields__switch">
+    <span class="webse-delivery-product-fields__badge">
         <webse-badge />
-    </div>
-
+    </span>
     <sw-inherit-wrapper
         :value="ownActive"
         :has-parent="hasParent"
@@ -25,6 +25,7 @@
             />
         </template>
     </sw-inherit-wrapper>
+    </div>
 
     <sw-inherit-wrapper
         v-if="effectiveActive"
