@@ -112,6 +112,7 @@ class ProductPageSubscriber implements EventSubscriberInterface
                 default => 'weekday',
             },
             'productId' => $product->getId(),
+            'shippingFree' => $product->getShippingFree() === true,
             'daysMin' => $this->service->workdaysUntil($salesChannelId, $countryId, $stateId, $estimate->deliveryEarliest),
             'daysMax' => $this->service->workdaysUntil($salesChannelId, $countryId, $stateId, $estimate->deliveryLatest),
             'earliest' => $estimate->deliveryEarliest->format('Y-m-d'),

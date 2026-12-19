@@ -211,6 +211,8 @@
                 "deadlineTomorrow": "Annahmeschluss morgen",
                 "deadlineWeekday": "Annahmeschluss an einem anderen Tag",
                 "orderWithinDelivery": "Countdown mit Liefertermin",
+                "orderUntilDeadlineFree": "Annahmeschluss mit Uhrzeit, versandkostenfreies Produkt",
+                "orderWithinDeliveryFree": "Annahmeschluss mit Countdown, versandkostenfreies Produkt",
                 "deliveryDateRange": "Lieferdatum als Zeitraum (im Annahmeschluss)"
             },
             "groups": {

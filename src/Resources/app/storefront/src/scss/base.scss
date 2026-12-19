@@ -15,35 +15,24 @@
     font-size: 0.875rem;
 }
 
-// WebseDeliveryTime: Annahmeschluss über dem Lieferzeitraum (Produktseite)
+// WebseDeliveryTime: Annahmeschluss über dem Lieferzeitraum (Produktseite), schlicht wie im Vorbild:
+// „Lieferung <b>Montag, 21. Dezember</b>. Bestellung innerhalb <grün>3 Std. 26 Min.</grün>“
 .webse-delivery-cutoff {
-    display: flex;
-    gap: 0.625rem;
-    align-items: flex-start;
-    margin-bottom: 0.75rem;
-    padding: 0.75rem 1rem;
-    font-size: 0.9375rem;
-    line-height: 1.45;
-    background-color: var(--bs-success-bg-subtle, #eaf6ef);
-    border: 1px solid var(--bs-success-border-subtle, #b9dfc8);
-    border-radius: var(--bs-border-radius, 0.375rem);
-
-    &__icon {
-        flex: 0 0 auto;
-        margin-top: 0.1rem;
-        color: var(--bs-success, #198754);
-
-        .icon {
-            color: inherit;
-        }
-    }
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
 
     &__text strong {
         font-weight: 700;
     }
 
     &__text .text-success {
-        font-weight: 600;
         font-variant-numeric: tabular-nums;
     }
+}
+
+// Urlaubshinweis in der Kaufbox: kompakt
+.webse-vacation-notice--product {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
 }

@@ -10,6 +10,8 @@
         "available": "Available immediately",
         "orderUntilDeadline": "Delivery <strong>%date%</strong>. Order by <span class=\"text-success text-nowrap\">%deadline%</span>.",
         "orderWithinDelivery": "Delivery <strong>%date%</strong>. Order within <span class=\"text-success text-nowrap\">%time%</span>",
+        "orderUntilDeadlineFree": "FREE delivery <strong>%date%</strong>. Order by <span class=\"text-success text-nowrap\">%deadline%</span>.",
+        "orderWithinDeliveryFree": "FREE delivery <strong>%date%</strong>. Order within <span class=\"text-success text-nowrap\">%time%</span>",
         "deliveryDateRange": "%from% – %to%",
         "deadlineToday": "today, %time%",
         "deadlineTomorrow": "tomorrow, %time%",

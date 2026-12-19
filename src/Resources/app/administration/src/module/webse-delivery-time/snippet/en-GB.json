@@ -211,6 +211,8 @@
                 "deadlineTomorrow": "Cut-off tomorrow",
                 "deadlineWeekday": "Cut-off on another day",
                 "orderWithinDelivery": "Countdown with delivery date",
+                "orderUntilDeadlineFree": "Cut-off with time, free shipping product",
+                "orderWithinDeliveryFree": "Cut-off with countdown, free shipping product",
                 "deliveryDateRange": "Delivery date as a range (in the cut-off)"
             },
             "groups": {
