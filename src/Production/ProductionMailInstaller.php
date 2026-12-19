@@ -35,6 +35,9 @@ class ProductionMailInstaller
         // 3d3a315: Artikelliste mit Generator-Fehler („Cannot rewind a generator“)
         'a81af72a988aa5d51e1026c4c33e00a5', 'b9ffd5d9229164276cf4c77777d9ab6f',
         '23c0b26c3de8f8ffd923f0f1ca0c2d01', '16cb34e1d69a0fdf1df968405888a754',
+        // b8ff66f: ohne Hinweis auf Versandkosten der Teillieferung
+        '541f7338e302f9752bec4b2ebdc8e685', '4f9258c5f257cdeb52d3d3c6fb245ca4',
+        '916d124e7770660b35e2853b9e90938b', '927cf1646e5c72266bd6f9e92980ab57',
     ];
 
     public function __construct(
@@ -227,7 +230,7 @@ class ProductionMailInstaller
         {% endfor %}
         {% if mixed %}
             <br>
-            Möchten Sie die sofort lieferbaren Artikel vorab erhalten? Antworten Sie einfach auf diese E-Mail. Sonst senden wir Ihnen alles zusammen in einem Paket.<br>
+            Möchten Sie die sofort lieferbaren Artikel vorab erhalten? Antworten Sie einfach auf diese E-Mail. Für die Teillieferung können zusätzliche Versandkosten anfallen, die wir Ihnen vorher mitteilen. Sonst senden wir Ihnen alles zusammen in einem Paket.<br>
         {% endif %}
         <br>
         Sobald Ihre Bestellung unterwegs ist, erhalten Sie eine weitere Nachricht.<br>
@@ -255,7 +258,7 @@ Sie enthält Artikel, die wir eigens für Sie anfertigen. Ihre Bestellung ist je
 
 Ihre Artikel:
 {% for lineItem in products %}{{ lineItem.quantity }} × {{ lineItem.label }}: {% if lineItem.payload.customFields.webse_delivery_manufacturing|default(false) %}wird für Sie gefertigt{% else %}sofort lieferbar{% endif %}{{ "\n" }}{% endfor %}
-{% if mixed %}{{ "\n" }}Möchten Sie die sofort lieferbaren Artikel vorab erhalten? Antworten Sie einfach auf diese E-Mail. Sonst senden wir Ihnen alles zusammen in einem Paket.{{ "\n\n" }}{% endif %}
+{% if mixed %}{{ "\n" }}Möchten Sie die sofort lieferbaren Artikel vorab erhalten? Antworten Sie einfach auf diese E-Mail. Für die Teillieferung können zusätzliche Versandkosten anfallen, die wir Ihnen vorher mitteilen. Sonst senden wir Ihnen alles zusammen in einem Paket.{{ "\n\n" }}{% endif %}
 Sobald Ihre Bestellung unterwegs ist, erhalten Sie eine weitere Nachricht.
 
 Den aktuellen Status Ihrer Bestellung können Sie jederzeit auf unserer Webseite im Bereich „Mein Konto“ → „Meine Bestellungen“ abrufen:
@@ -291,7 +294,7 @@ TWIG;
         {% endfor %}
         {% if mixed %}
             <br>
-            Would you like to receive the items that are available immediately in advance? Simply reply to this email. Otherwise we will send everything together in one parcel.<br>
+            Would you like to receive the items that are available immediately in advance? Simply reply to this email. A partial delivery may incur additional shipping costs, which we will tell you beforehand. Otherwise we will send everything together in one parcel.<br>
         {% endif %}
         <br>
         We will send you another message as soon as your order is on its way.<br>
@@ -319,7 +322,7 @@ It contains items we make especially for you. Your order is now in production.
 
 Your items:
 {% for lineItem in products %}{{ lineItem.quantity }} × {{ lineItem.label }}: {% if lineItem.payload.customFields.webse_delivery_manufacturing|default(false) %}made for you{% else %}available immediately{% endif %}{{ "\n" }}{% endfor %}
-{% if mixed %}{{ "\n" }}Would you like to receive the items that are available immediately in advance? Simply reply to this email. Otherwise we will send everything together in one parcel.{{ "\n\n" }}{% endif %}
+{% if mixed %}{{ "\n" }}Would you like to receive the items that are available immediately in advance? Simply reply to this email. A partial delivery may incur additional shipping costs, which we will tell you beforehand. Otherwise we will send everything together in one parcel.{{ "\n\n" }}{% endif %}
 We will send you another message as soon as your order is on its way.
 
 You can check the current status of your order on our website under "My account" → "My orders" at any time:
