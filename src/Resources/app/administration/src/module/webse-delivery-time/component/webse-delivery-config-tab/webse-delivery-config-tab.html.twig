@@ -133,6 +133,43 @@
                     />
                 </template>
             </sw-container>
+
+            {% block webse_delivery_config_tab_variant %}
+            <div
+                v-if="group.name === 'notice'"
+                class="webse-delivery-variant"
+            >
+                <div class="webse-delivery-variant__label">
+                    {{ label('noticeVariant') }}
+                </div>
+                <div
+                    class="webse-delivery-variant__tiles"
+                    role="radiogroup"
+                    :aria-label="label('noticeVariant')"
+                >
+                    <button
+                        v-for="tile in variantTiles"
+                        :key="tile.value || 'inherit'"
+                        type="button"
+                        role="radio"
+                        class="webse-delivery-variant__tile"
+                        :class="{ 'is--selected': selectedVariant === tile.value }"
+                        :aria-checked="selectedVariant === tile.value ? 'true' : 'false'"
+                        :disabled="!canEdit"
+                        :style="{ background: tile.background, borderColor: tile.border, color: tile.color }"
+                        @click="selectVariant(tile.value)"
+                    >
+                        <mt-icon
+                            v-if="selectedVariant === tile.value"
+                            name="regular-checkmark-xs"
+                            size="12px"
+                            class="webse-delivery-variant__check"
+                        />
+                        {{ tile.label }}
+                    </button>
+                </div>
+            </div>
+            {% endblock %}
         </mt-card>
     </template>
     {% endblock %}

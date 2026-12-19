@@ -126,7 +126,18 @@
             "wishDateEnabled": "Offer a preferred delivery date",
             "wishDateRequired": "Preferred delivery date is required",
             "wishDateDays": "Selectable days",
-            "noCutoff": "no cut-off"
+            "noCutoff": "no cut-off",
+            "noticeVariant": "Vacation notice colour",
+            "variant": {
+                "primary": "Primary",
+                "secondary": "Secondary",
+                "success": "Success (green)",
+                "danger": "Danger (red)",
+                "warning": "Warning (yellow)",
+                "info": "Info (blue)",
+                "light": "Light",
+                "dark": "Dark"
+            }
         },
         "shippingMethod": {
             "hint": "The delivery time comes from \"Delivery Time & Vacation\": transit time per country and shipping method plus the product's handling time. The delivery time field below is not used.",

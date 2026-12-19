@@ -8,6 +8,10 @@
 {% block webse_vacation_notice %}
     {% if vacation %}
         {% set webseVariant = variant|default('box') %}
+        {% set webseAlert = config('WebseDeliveryTime.config.noticeVariant')|default('warning') %}
+        {% if webseAlert not in ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark'] %}
+            {% set webseAlert = 'warning' %}
+        {% endif %}
         {% set webseFrom = vacation.from|format_date('medium', locale=app.request.locale) %}
         {% set webseTo = vacation.to|format_date('medium', locale=app.request.locale) %}
         {% set webseShipFrom = vacation.shipFrom|format_date('medium', locale=app.request.locale) %}
@@ -22,13 +26,13 @@
 
         {% if webseVariant == 'bar' %}
             {% block webse_vacation_notice_bar %}
-                <div class="alert alert-warning webse-vacation-notice webse-vacation-notice--bar" role="status">
+                <div class="alert alert-{{ webseAlert }} webse-vacation-notice webse-vacation-notice--bar" role="status">
                     <div class="container">{{ webseNoticeHtml|raw }}</div>
                 </div>
             {% endblock %}
         {% elseif webseVariant == 'product' %}
             {% block webse_vacation_notice_product %}
-                <div class="alert alert-warning webse-vacation-notice webse-vacation-notice--product" role="status">
+                <div class="alert alert-{{ webseAlert }} webse-vacation-notice webse-vacation-notice--product" role="status">
                     <div class="alert-content-container">
                         <div class="alert-content">{{ webseNoticeHtml|raw }}</div>
                     </div>
@@ -36,7 +40,7 @@
             {% endblock %}
         {% else %}
             {% block webse_vacation_notice_box %}
-                <div class="alert alert-warning webse-vacation-notice webse-vacation-notice--box" role="status">
+                <div class="alert alert-{{ webseAlert }} webse-vacation-notice webse-vacation-notice--box" role="status">
                     <div class="alert-content-container">
                         <div class="alert-content">{{ webseNoticeHtml|raw }}</div>
                     </div>

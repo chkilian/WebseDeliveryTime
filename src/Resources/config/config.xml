@@ -204,6 +204,23 @@
             <defaultValue>true</defaultValue>
         </input-field>
 
+        <input-field type="single-select">
+            <name>noticeVariant</name>
+            <label lang="de-DE">Farbe des Urlaubshinweises</label>
+            <label lang="en-GB">Vacation notice colour</label>
+            <options>
+                <option><id>primary</id><name lang="de-DE">Primär</name><name lang="en-GB">Primary</name></option>
+                <option><id>secondary</id><name lang="de-DE">Sekundär</name><name lang="en-GB">Secondary</name></option>
+                <option><id>success</id><name lang="de-DE">Erfolg</name><name lang="en-GB">Success</name></option>
+                <option><id>danger</id><name lang="de-DE">Gefahr</name><name lang="en-GB">Danger</name></option>
+                <option><id>warning</id><name lang="de-DE">Warnung</name><name lang="en-GB">Warning</name></option>
+                <option><id>info</id><name lang="de-DE">Info</name><name lang="en-GB">Info</name></option>
+                <option><id>light</id><name lang="de-DE">Hell</name><name lang="en-GB">Light</name></option>
+                <option><id>dark</id><name lang="de-DE">Dunkel</name><name lang="en-GB">Dark</name></option>
+            </options>
+            <defaultValue>warning</defaultValue>
+        </input-field>
+
         <input-field type="bool">
             <name>wishDateEnabled</name>
             <label lang="de-DE">Wunschliefertermin anbieten</label>

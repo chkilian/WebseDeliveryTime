@@ -126,7 +126,18 @@
             "wishDateEnabled": "Wunschliefertermin anbieten",
             "wishDateRequired": "Wunschliefertermin ist Pflicht",
             "wishDateDays": "Auswählbare Tage",
-            "noCutoff": "kein Annahmeschluss"
+            "noCutoff": "kein Annahmeschluss",
+            "noticeVariant": "Farbe des Urlaubshinweises",
+            "variant": {
+                "primary": "Primär",
+                "secondary": "Sekundär",
+                "success": "Erfolg (grün)",
+                "danger": "Gefahr (rot)",
+                "warning": "Warnung (gelb)",
+                "info": "Info (blau)",
+                "light": "Hell",
+                "dark": "Dunkel"
+            }
         },
         "shippingMethod": {
             "hint": "Die Lieferzeit kommt aus „Lieferzeit & Urlaub“: Transportzeit je Land und Versandart, dazu die Bearbeitungszeit des Produkts. Das Feld Lieferzeit unten wird nicht gerechnet.",
