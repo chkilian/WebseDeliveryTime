@@ -14,7 +14,8 @@
             "transit": "Transit time",
             "holiday": "Public holidays",
             "shipping": "Shipping & cut-off",
-            "display": "Display"
+            "display": "Display",
+            "snippets": "Text snippets"
         },
         "weekday": {
             "Monday": "Monday",
@@ -150,6 +151,25 @@
         "deliveryTimeList": {
             "hint": "These delivery times count as handling time until shipping. Set transit time, vacation and holidays here:",
             "link": "Open Delivery Time & Vacation"
+        },
+        "snippets": {
+            "title": "Text snippets",
+            "subtitle": "Texts in the shop. Edit per language via the globe icon, saved in the dialog.",
+            "placeholders": "Placeholders: {list}",
+            "labels": {
+                "deliveryPeriod": "Label delivery period",
+                "deliveryPeriodRange": "Delivery period with dates from–to",
+                "deliveryPeriodDay": "Delivery on one day",
+                "available": "Available immediately",
+                "orderUntil": "Cut-off countdown",
+                "hours": "Time left in hours and minutes",
+                "minutes": "Time left in minutes",
+                "expectedDelivery": "Expected delivery (finish page, order)",
+                "vacationNotice": "Vacation notice (default if the vacation has no text)",
+                "wishDate": "Preferred delivery date",
+                "wishDatePlaceholder": "Preferred date: left empty",
+                "wishDateHelp": "Preferred date: help text"
+            }
         }
     }
 }

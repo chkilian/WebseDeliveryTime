@@ -14,7 +14,8 @@
             "transit": "Transportzeit",
             "holiday": "Feiertage",
             "shipping": "Versand & Annahmeschluss",
-            "display": "Anzeige"
+            "display": "Anzeige",
+            "snippets": "Textbausteine"
         },
         "weekday": {
             "Monday": "Montag",
@@ -150,6 +151,25 @@
         "deliveryTimeList": {
             "hint": "Diese Lieferzeiten gelten als Bearbeitungszeit bis zum Versand. Transportzeit, Urlaub und Feiertage stellst du hier ein:",
             "link": "Lieferzeit & Urlaub öffnen"
+        },
+        "snippets": {
+            "title": "Textbausteine",
+            "subtitle": "Texte im Shop. Über das Globus-Symbol je Sprache bearbeiten, gespeichert wird in der Modalbox.",
+            "placeholders": "Platzhalter: {list}",
+            "labels": {
+                "deliveryPeriod": "Beschriftung Lieferzeitraum",
+                "deliveryPeriodRange": "Lieferzeitraum mit Datum von–bis",
+                "deliveryPeriodDay": "Lieferung an einem Tag",
+                "available": "Sofort verfügbar",
+                "orderUntil": "Annahmeschluss-Countdown",
+                "hours": "Restzeit in Stunden und Minuten",
+                "minutes": "Restzeit in Minuten",
+                "expectedDelivery": "Voraussichtliche Zustellung (Abschluss, Bestellung)",
+                "vacationNotice": "Urlaubshinweis (Standard, wenn am Urlaub kein Text steht)",
+                "wishDate": "Wunschliefertermin",
+                "wishDatePlaceholder": "Wunschtermin: leer gelassen",
+                "wishDateHelp": "Wunschtermin: Hilfetext"
+            }
         }
     }
 }

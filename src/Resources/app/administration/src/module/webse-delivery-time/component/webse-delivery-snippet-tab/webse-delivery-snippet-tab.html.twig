@@ -1,0 +1,18 @@
+{% block webse_delivery_snippet_tab %}
+<div class="webse-delivery-snippet-tab">
+    <mt-card
+        position-identifier="webse-delivery-snippets"
+        :title="$t('webse-delivery-time.snippets.title')"
+        :subtitle="$t('webse-delivery-time.snippets.subtitle')"
+    >
+        <sw-snippet-field
+            v-for="item in snippets"
+            :key="item.snippet"
+            :snippet="item.snippet"
+            :field-type="item.type || 'text'"
+            :label="item.label"
+            :help-text="item.helpText"
+        />
+    </mt-card>
+</div>
+{% endblock %}

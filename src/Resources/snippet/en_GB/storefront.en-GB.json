@@ -1,0 +1,16 @@
+{
+    "webseDeliveryTime": {
+        "deliveryPeriod": "Delivery period",
+        "deliveryPeriodRange": "Delivery period: %from% – %to%",
+        "deliveryPeriodDay": "Delivery on %date%",
+        "available": "Available immediately",
+        "orderUntil": "Order within %time% for processing today.",
+        "hours": "%hours% hrs %minutes% min",
+        "minutes": "%minutes% min",
+        "expectedDelivery": "Expected delivery",
+        "vacationNotice": "We are on vacation. Orders will ship from %date%.",
+        "wishDate": "Preferred delivery date",
+        "wishDatePlaceholder": "As soon as possible",
+        "wishDateHelp": "Choose the day the delivery should arrive."
+    }
+}
