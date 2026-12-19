@@ -1,4 +1,3 @@
-import './webse-badge';
 import './scss/webse-delivery-time.scss';
 import './api';
 import './module/webse-delivery-time';

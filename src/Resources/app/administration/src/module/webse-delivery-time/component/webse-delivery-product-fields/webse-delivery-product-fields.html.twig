@@ -1,9 +1,6 @@
 {% block webse_delivery_product_fields %}
 <div class="webse-delivery-product-fields">
     <div class="webse-delivery-product-fields__switch">
-    <span class="webse-delivery-product-fields__badge">
-        <webse-badge />
-    </span>
     <sw-inherit-wrapper
         :value="ownActive"
         :has-parent="hasParent"
@@ -51,9 +48,6 @@
 
     {% block webse_delivery_product_fields_manufacturing %}
     <div class="webse-delivery-product-fields__switch">
-    <span class="webse-delivery-product-fields__badge">
-        <webse-badge />
-    </span>
     <sw-inherit-wrapper
         :value="ownManufacturing"
         :has-parent="hasParent"

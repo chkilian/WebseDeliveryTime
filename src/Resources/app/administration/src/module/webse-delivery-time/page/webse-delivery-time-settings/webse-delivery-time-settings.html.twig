@@ -9,7 +9,6 @@
                 size="12px"
             />
             {{ $t('webse-delivery-time.general.title') }}
-            <webse-badge />
         </h2>
     </template>
     {% endblock %}
@@ -104,7 +103,6 @@
 
             {% block webse_delivery_time_settings_plugin_info %}
             <footer class="webse-delivery-time-settings__plugin-info">
-                <webse-badge />
                 <span>{{ $t('webse-delivery-time.general.pluginInfo', { version: pluginVersion || '–' }) }}</span>
             </footer>
             {% endblock %}
