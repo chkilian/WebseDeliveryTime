@@ -46,6 +46,16 @@
     pointer-events: none;
 }
 
+// Feld mit Beschriftung oben (Text- und Auswahlfelder): Rahmen beginnt unter dem Label
+.webse-badge-frame:has(.mt-field__label, .sw-field__label) > .webse-badge-frame__badge {
+    top: 16px;
+}
+
+// Schalter: .mt-switch hat margin-top 24px, der Rahmen beginnt erst darunter (Test 19.12.2026)
+.webse-badge-frame:has(.mt-switch) > .webse-badge-frame__badge {
+    top: 14px;
+}
+
 // Kachel in Einstellungen → Erweiterungen
 .sw-settings-item:has(.webse-settings-item-badge) {
     position: relative;
