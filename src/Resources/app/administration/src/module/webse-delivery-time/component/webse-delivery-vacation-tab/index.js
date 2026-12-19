@@ -88,6 +88,9 @@ Shopware.Component.register('webse-delivery-vacation-tab', {
             const vacation = this.repository.create(Shopware.Context.api);
             vacation.salesChannelId = this.salesChannelId;
             vacation.active = true;
+            // Standardtexte vorbefüllen (Christian 19.12.2026), änderbar; Platzhalter [von], [bis], [versand_ab].
+            vacation.noticeText = this.$t('webse-delivery-time.vacation.noticeTextPlaceholder');
+            vacation.productNote = this.$t('webse-delivery-time.vacation.productNotePlaceholder');
             this.draft = vacation;
         },
 

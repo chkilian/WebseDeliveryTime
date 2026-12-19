@@ -109,3 +109,17 @@
         color: var(--color-text-secondary-default, #52667a);
     }
 }
+
+// Dialog „Urlaub anlegen“: Abstand zwischen den Feldern.
+.webse-delivery-vacation-modal {
+    .mt-field,
+    .sw-field,
+    .mt-datepicker,
+    .sw-block-field {
+        margin-bottom: 24px;
+    }
+
+    .sw-container {
+        row-gap: 0;
+    }
+}
