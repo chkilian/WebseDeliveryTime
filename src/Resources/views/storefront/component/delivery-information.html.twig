@@ -45,3 +45,11 @@
         {{ parent() }}
     {% endif %}
 {% endblock %}
+
+{# Versandkostenfrei: steht schon als „GRATIS Lieferung …“ in der Zeile mit dem Liefertermin, dann nicht doppelt. #}
+{% block component_delivery_information_shipping_free %}
+    {% set webseEstimate = product.extensions.webseDeliveryEstimate|default(null) %}
+    {% if not (webseEstimate and webseEstimate.deadline and config('WebseDeliveryTime.config.showCountdown') is not same as(false)) %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
