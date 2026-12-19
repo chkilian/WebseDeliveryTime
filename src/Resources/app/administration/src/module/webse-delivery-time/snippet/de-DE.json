@@ -181,6 +181,8 @@
                 "available": "Sofort verfügbar",
                 "deliveryPeriodDays": "Lieferzeitraum in Werktagen, von–bis",
                 "deliveryPeriodDaysSingle": "Lieferzeitraum in Werktagen, ein Wert",
+                "deliveryPeriodDaysVacation": "Lieferzeitraum während eines Urlaubs, von–bis",
+                "deliveryPeriodDaysSingleVacation": "Lieferzeitraum während eines Urlaubs, ein Wert",
                 "orderUntil": "Annahmeschluss-Countdown",
                 "hours": "Restzeit in Stunden und Minuten",
                 "minutes": "Restzeit in Minuten",

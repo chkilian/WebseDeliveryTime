@@ -12,6 +12,8 @@ const GROUPS = [
             { key: 'available' },
             { key: 'deliveryPeriodDays', placeholders: '%from%, %to%' },
             { key: 'deliveryPeriodDaysSingle', placeholders: '%days%' },
+            { key: 'deliveryPeriodDaysVacation', placeholders: '%from%, %to%' },
+            { key: 'deliveryPeriodDaysSingleVacation', placeholders: '%days%' },
             { key: 'orderUntil', placeholders: '%time%' },
             { key: 'hours', placeholders: '%hours%, %minutes%' },
             { key: 'minutes', placeholders: '%minutes%' },

@@ -1,8 +1,12 @@
-{# Lieferzeitraum in Werktagen ab heute (Produktseite): „Lieferzeitraum: 6–9 Werktage“ bzw. „… 6 Werktage“. #}
+{#
+    Lieferzeitraum in Werktagen ab heute (Produktseite): „Lieferzeitraum: 6–9 Werktage“ bzw. „… 6 Werktage“.
+    Verschiebt ein Urlaub den Termin, eigener Text „Lieferzeitraum wegen Urlaub: …“ (Christian 19.12.2026).
+#}
 {% block webse_delivery_period_days %}
+    {%- set webseSuffix = estimate.vacation|default(false) ? 'Vacation' : '' -%}
     {%- if estimate.daysMin == estimate.daysMax -%}
-        {{ 'webseDeliveryTime.deliveryPeriodDaysSingle'|trans({ '%days%': estimate.daysMin })|sw_sanitize }}
+        {{ ('webseDeliveryTime.deliveryPeriodDaysSingle' ~ webseSuffix)|trans({ '%days%': estimate.daysMin })|sw_sanitize }}
     {%- else -%}
-        {{ 'webseDeliveryTime.deliveryPeriodDays'|trans({ '%from%': estimate.daysMin, '%to%': estimate.daysMax })|sw_sanitize }}
+        {{ ('webseDeliveryTime.deliveryPeriodDays' ~ webseSuffix)|trans({ '%from%': estimate.daysMin, '%to%': estimate.daysMax })|sw_sanitize }}
     {%- endif -%}
 {% endblock %}

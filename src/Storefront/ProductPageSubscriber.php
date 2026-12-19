@@ -105,6 +105,7 @@ class ProductPageSubscriber implements EventSubscriberInterface
             'cutoff' => $estimate->cutoff?->format(\DATE_ATOM),
             'restock' => $restockDays !== null && $manufacturing === null,
             'manufacturing' => $manufacturing !== null,
+            'vacation' => $this->service->affectedByVacation($salesChannelId, $estimate),
         ];
     }
 }

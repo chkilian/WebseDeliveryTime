@@ -131,6 +131,23 @@ class DeliveryTimeService
     }
 
     /**
+     * Verschiebt ein Urlaub diesen Termin? Ja, wenn ein Urlaubszeitraum zwischen Bestelltag und spätestem
+     * Versandtag liegt (für „Lieferzeitraum wegen Urlaub“).
+     */
+    public function affectedByVacation(string $salesChannelId, DeliveryEstimate $estimate): bool
+    {
+        $from = $estimate->orderDay->format('Y-m-d');
+        $to = $estimate->shippingLatest->format('Y-m-d');
+        foreach ($this->vacations($salesChannelId) as [$start, $end]) {
+            if ($start <= $to && $end >= $from) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Erster Versandtag nach $day (Versandtage, Feiertage im Lager, Urlaub), z. B. „versand ab“ nach dem Urlaub.
      */
     public function nextShippingDay(string $salesChannelId, \DateTimeImmutable $day): \DateTimeImmutable

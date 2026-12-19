@@ -181,6 +181,8 @@
                 "available": "Available immediately",
                 "deliveryPeriodDays": "Delivery period in working days, from–to",
                 "deliveryPeriodDaysSingle": "Delivery period in working days, single value",
+                "deliveryPeriodDaysVacation": "Delivery period during a vacation, from–to",
+                "deliveryPeriodDaysSingleVacation": "Delivery period during a vacation, single value",
                 "orderUntil": "Cut-off countdown",
                 "hours": "Remaining time in hours and minutes",
                 "minutes": "Remaining time in minutes",

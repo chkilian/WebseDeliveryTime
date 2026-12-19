@@ -5,6 +5,8 @@
         "deliveryPeriodDay": "Delivery on %date%",
         "deliveryPeriodDays": "Delivery period: %from%–%to% working days",
         "deliveryPeriodDaysSingle": "Delivery period: %days% working days",
+        "deliveryPeriodDaysVacation": "Delivery period due to vacation: %from%–%to% working days",
+        "deliveryPeriodDaysSingleVacation": "Delivery period due to vacation: %days% working days",
         "available": "Available immediately",
         "orderUntil": "Order within %time% for processing today.",
         "hours": "%hours% hrs %minutes% min",
