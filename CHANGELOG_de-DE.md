@@ -22,6 +22,6 @@
 - Annahmeschluss auf der Produktseite: „Bestellen Sie bis heute, 14:00 Uhr, dann erhalten Sie Ihre
   Bestellung bis …“ oder als Countdown, ohne HTTP-Cache nachgeladen.
 - Lieferstatus „In Fertigung“ mit Kundenmail (Flow): Bestellungen mit Produkten in Fertigung
-  gehen automatisch beim Bestellabschluss in Fertigung und am geplanten Fertigungsende zurück auf
+  gehen automatisch mit dem Zahlungseingang in Fertigung und am geplanten Fertigungsende zurück auf
   „Offen“, oder der Händler setzt den Status per Klick (Einstellung „Lieferstatus „In Fertigung““).
   Die Bestellung zeigt den geplanten Versand.

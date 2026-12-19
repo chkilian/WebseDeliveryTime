@@ -146,7 +146,7 @@
             "productionMode": "Delivery status “In production”",
             "productionMode_auto": "Automatic",
             "productionMode_manual": "On click",
-            "productionMode_autoHelp": "Orders with made-to-order products move to “In production” when placed (customer mail) and back to “Open” at the planned end of production.",
+            "productionMode_autoHelp": "Orders with made-to-order products move to “In production” when payment is received (payment “Paid”), with a customer mail, and back to “Open” at the planned end of production. Shipping is calculated from the payment date.",
             "productionMode_manualHelp": "You set “In production” and “Finish production” yourself in the order’s delivery status. The planned shipping date is stored on the delivery.",
             "countdownMode": "Cut-off display",
             "countdownMode_deadline": "Time (\"by today, 2:00 pm\")",

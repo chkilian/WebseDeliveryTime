@@ -87,6 +87,7 @@ return static function (ContainerConfigurator $configurator): void {
             service(SystemConfigService::class),
             service(StateMachineRegistry::class),
             service('order_delivery.repository'),
+            service('order.repository'),
             service(Connection::class),
             service('logger'),
         ]);

@@ -3,22 +3,39 @@
 namespace Webse\DeliveryTime\Production;
 
 use Shopware\Core\Checkout\Cart\Event\CheckoutOrderPlacedEvent;
+use Shopware\Core\System\StateMachine\Event\StateMachineStateChangeEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
+/**
+ * Bestellabschluss: geplanten Versand speichern. Zahlungseingang: im Ablauf „Automatisch“ auf „In Fertigung“.
+ */
 class OrderPlacedSubscriber implements EventSubscriberInterface
 {
+    public const PAID_EVENT = 'state_enter.order_transaction.state.paid';
+
     public function __construct(private readonly ProductionService $production)
     {
     }
 
     public static function getSubscribedEvents(): array
     {
-        // Nach den Shopware-Abläufen (Bestellbestätigung), damit die Mail „In Fertigung“ danach kommt.
-        return [CheckoutOrderPlacedEvent::class => ['onOrderPlaced', -100]];
+        return [
+            // Nach den Shopware-Abläufen (Bestellbestätigung).
+            CheckoutOrderPlacedEvent::class => ['onOrderPlaced', -100],
+            self::PAID_EVENT => ['onPaid', -100],
+        ];
     }
 
     public function onOrderPlaced(CheckoutOrderPlacedEvent $event): void
     {
         $this->production->onOrderPlaced($event->getOrder(), $event->getSalesChannelId(), $event->getContext());
+    }
+
+    public function onPaid(StateMachineStateChangeEvent $event): void
+    {
+        if ($event->getTransitionSide() !== StateMachineStateChangeEvent::STATE_MACHINE_TRANSITION_SIDE_ENTER) {
+            return;
+        }
+        $this->production->onPaid($event->getTransition()->getEntityId(), $event->getContext());
     }
 }

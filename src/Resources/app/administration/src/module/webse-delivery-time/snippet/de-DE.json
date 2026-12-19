@@ -146,7 +146,7 @@
             "productionMode": "Lieferstatus „In Fertigung“",
             "productionMode_auto": "Automatisch",
             "productionMode_manual": "Per Klick",
-            "productionMode_autoHelp": "Bestellungen mit Produkten in Fertigung gehen beim Bestellabschluss auf „In Fertigung“ (Kundenmail) und am geplanten Fertigungsende zurück auf „Offen“.",
+            "productionMode_autoHelp": "Bestellungen mit Produkten in Fertigung gehen mit dem Zahlungseingang (Zahlung „Bezahlt“) auf „In Fertigung“ (Kundenmail) und am geplanten Fertigungsende zurück auf „Offen“. Der Versand wird ab dem Zahlungstag gerechnet.",
             "productionMode_manualHelp": "Sie setzen „In Fertigung“ und „Fertigung abgeschlossen“ selbst in der Bestellung unter Lieferstatus. Der geplante Versand steht an der Lieferung.",
             "countdownMode": "Darstellung des Annahmeschlusses",
             "countdownMode_deadline": "Uhrzeit („bis heute, 14:00 Uhr“)",
