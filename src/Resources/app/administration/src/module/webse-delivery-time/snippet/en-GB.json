@@ -143,6 +143,11 @@
             "manufacturingMin": "Manufacturing time min. (working days)",
             "manufacturingMinHelp": "Applies to made-to-order products without their own manufacturing time.",
             "manufacturingMax": "Manufacturing time max. (working days)",
+            "productionMode": "Delivery status “In production”",
+            "productionMode_auto": "Automatic",
+            "productionMode_manual": "On click",
+            "productionMode_autoHelp": "Orders with made-to-order products move to “In production” when placed (customer mail) and back to “Open” at the planned end of production.",
+            "productionMode_manualHelp": "You set “In production” and “Finish production” yourself in the order’s delivery status. The planned shipping date is stored on the delivery.",
             "countdownMode": "Cut-off display",
             "countdownMode_deadline": "Time (\"by today, 2:00 pm\")",
             "countdownMode_countdown": "Countdown (\"within 2 hrs 15 min\")"
@@ -170,7 +175,8 @@
             "wishDate": "Preferred delivery date",
             "dhlPreferredDay": "DHL preferred day",
             "deliveryDate": "Expected delivery",
-            "title": "Delivery"
+            "title": "Delivery",
+            "productionShipping": "Shipping after production"
         },
         "deliveryTimeList": {
             "hint": "These delivery times count as product time until shipping. Set transit time, vacation and holidays here:",

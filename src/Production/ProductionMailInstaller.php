@@ -1,0 +1,251 @@
+<?php declare(strict_types=1);
+
+namespace Webse\DeliveryTime\Production;
+
+use Doctrine\DBAL\Connection;
+use Shopware\Core\Defaults;
+use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
+use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
+use Shopware\Core\Framework\Uuid\Uuid;
+
+/**
+ * Kundenmail zum Lieferstatus „In Fertigung“: Mail-Template-Typ, Mail-Vorlage (de/en) und Flow
+ * „Lieferstatus wechselt zu In Fertigung → E-Mail senden“. Feste IDs, damit Installation und Update
+ * dieselben Datensätze treffen. Vorlage und Flow werden nur angelegt, wenn es sie noch nicht gibt:
+ * Änderungen des Händlers bleiben bei Updates erhalten.
+ */
+class ProductionMailInstaller
+{
+    private const TYPE_ID = 'webse-delivery-time.mail-type.in-production';
+    private const TEMPLATE_ID = 'webse-delivery-time.mail-template.in-production';
+    private const FLOW_ID = 'webse-delivery-time.flow.in-production';
+    private const SEQUENCE_ID = 'webse-delivery-time.flow.in-production.mail';
+
+    public function __construct(
+        private readonly Connection $connection,
+        private readonly EntityRepository $typeRepository,
+        private readonly EntityRepository $templateRepository,
+        private readonly EntityRepository $flowRepository,
+    ) {
+    }
+
+    public function install(Context $context): void
+    {
+        $languages = $this->languages();
+        $typeId = Uuid::fromStringToHex(self::TYPE_ID);
+        $templateId = Uuid::fromStringToHex(self::TEMPLATE_ID);
+        $flowId = Uuid::fromStringToHex(self::FLOW_ID);
+
+        $this->typeRepository->upsert([[
+            'id' => $typeId,
+            'technicalName' => ProductionState::MAIL_TYPE,
+            'availableEntities' => ['order' => 'order', 'salesChannel' => 'sales_channel'],
+            'translations' => $this->translate($languages, [
+                'de' => ['name' => 'Lieferstatus: In Fertigung'],
+                'en' => ['name' => 'Delivery state: In production'],
+            ]),
+        ]], $context);
+
+        if (!$this->exists($this->templateRepository, $templateId, $context)) {
+            $this->templateRepository->create([[
+                'id' => $templateId,
+                'mailTemplateTypeId' => $typeId,
+                'systemDefault' => false,
+                'translations' => $this->translate($languages, [
+                    'de' => [
+                        'subject' => 'Ihre Bestellung {{ order.orderNumber }} wird gefertigt',
+                        'description' => 'Lieferstatus „In Fertigung“ (Webse Lieferzeit & Urlaub)',
+                        'senderName' => '{{ salesChannel.translated.name }}',
+                        'contentHtml' => self::HTML_DE,
+                        'contentPlain' => self::PLAIN_DE,
+                    ],
+                    'en' => [
+                        'subject' => 'Your order {{ order.orderNumber }} is being made',
+                        'description' => 'Delivery state “In production” (Webse Delivery time & vacation)',
+                        'senderName' => '{{ salesChannel.translated.name }}',
+                        'contentHtml' => self::HTML_EN,
+                        'contentPlain' => self::PLAIN_EN,
+                    ],
+                ]),
+            ]], $context);
+        }
+
+        if (!$this->exists($this->flowRepository, $flowId, $context)) {
+            $this->flowRepository->create([[
+                'id' => $flowId,
+                'name' => 'Lieferstatus „In Fertigung“: Kundenmail (Webse)',
+                'eventName' => ProductionState::EVENT,
+                'priority' => 1,
+                'active' => true,
+                'sequences' => [[
+                    'id' => Uuid::fromStringToHex(self::SEQUENCE_ID),
+                    'actionName' => 'action.mail.send',
+                    'config' => [
+                        'mailTemplateId' => $templateId,
+                        'documentTypeIds' => [],
+                        'recipient' => ['type' => 'default', 'data' => []],
+                    ],
+                    'position' => 1,
+                    'displayGroup' => 1,
+                    'trueCase' => false,
+                ]],
+            ]], $context);
+        }
+    }
+
+    /**
+     * Deinstallation ohne „Daten behalten“: Flow, Vorlage und Typ entfernen. Der Status selbst bleibt,
+     * weil Lieferungen auf ihn zeigen können.
+     */
+    public function uninstall(Context $context): void
+    {
+        $this->flowRepository->delete([['id' => Uuid::fromStringToHex(self::FLOW_ID)]], $context);
+        $this->templateRepository->delete([['id' => Uuid::fromStringToHex(self::TEMPLATE_ID)]], $context);
+        $this->typeRepository->delete([['id' => Uuid::fromStringToHex(self::TYPE_ID)]], $context);
+    }
+
+    private function exists(EntityRepository $repository, string $id, Context $context): bool
+    {
+        return $repository->searchIds(new Criteria([$id]), $context)->getTotal() > 0;
+    }
+
+    /**
+     * Sprach-IDs: Systemsprache bekommt Englisch, außer sie ist Deutsch; jede deutsche Sprache bekommt Deutsch.
+     *
+     * @return array<string, 'de'|'en'>
+     */
+    private function languages(): array
+    {
+        $rows = $this->connection->fetchAllAssociative(
+            'SELECT LOWER(HEX(`language`.`id`)) AS `id`, `locale`.`code` AS `code`
+               FROM `language` JOIN `locale` ON `locale`.`id` = `language`.`locale_id`',
+        );
+
+        $languages = [];
+        foreach ($rows as $row) {
+            $id = (string) $row['id'];
+            $german = str_starts_with((string) $row['code'], 'de-');
+            if ($german) {
+                $languages[$id] = 'de';
+            } elseif ($id === Defaults::LANGUAGE_SYSTEM || str_starts_with((string) $row['code'], 'en-')) {
+                $languages[$id] = 'en';
+            }
+        }
+        $languages[Defaults::LANGUAGE_SYSTEM] ??= 'en';
+
+        return $languages;
+    }
+
+    /**
+     * @param array<string, 'de'|'en'> $languages
+     * @param array{de: array<string, string>, en: array<string, string>} $texts
+     *
+     * @return list<array<string, string>>
+     */
+    private function translate(array $languages, array $texts): array
+    {
+        $translations = [];
+        foreach ($languages as $languageId => $language) {
+            $translations[] = ['languageId' => $languageId] + $texts[$language];
+        }
+
+        return $translations;
+    }
+
+    private const HTML_DE = <<<'TWIG'
+{% set delivery = order.deliveries.first %}
+{% set shipFrom = delivery.customFields.webse_delivery_ship_from ?? null %}
+{% set productionEnd = delivery.customFields.webse_delivery_production_end ?? null %}
+<div style="font-family:arial; font-size:12px;">
+    <p>
+        {{ order.orderCustomer.salutation.translated.letterName }} {{ order.orderCustomer.firstName }} {{ order.orderCustomer.lastName }},<br>
+        <br>
+        vielen Dank für Ihre Bestellung {{ order.orderNumber }} vom {{ order.orderDateTime|format_datetime('medium', 'none', locale='de-DE') }}.
+        Sie enthält Artikel, die wir eigens für Sie anfertigen. Ihre Bestellung ist jetzt in Fertigung.<br>
+        <br>
+        {% if shipFrom %}
+            <strong>Voraussichtlicher Versand:</strong>
+            {% if productionEnd and productionEnd != shipFrom %}{{ shipFrom|date('d.m.Y') }} bis {{ productionEnd|date('d.m.Y') }}{% else %}{{ shipFrom|date('d.m.Y') }}{% endif %}<br>
+        {% endif %}
+        {% if delivery.shippingDateEarliest %}
+            <strong>Voraussichtliche Lieferung:</strong>
+            {% if delivery.shippingDateLatest and delivery.shippingDateLatest|date('Y-m-d') != delivery.shippingDateEarliest|date('Y-m-d') %}{{ delivery.shippingDateEarliest|date('d.m.Y') }} bis {{ delivery.shippingDateLatest|date('d.m.Y') }}{% else %}{{ delivery.shippingDateEarliest|date('d.m.Y') }}{% endif %}<br>
+        {% endif %}
+        <br>
+        Sobald Ihre Bestellung unterwegs ist, erhalten Sie eine weitere Nachricht.<br>
+        <br>
+        Den aktuellen Status Ihrer Bestellung können Sie jederzeit auf unserer Webseite im Bereich „Mein Konto“ → „Meine Bestellungen“ abrufen:
+        {{ rawUrl('frontend.account.order.single.page', { 'deepLinkCode': order.deepLinkCode }, salesChannel.domains|first.url) }}
+    </p>
+</div>
+TWIG;
+
+    private const PLAIN_DE = <<<'TWIG'
+{% set delivery = order.deliveries.first %}
+{% set shipFrom = delivery.customFields.webse_delivery_ship_from ?? null %}
+{% set productionEnd = delivery.customFields.webse_delivery_production_end ?? null %}
+{{ order.orderCustomer.salutation.translated.letterName }} {{ order.orderCustomer.firstName }} {{ order.orderCustomer.lastName }},
+
+vielen Dank für Ihre Bestellung {{ order.orderNumber }} vom {{ order.orderDateTime|format_datetime('medium', 'none', locale='de-DE') }}.
+Sie enthält Artikel, die wir eigens für Sie anfertigen. Ihre Bestellung ist jetzt in Fertigung.
+
+{% if shipFrom %}Voraussichtlicher Versand: {% if productionEnd and productionEnd != shipFrom %}{{ shipFrom|date('d.m.Y') }} bis {{ productionEnd|date('d.m.Y') }}{% else %}{{ shipFrom|date('d.m.Y') }}{% endif %}
+{% endif %}
+{% if delivery.shippingDateEarliest %}Voraussichtliche Lieferung: {% if delivery.shippingDateLatest and delivery.shippingDateLatest|date('Y-m-d') != delivery.shippingDateEarliest|date('Y-m-d') %}{{ delivery.shippingDateEarliest|date('d.m.Y') }} bis {{ delivery.shippingDateLatest|date('d.m.Y') }}{% else %}{{ delivery.shippingDateEarliest|date('d.m.Y') }}{% endif %}
+{% endif %}
+
+Sobald Ihre Bestellung unterwegs ist, erhalten Sie eine weitere Nachricht.
+
+Den aktuellen Status Ihrer Bestellung können Sie jederzeit auf unserer Webseite im Bereich „Mein Konto“ → „Meine Bestellungen“ abrufen:
+{{ rawUrl('frontend.account.order.single.page', { 'deepLinkCode': order.deepLinkCode }, salesChannel.domains|first.url) }}
+TWIG;
+
+    private const HTML_EN = <<<'TWIG'
+{% set delivery = order.deliveries.first %}
+{% set shipFrom = delivery.customFields.webse_delivery_ship_from ?? null %}
+{% set productionEnd = delivery.customFields.webse_delivery_production_end ?? null %}
+<div style="font-family:arial; font-size:12px;">
+    <p>
+        {{ order.orderCustomer.salutation.translated.letterName }} {{ order.orderCustomer.firstName }} {{ order.orderCustomer.lastName }},<br>
+        <br>
+        thank you for your order {{ order.orderNumber }} placed on {{ order.orderDateTime|format_datetime('medium', 'none', locale='en-GB') }}.
+        It contains items we make especially for you. Your order is now in production.<br>
+        <br>
+        {% if shipFrom %}
+            <strong>Expected shipping:</strong>
+            {% if productionEnd and productionEnd != shipFrom %}{{ shipFrom|date('d/m/Y') }} to {{ productionEnd|date('d/m/Y') }}{% else %}{{ shipFrom|date('d/m/Y') }}{% endif %}<br>
+        {% endif %}
+        {% if delivery.shippingDateEarliest %}
+            <strong>Expected delivery:</strong>
+            {% if delivery.shippingDateLatest and delivery.shippingDateLatest|date('Y-m-d') != delivery.shippingDateEarliest|date('Y-m-d') %}{{ delivery.shippingDateEarliest|date('d/m/Y') }} to {{ delivery.shippingDateLatest|date('d/m/Y') }}{% else %}{{ delivery.shippingDateEarliest|date('d/m/Y') }}{% endif %}<br>
+        {% endif %}
+        <br>
+        We will send you another message as soon as your order is on its way.<br>
+        <br>
+        You can check the current status of your order on our website under "My account" → "My orders" at any time:
+        {{ rawUrl('frontend.account.order.single.page', { 'deepLinkCode': order.deepLinkCode }, salesChannel.domains|first.url) }}
+    </p>
+</div>
+TWIG;
+
+    private const PLAIN_EN = <<<'TWIG'
+{% set delivery = order.deliveries.first %}
+{% set shipFrom = delivery.customFields.webse_delivery_ship_from ?? null %}
+{% set productionEnd = delivery.customFields.webse_delivery_production_end ?? null %}
+{{ order.orderCustomer.salutation.translated.letterName }} {{ order.orderCustomer.firstName }} {{ order.orderCustomer.lastName }},
+
+thank you for your order {{ order.orderNumber }} placed on {{ order.orderDateTime|format_datetime('medium', 'none', locale='en-GB') }}.
+It contains items we make especially for you. Your order is now in production.
+
+{% if shipFrom %}Expected shipping: {% if productionEnd and productionEnd != shipFrom %}{{ shipFrom|date('d/m/Y') }} to {{ productionEnd|date('d/m/Y') }}{% else %}{{ shipFrom|date('d/m/Y') }}{% endif %}
+{% endif %}
+{% if delivery.shippingDateEarliest %}Expected delivery: {% if delivery.shippingDateLatest and delivery.shippingDateLatest|date('Y-m-d') != delivery.shippingDateEarliest|date('Y-m-d') %}{{ delivery.shippingDateEarliest|date('d/m/Y') }} to {{ delivery.shippingDateLatest|date('d/m/Y') }}{% else %}{{ delivery.shippingDateEarliest|date('d/m/Y') }}{% endif %}
+{% endif %}
+
+We will send you another message as soon as your order is on its way.
+
+You can check the current status of your order on our website under "My account" → "My orders" at any time:
+{{ rawUrl('frontend.account.order.single.page', { 'deepLinkCode': order.deepLinkCode }, salesChannel.domains|first.url) }}
+TWIG;
+}

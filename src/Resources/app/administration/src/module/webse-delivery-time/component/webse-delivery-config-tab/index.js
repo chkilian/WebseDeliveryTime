@@ -88,6 +88,10 @@ Shopware.Component.register('webse-delivery-config-tab', {
             return value === null && !this.isChannel ? 'warning' : value;
         },
 
+        productionModeField() {
+            return SHIPPING_FIELDS.find((field) => field.name === 'productionMode');
+        },
+
         weekdayOptions() {
             return WEEKDAYS.map((day) => ({ value: day.id, label: this.$t(`webse-delivery-time.weekday.${day.key}`) }));
         },
@@ -163,6 +167,11 @@ Shopware.Component.register('webse-delivery-config-tab', {
                 return;
             }
             this.values.noticeVariant = value;
+        },
+
+        /** Hilfetext passend zum gewählten Ablauf (productionMode_autoHelp / _manualHelp). */
+        productionMode(value) {
+            return `productionMode_${value === 'manual' ? 'manual' : 'auto'}`;
         },
 
         selectOptions(field) {

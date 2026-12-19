@@ -143,6 +143,11 @@
             "manufacturingMin": "Herstellungszeit min. (Werktage)",
             "manufacturingMinHelp": "Gilt für Produkte „in Fertigung“ ohne eigene Herstellungszeit am Produkt.",
             "manufacturingMax": "Herstellungszeit max. (Werktage)",
+            "productionMode": "Lieferstatus „In Fertigung“",
+            "productionMode_auto": "Automatisch",
+            "productionMode_manual": "Per Klick",
+            "productionMode_autoHelp": "Bestellungen mit Produkten in Fertigung gehen beim Bestellabschluss auf „In Fertigung“ (Kundenmail) und am geplanten Fertigungsende zurück auf „Offen“.",
+            "productionMode_manualHelp": "Sie setzen „In Fertigung“ und „Fertigung abgeschlossen“ selbst in der Bestellung unter Lieferstatus. Der geplante Versand steht an der Lieferung.",
             "countdownMode": "Darstellung des Annahmeschlusses",
             "countdownMode_deadline": "Uhrzeit („bis heute, 14:00 Uhr“)",
             "countdownMode_countdown": "Countdown („innerhalb von 2 Std. 15 Min.“)"
@@ -170,7 +175,8 @@
             "wishDate": "Wunschliefertermin",
             "dhlPreferredDay": "DHL-Wunschtag",
             "deliveryDate": "Voraussichtliche Zustellung",
-            "title": "Lieferung"
+            "title": "Lieferung",
+            "productionShipping": "Versand nach Fertigung"
         },
         "deliveryTimeList": {
             "hint": "Diese Lieferzeiten gelten als Produktzeit bis zum Versand. Transportzeit, Urlaub und Feiertage stellst du hier ein:",

@@ -12,6 +12,7 @@ use Shopware\Core\Framework\Plugin\Context\UpdateContext;
 use Shopware\Core\Framework\Uuid\Uuid;
 use Shopware\Core\System\CustomField\CustomFieldTypes;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
+use Webse\DeliveryTime\Production\ProductionMailInstaller;
 
 class WebseDeliveryTime extends Plugin
 {
@@ -45,6 +46,7 @@ class WebseDeliveryTime extends Plugin
         parent::install($installContext);
         $this->upsertCustomFields($installContext->getContext());
         $this->defaultWarehouseCountry();
+        $this->mailInstaller()->install($installContext->getContext());
     }
 
     public function update(UpdateContext $updateContext): void
@@ -52,6 +54,7 @@ class WebseDeliveryTime extends Plugin
         parent::update($updateContext);
         $this->upsertCustomFields($updateContext->getContext());
         $this->defaultWarehouseCountry();
+        $this->mailInstaller()->install($updateContext->getContext());
     }
 
     public function uninstall(UninstallContext $uninstallContext): void
@@ -61,6 +64,8 @@ class WebseDeliveryTime extends Plugin
         if ($uninstallContext->keepUserData()) {
             return;
         }
+
+        $this->mailInstaller()->uninstall($uninstallContext->getContext());
 
         $connection = $this->container->get(Connection::class);
         \assert($connection instanceof Connection);
@@ -76,6 +81,29 @@ class WebseDeliveryTime extends Plugin
         $connection->executeStatement(
             'DELETE FROM `system_config` WHERE `configuration_key` LIKE :prefix',
             ['prefix' => self::CONFIG_DOMAIN . '%'],
+        );
+    }
+
+    /**
+     * Kundenmail und Flow zum Lieferstatus „In Fertigung“. Im Lifecycle stehen die Plugin-Services
+     * noch nicht im Container, daher hier von Hand gebaut.
+     */
+    private function mailInstaller(): ProductionMailInstaller
+    {
+        $repository = function (string $id): EntityRepository {
+            $service = $this->container->get($id);
+            \assert($service instanceof EntityRepository);
+
+            return $service;
+        };
+        $connection = $this->container->get(Connection::class);
+        \assert($connection instanceof Connection);
+
+        return new ProductionMailInstaller(
+            $connection,
+            $repository('mail_template_type.repository'),
+            $repository('mail_template.repository'),
+            $repository('flow.repository'),
         );
     }
 

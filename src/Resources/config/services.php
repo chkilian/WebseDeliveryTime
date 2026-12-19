@@ -18,6 +18,11 @@ use Webse\DeliveryTime\Service\DeliveryTimeService;
 use Webse\DeliveryTime\Storefront\ProductPageSubscriber;
 use Webse\DeliveryTime\Storefront\VacationNoticeExtension;
 use Webse\DeliveryTime\Service\HolidayService;
+use Webse\DeliveryTime\Production\OrderPlacedSubscriber;
+use Webse\DeliveryTime\Production\ProductionFinishTask;
+use Webse\DeliveryTime\Production\ProductionFinishTaskHandler;
+use Webse\DeliveryTime\Production\ProductionService;
+use Shopware\Core\System\StateMachine\StateMachineRegistry;
 
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
 
@@ -73,6 +78,25 @@ return static function (ContainerConfigurator $configurator): void {
         ->args([service('sales_channel.product.repository'), service(ProductPageSubscriber::class)])
         ->call('setContainer', [service('service_container')])
         ->tag('controller.service_arguments');
+
+    // Lieferstatus „In Fertigung“: beim Bestellabschluss setzen (Ablauf „Automatisch“), stündlich beenden
+    $services->set(ProductionService::class)
+        ->public()
+        ->args([
+            service(DeliveryTimeService::class),
+            service(SystemConfigService::class),
+            service(StateMachineRegistry::class),
+            service('order_delivery.repository'),
+            service(Connection::class),
+            service('logger'),
+        ]);
+    $services->set(OrderPlacedSubscriber::class)
+        ->args([service(ProductionService::class)])
+        ->tag('kernel.event_subscriber');
+    $services->set(ProductionFinishTask::class)->tag('shopware.scheduled.task');
+    $services->set(ProductionFinishTaskHandler::class)
+        ->args([service('scheduled_task.repository'), service('logger'), service(ProductionService::class)])
+        ->tag('messenger.message_handler');
 
     // Admin-API
     $services->set(DeliveryTimeAdminController::class)

@@ -21,3 +21,7 @@
   plugin default) instead of the product delivery time, plus transit time.
 - Cut-off on the product page: "Order by today, 2:00 pm to receive your order by …" or as a
   countdown, loaded without HTTP cache.
+- Delivery status "In production" with customer mail (flow): orders with made-to-order products
+  move to production automatically when placed and back to "Open" at the planned end of
+  production, or the merchant sets the status on click (setting "Delivery status In production").
+  The order shows the planned shipping date.

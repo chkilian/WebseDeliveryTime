@@ -21,6 +21,7 @@ export const SHIPPING_FIELDS = [
     { name: 'handlingMax', type: 'int' },
     { name: 'manufacturingMin', type: 'int' },
     { name: 'manufacturingMax', type: 'int' },
+    { name: 'productionMode', type: 'select', options: ['auto', 'manual'] },
     { name: 'warehouseCountryId', type: 'country' },
     { name: 'warehouseStateId', type: 'state' },
     { name: 'timezone', type: 'text' },

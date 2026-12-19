@@ -22,11 +22,17 @@
     </mt-banner>
 
     <dl
-        v-if="deliveryRange"
+        v-if="deliveryRange || productionRange"
         class="webse-delivery-order-info__dates"
     >
-        <dt>{{ $t('webse-delivery-time.order.deliveryDate') }}</dt>
-        <dd>{{ deliveryRange }}</dd>
+        <template v-if="productionRange">
+            <dt>{{ $t('webse-delivery-time.order.productionShipping') }}</dt>
+            <dd>{{ productionRange }}</dd>
+        </template>
+        <template v-if="deliveryRange">
+            <dt>{{ $t('webse-delivery-time.order.deliveryDate') }}</dt>
+            <dd>{{ deliveryRange }}</dd>
+        </template>
     </dl>
 </div>
 {% endblock %}
