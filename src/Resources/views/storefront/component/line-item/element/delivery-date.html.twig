@@ -1,8 +1,13 @@
 {% sw_extends '@Storefront/storefront/component/line-item/element/delivery-date.html.twig' %}
 
-{# Ein einziger Zustelltag (das Plugin rechnet ohne künstlichen zweiten Tag): „Lieferung am …“. #}
+{# Individuelle Lieferzeit: Text vom Produkt. Ein einziger Zustelltag (das Plugin rechnet ohne künstlichen
+   zweiten Tag): „Lieferung am …“. #}
 {% block component_line_item_delivery_date_inner %}
-    {% if deliveryPosition is defined and deliveryPosition
+    {% set webseCustomFields = lineItem.payload.customFields|default({}) %}
+    {% if webseCustomFields.webse_delivery_custom_active|default(false) and webseCustomFields.webse_delivery_custom_text|default('')|trim is not empty %}
+        {# Individuelle Lieferzeit: der Text vom Produkt statt eines Termins #}
+        {{ webseCustomFields.webse_delivery_custom_text|sw_sanitize }}
+    {% elseif deliveryPosition is defined and deliveryPosition
         and deliveryPosition.deliveryDate.earliest|date('Y-m-d') == deliveryPosition.deliveryDate.latest|date('Y-m-d') %}
         {{ 'webseDeliveryTime.deliveryPeriodDay'|trans({
             '%date%': deliveryPosition.deliveryDate.earliest|format_date('short', locale=app.request.locale)
