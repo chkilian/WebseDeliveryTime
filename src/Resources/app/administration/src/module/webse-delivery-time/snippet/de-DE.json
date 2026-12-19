@@ -201,7 +201,8 @@
                 "deadlineToday": "Annahmeschluss heute",
                 "deadlineTomorrow": "Annahmeschluss morgen",
                 "deadlineWeekday": "Annahmeschluss an einem anderen Tag",
-                "orderWithinDelivery": "Countdown mit Liefertermin"
+                "orderWithinDelivery": "Countdown mit Liefertermin",
+                "deliveryDateRange": "Lieferdatum als Zeitraum (im Annahmeschluss)"
             },
             "groups": {
                 "productPage": "Produktseite",

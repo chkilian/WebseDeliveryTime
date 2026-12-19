@@ -195,7 +195,7 @@
                 <option><id>deadline</id><name lang="de-DE">Uhrzeit</name><name lang="en-GB">Time</name></option>
                 <option><id>countdown</id><name lang="de-DE">Countdown</name><name lang="en-GB">Countdown</name></option>
             </options>
-            <defaultValue>deadline</defaultValue>
+            <defaultValue>countdown</defaultValue>
         </input-field>
 
         <input-field type="bool">

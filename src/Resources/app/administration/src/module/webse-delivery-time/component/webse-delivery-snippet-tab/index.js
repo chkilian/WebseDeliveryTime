@@ -19,6 +19,7 @@ const GROUPS = [
             { key: 'deadlineTomorrow', placeholders: '%time%' },
             { key: 'deadlineWeekday', placeholders: '%weekday%, %time%' },
             { key: 'orderWithinDelivery', placeholders: '%time%, %date%' },
+            { key: 'deliveryDateRange', placeholders: '%from%, %to%' },
             { key: 'hours', placeholders: '%hours%, %minutes%' },
             { key: 'minutes', placeholders: '%minutes%' },
         ],

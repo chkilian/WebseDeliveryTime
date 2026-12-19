@@ -33,7 +33,7 @@ export const DISPLAY_FIELDS = [
     { name: 'showCheckout', type: 'bool', group: 'date' },
     { name: 'showFinish', type: 'bool', group: 'date' },
     { name: 'showCountdown', type: 'bool', group: 'date' },
-    { name: 'countdownMode', type: 'select', group: 'date', options: ['deadline', 'countdown'] },
+    { name: 'countdownMode', type: 'select', group: 'date', options: ['countdown', 'deadline'] },
     { name: 'noticeAboveHeader', type: 'bool', group: 'notice' },
     { name: 'noticeBelowHeader', type: 'bool', group: 'notice' },
     { name: 'noticeBuyBox', type: 'bool', group: 'notice' },

@@ -201,7 +201,8 @@
                 "deadlineToday": "Cut-off today",
                 "deadlineTomorrow": "Cut-off tomorrow",
                 "deadlineWeekday": "Cut-off on another day",
-                "orderWithinDelivery": "Countdown with delivery date"
+                "orderWithinDelivery": "Countdown with delivery date",
+                "deliveryDateRange": "Delivery date as a range (in the cut-off)"
             },
             "groups": {
                 "productPage": "Product page",
