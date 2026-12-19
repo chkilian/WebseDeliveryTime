@@ -66,6 +66,16 @@ class DeliveryTimeService
             $handling = $input->productTime ?? [$settings['handlingMin'], $settings['handlingMax'], DeliveryRequest::UNIT_DAY];
         }
 
+        // Produkt in Fertigung: Herstellungszeit ersetzt die Lieferzeit des Produkts (Bearbeitungszeit),
+        // Transportzeit kommt dazu (Christian 19.12.2026).
+        $manufacturingMin = 0;
+        $manufacturingMax = 0;
+        if ($input->manufacturing !== null) {
+            $manufacturingMin = max(0, (int) ($input->manufacturing[0] ?? $settings['manufacturingMin']));
+            $manufacturingMax = max($manufacturingMin, (int) ($input->manufacturing[1] ?? $input->manufacturing[0] ?? $settings['manufacturingMax']));
+            $handling = [0, 0, DeliveryRequest::UNIT_DAY];
+        }
+
         $years = [(int) $now->format('Y'), (int) $now->format('Y') + 1];
 
         $shipping = new WorkdayCalendar(
@@ -90,8 +100,10 @@ class DeliveryTimeService
             $transit['min'],
             $transit['max'],
             $settings['cutoffs'][(int) $now->format('N')] ?? null,
-            $input->restockDays,
+            $input->manufacturing !== null ? null : $input->restockDays,
             $input->releaseDate,
+            $manufacturingMin,
+            $manufacturingMax,
         );
 
         return $this->calculator->calculate($request, $shipping, $delivery);
@@ -179,7 +191,7 @@ class DeliveryTimeService
     }
 
     /**
-     * @return array{weekdays: list<int>, cutoffs: array<int, ?string>, handlingMin: int, handlingMax: int, warehouseCountryId: ?string, warehouseStateId: ?string, timezone: \DateTimeZone}
+     * @return array{weekdays: list<int>, cutoffs: array<int, ?string>, handlingMin: int, handlingMax: int, manufacturingMin: int, manufacturingMax: int, warehouseCountryId: ?string, warehouseStateId: ?string, timezone: \DateTimeZone}
      */
     public function settings(string $salesChannelId): array
     {
@@ -211,6 +223,8 @@ class DeliveryTimeService
 
         $handlingMin = max(0, (int) ($get('handlingMin') ?? 1));
         $handlingMax = max($handlingMin, (int) ($get('handlingMax') ?? 2));
+        $manufacturingMin = max(0, (int) ($get('manufacturingMin') ?? 10));
+        $manufacturingMax = max($manufacturingMin, (int) ($get('manufacturingMax') ?? 15));
         $country = $get('warehouseCountryId');
         $state = $get('warehouseStateId');
 
@@ -219,6 +233,8 @@ class DeliveryTimeService
             'cutoffs' => $cutoffs,
             'handlingMin' => $handlingMin,
             'handlingMax' => $handlingMax,
+            'manufacturingMin' => $manufacturingMin,
+            'manufacturingMax' => $manufacturingMax,
             'warehouseCountryId' => \is_string($country) && Uuid::isValid($country) ? $country : null,
             'warehouseStateId' => \is_string($state) && Uuid::isValid($state) ? $state : null,
             'timezone' => $timezone,

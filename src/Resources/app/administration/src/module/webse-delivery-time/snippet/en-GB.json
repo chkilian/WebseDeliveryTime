@@ -53,7 +53,7 @@
         },
         "transit": {
             "title": "Transit time per country",
-            "help": "Delivery days from shipping to the customer.",
+            "help": "Transit time: delivery days from shipping to the customer. Delivery date = product time + transit time.",
             "search": "Search country",
             "showInactive": "Show inactive countries",
             "country": "Country",
@@ -99,9 +99,9 @@
             "cutoffHelp": "Orders up to this time count for the same day. Empty: no cut-off.",
             "invalidTime": "Invalid time for \"{field}\", please use the format 14:00.",
             "shippingWeekdays": "Shipping days",
-            "handlingMin": "Default handling time min. (shipping days)",
-            "handlingMinHelp": "For products without their own Shopware delivery time. The shipping method's delivery time is not used.",
-            "handlingMax": "Default handling time max. (shipping days)",
+            "handlingMin": "Default product time min. (shipping days)",
+            "handlingMinHelp": "Product time = time until shipping. It comes from the product delivery time, for products without one from here, for made-to-order products from the manufacturing time. Transit time is added.",
+            "handlingMax": "Default product time max. (shipping days)",
             "warehouseCountryId": "Warehouse country",
             "warehouseStateId": "Warehouse state",
             "warehouseStateIdHelp": "Public holidays of this state are not shipping days.",
@@ -137,21 +137,31 @@
                 "info": "Info (blue)",
                 "light": "Light",
                 "dark": "Dark"
-            }
+            },
+            "manufacturingTitle": "Made-to-order products",
+            "manufacturingSubtitle": "Product time = manufacturing time instead of the product delivery time. Transit time is added.",
+            "manufacturingMin": "Manufacturing time min. (working days)",
+            "manufacturingMinHelp": "Applies to made-to-order products without their own manufacturing time.",
+            "manufacturingMax": "Manufacturing time max. (working days)"
         },
         "shippingMethod": {
-            "hint": "The delivery time comes from \"Delivery Time & Vacation\": transit time per country and shipping method plus the product's handling time. The delivery time field below is not used.",
+            "hint": "The delivery time comes from \"Delivery Time & Vacation\": product time (the product delivery time) plus transit time per country and shipping method. The delivery time field below is not used.",
             "link": "Open Delivery Time & Vacation",
             "fieldHelp": "Shopware requires a delivery time per shipping method. While \"Delivery Time & Vacation\" is active, it is not used.",
             "hintShopware": "This shipping method uses the Shopware delivery time below. Weekends, holidays and vacation from \"Delivery Time & Vacation\" still apply.",
             "usePlugin": "Calculate delivery time with \"Delivery Time & Vacation\"",
-            "usePluginHelp": "Off: the Shopware delivery time below applies to this shipping method, e.g. for pickup. On: handling time plus transit time per country."
+            "usePluginHelp": "Off: the Shopware delivery time below applies to this shipping method, e.g. for pickup. On: product time plus transit time per country."
         },
         "product": {
             "customActive": "Individual delivery time",
             "customActiveHelp": "Instead of the calculated delivery date the product page shows your own text.",
             "customText": "Individual delivery time text",
-            "customTextPlaceholder": "e.g. Made to order, delivery in about 3 weeks"
+            "customTextPlaceholder": "e.g. Made to order, delivery in about 3 weeks",
+            "manufacturing": "Made to order",
+            "manufacturingHelp": "Manufactured after the order. Product time = manufacturing time (instead of the delivery time above); transit time is added.",
+            "manufacturingMin": "Manufacturing time from (working days)",
+            "manufacturingMax": "Manufacturing time to (working days)",
+            "manufacturingDefault": "Default: {value}"
         },
         "order": {
             "wishDate": "Preferred delivery date",
@@ -160,7 +170,7 @@
             "title": "Delivery"
         },
         "deliveryTimeList": {
-            "hint": "These delivery times count as handling time until shipping. Set transit time, vacation and holidays here:",
+            "hint": "These delivery times count as product time until shipping. Set transit time, vacation and holidays here:",
             "link": "Open Delivery Time & Vacation"
         },
         "snippets": {

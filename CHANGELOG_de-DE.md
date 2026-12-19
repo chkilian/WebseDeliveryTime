@@ -17,3 +17,5 @@
   zeigt den Lieferzeitraum in Werktagen. Alle Texte als Textbausteine, Tab „Textbausteine“.
 - Urlaubshinweis über oder unter dem Header, in der Kaufbox, im Warenkorb und auf der
   Bestellprüfung (je schaltbar). Bestellabschluss zeigt die voraussichtliche Zustellung.
+- Produkte in Fertigung (Produkt → Lieferbarkeit): Produktzeit = Herstellungszeit (je Produkt oder
+  Standard der Plugin-Seite) statt der Lieferzeit des Produkts, dazu die Transportzeit.

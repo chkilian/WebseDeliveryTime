@@ -20,6 +20,11 @@ class WebseDeliveryTime extends Plugin
     public const FIELD_CUSTOM_ACTIVE = 'webse_delivery_custom_active';
     public const FIELD_CUSTOM_TEXT = 'webse_delivery_custom_text';
 
+    /** Produkt in Fertigung: Herstellungszeit kommt in die Rechnung (Einstellung der Plugin-Seite oder je Produkt). */
+    public const FIELD_MANUFACTURING = 'webse_delivery_manufacturing';
+    public const FIELD_MANUFACTURING_MIN = 'webse_delivery_manufacturing_min';
+    public const FIELD_MANUFACTURING_MAX = 'webse_delivery_manufacturing_max';
+
     /**
      * Zusatzfeld der Versandart (ohne eigenes Feld-Set, der Schalter sitzt an der Lieferzeit):
      * true = Shopware-Lieferzeit der Versandart statt Bearbeitungszeit + Transportzeit.
@@ -140,6 +145,44 @@ class WebseDeliveryTime extends Plugin
                         'customFieldType' => 'text',
                         'customFieldPosition' => 2,
                         'label' => ['de-DE' => 'Text der individuellen Lieferzeit', 'en-GB' => 'Individual delivery time text'],
+                    ],
+                ],
+                [
+                    'id' => Uuid::fromStringToHex('webse-delivery-time.field.manufacturing'),
+                    'name' => self::FIELD_MANUFACTURING,
+                    'type' => CustomFieldTypes::BOOL,
+                    'config' => [
+                        'type' => 'switch',
+                        'componentName' => 'sw-field',
+                        'customFieldType' => 'switch',
+                        'customFieldPosition' => 3,
+                        'label' => ['de-DE' => 'Produkt in Fertigung', 'en-GB' => 'Made to order'],
+                    ],
+                ],
+                [
+                    'id' => Uuid::fromStringToHex('webse-delivery-time.field.manufacturing_min'),
+                    'name' => self::FIELD_MANUFACTURING_MIN,
+                    'type' => CustomFieldTypes::INT,
+                    'config' => [
+                        'type' => 'number',
+                        'numberType' => 'int',
+                        'componentName' => 'sw-field',
+                        'customFieldType' => 'number',
+                        'customFieldPosition' => 4,
+                        'label' => ['de-DE' => 'Herstellungszeit von (Werktage)', 'en-GB' => 'Manufacturing time from (working days)'],
+                    ],
+                ],
+                [
+                    'id' => Uuid::fromStringToHex('webse-delivery-time.field.manufacturing_max'),
+                    'name' => self::FIELD_MANUFACTURING_MAX,
+                    'type' => CustomFieldTypes::INT,
+                    'config' => [
+                        'type' => 'number',
+                        'numberType' => 'int',
+                        'componentName' => 'sw-field',
+                        'customFieldType' => 'number',
+                        'customFieldPosition' => 5,
+                        'label' => ['de-DE' => 'Herstellungszeit bis (Werktage)', 'en-GB' => 'Manufacturing time to (working days)'],
                     ],
                 ],
             ],

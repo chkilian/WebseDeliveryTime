@@ -87,6 +87,34 @@ class DeliveryDateCalculatorTest extends TestCase
         static::assertSame('2026-12-05', $estimate->deliveryEarliest->format('Y-m-d'));
     }
 
+    public function testManufacturingReplacesHandlingTime(): void
+    {
+        $holidays = new HolidayCalendar();
+        $shipping = new WorkdayCalendar([1, 2, 3, 4, 5], array_keys($holidays->holidays('DE', 'DE-BY', 2027)));
+        $delivery = new WorkdayCalendar([1, 2, 3, 4, 5], array_keys($holidays->holidays('DE', null, 2027)));
+
+        // Produkt in Fertigung: Bearbeitungszeit 0, Herstellungszeit 5–10 Versandtage, Transport 1–2.
+        $request = new DeliveryRequest(
+            new \DateTimeImmutable('2027-01-11 10:00', new \DateTimeZone(self::TZ)),
+            0,
+            0,
+            DeliveryRequest::UNIT_DAY,
+            1,
+            2,
+            '14:00',
+            null,
+            null,
+            5,
+            10,
+        );
+        $estimate = (new DeliveryDateCalculator())->calculate($request, $shipping, $delivery);
+
+        static::assertSame('2027-01-18', $estimate->shippingEarliest->format('Y-m-d'));
+        static::assertSame('2027-01-25', $estimate->shippingLatest->format('Y-m-d'));
+        static::assertSame('2027-01-19', $estimate->deliveryEarliest->format('Y-m-d'));
+        static::assertSame('2027-01-27', $estimate->deliveryLatest->format('Y-m-d'));
+    }
+
     private function calculate(
         string $now,
         string $country,

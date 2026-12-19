@@ -17,3 +17,5 @@
   delivery period in working days. All texts as snippets, tab "Text snippets".
 - Vacation notice above or below the header, in the buy box, in the cart and on the confirm page
   (each switchable). The finish page shows the expected delivery.
+- Made-to-order products (product → deliverability): product time = manufacturing time (per product or
+  plugin default) instead of the product delivery time, plus transit time.

@@ -9,7 +9,8 @@ use Webse\DeliveryTime\Calendar\WorkdayCalendar;
  *
  * 1. Bestelltag: heute, wenn heute ein Versandtag ist und der Annahmeschluss nicht vorbei ist,
  *    sonst der nächste Versandtag.
- * 2. Versandtag: Bestelltag (bzw. Wiederauffüll- oder Erscheinungstag) plus Bearbeitungszeit in Versandtagen.
+ * 2. Versandtag: Bestelltag (bzw. Wiederauffüll- oder Erscheinungstag) plus Bearbeitungszeit in Versandtagen,
+ *    bei Produkten in Fertigung stattdessen die Herstellungszeit (der Aufrufer setzt die Bearbeitungszeit auf 0).
  * 3. Zustelltag: Versandtag plus Transportzeit in Zustelltagen des Lieferlands.
  *
  * $now muss bereits in der Zeitzone des Shops sein.
@@ -45,8 +46,13 @@ final class DeliveryDateCalculator
         $min = max(0, $request->handlingMin);
         $max = max($min, $request->handlingMax);
 
-        $shippingEarliest = $this->addHandling($shipping, $start, $min, $request->handlingUnit);
-        $shippingLatest = $this->addHandling($shipping, $start, $max, $request->handlingUnit);
+        $manufacturingMin = max(0, $request->manufacturingMin);
+        $manufacturingMax = max($manufacturingMin, $request->manufacturingMax);
+        $startEarliest = $manufacturingMin > 0 ? $shipping->addOpenDays($start, $manufacturingMin) : $start;
+        $startLatest = $manufacturingMax > 0 ? $shipping->addOpenDays($start, $manufacturingMax) : $start;
+
+        $shippingEarliest = $this->addHandling($shipping, $startEarliest, $min, $request->handlingUnit);
+        $shippingLatest = $this->addHandling($shipping, $startLatest, $max, $request->handlingUnit);
 
         $transitMin = max(0, $request->transitMin);
         $transitMax = max($transitMin, $request->transitMax);

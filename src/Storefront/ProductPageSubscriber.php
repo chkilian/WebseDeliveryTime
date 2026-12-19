@@ -61,6 +61,7 @@ class ProductPageSubscriber implements EventSubscriberInterface
         $method = $context->getShippingMethod();
         $location = $context->getShippingLocation();
 
+        $manufacturing = DeliveryInput::manufacturingFrom(\is_array($customFields) ? $customFields : []);
         $quantity = max(1, (int) $product->getMinPurchase());
         $restockDays = null;
         if ((int) $product->getAvailableStock() < $quantity && (int) $product->getRestockTime() > 0) {
@@ -84,6 +85,7 @@ class ProductPageSubscriber implements EventSubscriberInterface
             ($method->getCustomFields()[WebseDeliveryTime::FIELD_SHIPPING_USE_SHOPWARE] ?? false) === true,
             $restockDays,
             $release,
+            $manufacturing,
         ));
 
         if ($estimate === null) {
@@ -101,7 +103,8 @@ class ProductPageSubscriber implements EventSubscriberInterface
             'latest' => $estimate->deliveryLatest->format('Y-m-d'),
             'sameDay' => $estimate->deliveryEarliest->format('Y-m-d') === $estimate->deliveryLatest->format('Y-m-d'),
             'cutoff' => $estimate->cutoff?->format(\DATE_ATOM),
-            'restock' => $restockDays !== null,
+            'restock' => $restockDays !== null && $manufacturing === null,
+            'manufacturing' => $manufacturing !== null,
         ];
     }
 }

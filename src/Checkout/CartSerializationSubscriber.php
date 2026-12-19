@@ -21,5 +21,8 @@ class CartSerializationSubscriber implements EventSubscriberInterface
     {
         $event->addCustomFieldToAllowList(WebseDeliveryTime::FIELD_CUSTOM_ACTIVE);
         $event->addCustomFieldToAllowList(WebseDeliveryTime::FIELD_CUSTOM_TEXT);
+        $event->addCustomFieldToAllowList(WebseDeliveryTime::FIELD_MANUFACTURING);
+        $event->addCustomFieldToAllowList(WebseDeliveryTime::FIELD_MANUFACTURING_MIN);
+        $event->addCustomFieldToAllowList(WebseDeliveryTime::FIELD_MANUFACTURING_MAX);
     }
 }

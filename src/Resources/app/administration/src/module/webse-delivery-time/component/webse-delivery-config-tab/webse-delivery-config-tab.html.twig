@@ -73,6 +73,36 @@
         </mt-card>
 
         <mt-card
+            position-identifier="webse-delivery-config-manufacturing"
+            :title="$t('webse-delivery-time.config.manufacturingTitle')"
+            :subtitle="$t('webse-delivery-time.config.manufacturingSubtitle')"
+            :is-loading="isLoading"
+        >
+            <sw-container
+                columns="1fr 1fr"
+                gap="0 24px"
+            >
+                <mt-number-field
+                    v-model="values.manufacturingMin"
+                    number-type="int"
+                    :min="0"
+                    :disabled="!canEdit"
+                    :label="label('manufacturingMin')"
+                    :placeholder="placeholder('manufacturingMin') || '10'"
+                    :help-text="help('manufacturingMin')"
+                />
+                <mt-number-field
+                    v-model="values.manufacturingMax"
+                    number-type="int"
+                    :min="0"
+                    :disabled="!canEdit"
+                    :label="label('manufacturingMax')"
+                    :placeholder="placeholder('manufacturingMax') || '15'"
+                />
+            </sw-container>
+        </mt-card>
+
+        <mt-card
             position-identifier="webse-delivery-config-cutoff"
             :title="$t('webse-delivery-time.config.cutoffTitle')"
             :subtitle="$t('webse-delivery-time.config.cutoffHelp')"

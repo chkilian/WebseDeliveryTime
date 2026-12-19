@@ -131,6 +131,7 @@ class DeliveryDateProcessor implements CartProcessorInterface
             $useShopware,
             $restockDays,
             $this->releaseDate($item),
+            DeliveryInput::manufacturingFrom(\is_array($customFields) ? $customFields : []),
         );
 
         $estimate = $this->service->estimate($context->getSalesChannelId(), $input);

@@ -82,8 +82,8 @@
 
         <input-field type="int">
             <name>handlingMin</name>
-            <label lang="de-DE">Standard-Bearbeitungszeit min. (Versandtage)</label>
-            <label lang="en-GB">Default handling time min. (shipping days)</label>
+            <label lang="de-DE">Standard-Produktzeit min. (Versandtage)</label>
+            <label lang="en-GB">Default product time min. (shipping days)</label>
             <helpText lang="de-DE">Für Produkte ohne eigene Lieferzeit. Die Lieferzeit der Versandart wird nicht genutzt.</helpText>
             <helpText lang="en-GB">For products without their own delivery time. The shipping method's delivery time is not used.</helpText>
             <min>0</min>
@@ -92,10 +92,28 @@
 
         <input-field type="int">
             <name>handlingMax</name>
-            <label lang="de-DE">Standard-Bearbeitungszeit max. (Versandtage)</label>
-            <label lang="en-GB">Default handling time max. (shipping days)</label>
+            <label lang="de-DE">Standard-Produktzeit max. (Versandtage)</label>
+            <label lang="en-GB">Default product time max. (shipping days)</label>
             <min>0</min>
             <defaultValue>2</defaultValue>
+        </input-field>
+
+        <input-field type="int">
+            <name>manufacturingMin</name>
+            <label lang="de-DE">Herstellungszeit min. (Werktage)</label>
+            <label lang="en-GB">Manufacturing time min. (working days)</label>
+            <helpText lang="de-DE">Für Produkte „in Fertigung“. Produktzeit = Herstellungszeit statt der Lieferzeit des Produkts, dazu kommt die Transportzeit.</helpText>
+            <helpText lang="en-GB">For made-to-order products. Replaces the product's delivery time; transit time is added.</helpText>
+            <min>0</min>
+            <defaultValue>10</defaultValue>
+        </input-field>
+
+        <input-field type="int">
+            <name>manufacturingMax</name>
+            <label lang="de-DE">Herstellungszeit max. (Werktage)</label>
+            <label lang="en-GB">Manufacturing time max. (working days)</label>
+            <min>0</min>
+            <defaultValue>15</defaultValue>
         </input-field>
 
         <component name="sw-entity-single-select">

@@ -53,7 +53,7 @@
         },
         "transit": {
             "title": "Transportzeit je Land",
-            "help": "Zustelltage vom Versand bis zum Kunden.",
+            "help": "Transportzeit: Zustelltage vom Versand bis zum Kunden. Liefertermin = Produktzeit + Transportzeit.",
             "search": "Land suchen",
             "showInactive": "Inaktive Länder zeigen",
             "country": "Land",
@@ -99,9 +99,9 @@
             "cutoffHelp": "Bestellungen bis zu dieser Uhrzeit zählen für denselben Tag. Leer: kein Annahmeschluss.",
             "invalidTime": "Ungültige Uhrzeit bei „{field}“, bitte im Format 14:00.",
             "shippingWeekdays": "Versandtage",
-            "handlingMin": "Standard-Bearbeitungszeit min. (Versandtage)",
-            "handlingMinHelp": "Für Produkte ohne eigene Shopware-Lieferzeit. Die Lieferzeit der Versandart wird nicht genutzt.",
-            "handlingMax": "Standard-Bearbeitungszeit max. (Versandtage)",
+            "handlingMin": "Standard-Produktzeit min. (Versandtage)",
+            "handlingMinHelp": "Produktzeit = Zeit bis zum Versand. Sie kommt aus der Lieferzeit des Produkts, bei Produkten ohne Lieferzeit von hier, bei Produkten „in Fertigung“ aus der Herstellungszeit. Dazu kommt die Transportzeit.",
+            "handlingMax": "Standard-Produktzeit max. (Versandtage)",
             "warehouseCountryId": "Land des Versandlagers",
             "warehouseStateId": "Bundesland des Versandlagers",
             "warehouseStateIdHelp": "Feiertage dieses Bundeslands sind keine Versandtage.",
@@ -137,21 +137,31 @@
                 "info": "Info (blau)",
                 "light": "Hell",
                 "dark": "Dunkel"
-            }
+            },
+            "manufacturingTitle": "Produkte in Fertigung",
+            "manufacturingSubtitle": "Produktzeit = Herstellungszeit statt der Lieferzeit des Produkts. Dazu kommt die Transportzeit.",
+            "manufacturingMin": "Herstellungszeit min. (Werktage)",
+            "manufacturingMinHelp": "Gilt für Produkte „in Fertigung“ ohne eigene Herstellungszeit am Produkt.",
+            "manufacturingMax": "Herstellungszeit max. (Werktage)"
         },
         "shippingMethod": {
-            "hint": "Die Lieferzeit kommt aus „Lieferzeit & Urlaub“: Transportzeit je Land und Versandart, dazu die Bearbeitungszeit des Produkts. Das Feld Lieferzeit unten wird nicht gerechnet.",
+            "hint": "Die Lieferzeit kommt aus „Lieferzeit & Urlaub“: Produktzeit (Lieferzeit des Produkts) plus Transportzeit je Land und Versandart. Das Feld Lieferzeit unten wird nicht gerechnet.",
             "link": "Zu Lieferzeit & Urlaub",
             "fieldHelp": "Shopware verlangt eine Lieferzeit je Versandart. Solange „Lieferzeit & Urlaub“ aktiv ist, wird sie nicht genutzt.",
             "hintShopware": "Diese Versandart nutzt die Shopware-Lieferzeit unten. Wochenenden, Feiertage und Urlaub aus „Lieferzeit & Urlaub“ zählen trotzdem.",
             "usePlugin": "Lieferzeit aus „Lieferzeit & Urlaub“ berechnen",
-            "usePluginHelp": "Aus: Für diese Versandart gilt die Shopware-Lieferzeit unten, z. B. bei Abholung im Lager. Ein: Bearbeitungszeit plus Transportzeit je Land."
+            "usePluginHelp": "Aus: Für diese Versandart gilt die Shopware-Lieferzeit unten, z. B. bei Abholung im Lager. Ein: Produktzeit plus Transportzeit je Land."
         },
         "product": {
             "customActive": "Individuelle Lieferzeit",
             "customActiveHelp": "Statt des berechneten Liefertermins zeigt die Produktseite den eigenen Text.",
             "customText": "Text der individuellen Lieferzeit",
-            "customTextPlaceholder": "z. B. Wird auf Bestellung gefertigt, Lieferung in ca. 3 Wochen"
+            "customTextPlaceholder": "z. B. Wird auf Bestellung gefertigt, Lieferung in ca. 3 Wochen",
+            "manufacturing": "Produkt in Fertigung",
+            "manufacturingHelp": "Wird erst nach der Bestellung gefertigt. Produktzeit = Herstellungszeit (statt der Lieferzeit oben), dazu kommt die Transportzeit.",
+            "manufacturingMin": "Herstellungszeit von (Werktage)",
+            "manufacturingMax": "Herstellungszeit bis (Werktage)",
+            "manufacturingDefault": "Standard: {value}"
         },
         "order": {
             "wishDate": "Wunschliefertermin",
@@ -160,7 +170,7 @@
             "title": "Lieferung"
         },
         "deliveryTimeList": {
-            "hint": "Diese Lieferzeiten gelten als Bearbeitungszeit bis zum Versand. Transportzeit, Urlaub und Feiertage stellst du hier ein:",
+            "hint": "Diese Lieferzeiten gelten als Produktzeit bis zum Versand. Transportzeit, Urlaub und Feiertage stellst du hier ein:",
             "link": "Lieferzeit & Urlaub öffnen"
         },
         "snippets": {

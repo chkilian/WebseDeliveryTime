@@ -19,6 +19,8 @@ export const SHIPPING_FIELDS = [
     ...WEEKDAYS.map((day) => ({ name: `cutoff${day.key}`, type: 'time', weekday: day.key })),
     { name: 'handlingMin', type: 'int' },
     { name: 'handlingMax', type: 'int' },
+    { name: 'manufacturingMin', type: 'int' },
+    { name: 'manufacturingMax', type: 'int' },
     { name: 'warehouseCountryId', type: 'country' },
     { name: 'warehouseStateId', type: 'state' },
     { name: 'timezone', type: 'text' },
