@@ -120,7 +120,8 @@ Shopware.Component.register('webse-delivery-product-fields', {
         },
 
         setManufacturingDays(field, value) {
-            const number = value === null || value === '' || value === undefined ? null : Math.max(0, parseInt(value, 10) || 0);
+            // Leer oder 0 = Standard der Plugin-Seite
+            const number = value === null || value === '' || value === undefined ? null : Math.max(0, parseInt(value, 10) || 0) || null;
             this.setField(field === 'min' ? FIELD_MANUFACTURING_MIN : FIELD_MANUFACTURING_MAX, number);
         },
 

@@ -41,7 +41,8 @@ final class DeliveryInput
         if (empty($customFields[WebseDeliveryTime::FIELD_MANUFACTURING])) {
             return null;
         }
-        $int = static fn (mixed $value): ?int => is_numeric($value) ? max(0, (int) $value) : null;
+        // 0 oder leer = Standard der Plugin-Seite (das Zahlenfeld im Admin speichert geleert 0).
+        $int = static fn (mixed $value): ?int => is_numeric($value) && (int) $value > 0 ? (int) $value : null;
 
         return [$int($customFields[WebseDeliveryTime::FIELD_MANUFACTURING_MIN] ?? null), $int($customFields[WebseDeliveryTime::FIELD_MANUFACTURING_MAX] ?? null)];
     }
