@@ -1,0 +1,9 @@
+{% sw_extends '@Storefront/storefront/component/buy-widget/buy-widget.html.twig' %}
+
+{# WebseDeliveryTime: Urlaubshinweis in der Kaufbox, unter der Lieferzeit. #}
+{% block buy_widget_delivery_informations %}
+    {{ parent() }}
+    {% if config('WebseDeliveryTime.config.noticeBuyBox') is not same as(false) %}
+        {% sw_include '@Storefront/storefront/component/webse-vacation-notice.html.twig' with { vacation: webse_delivery_vacation(context), variant: 'product' } %}
+    {% endif %}
+{% endblock %}

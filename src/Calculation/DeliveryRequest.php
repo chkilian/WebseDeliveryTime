@@ -18,6 +18,7 @@ final class DeliveryRequest
     /**
      * @param ?string $cutoffTime Annahmeschluss am heutigen Wochentag (HH:MM), null = keiner
      * @param ?int $restockDays Wiederauffüllzeit in Tagen, nur wenn der Bestand nicht reicht
+     * @param int $manufacturingMin Herstellungszeit in Versandtagen (Produkt in Fertigung), statt der Bearbeitungszeit (die Shopware-Lieferzeit ist dann 0)
      */
     public function __construct(
         public readonly \DateTimeImmutable $now,
@@ -29,6 +30,8 @@ final class DeliveryRequest
         public readonly ?string $cutoffTime = null,
         public readonly ?int $restockDays = null,
         public readonly ?\DateTimeImmutable $releaseDate = null,
+        public readonly int $manufacturingMin = 0,
+        public readonly int $manufacturingMax = 0,
     ) {
     }
 }

@@ -6,6 +6,7 @@ import './component/webse-delivery-holiday-tab';
 import './component/webse-delivery-config-tab';
 import './component/webse-delivery-order-info';
 import './component/webse-delivery-product-fields';
+import './component/webse-delivery-snippet-tab';
 
 Shopware.Module.register('webse-delivery-time', {
     type: 'plugin',

@@ -19,6 +19,9 @@ export const SHIPPING_FIELDS = [
     ...WEEKDAYS.map((day) => ({ name: `cutoff${day.key}`, type: 'time', weekday: day.key })),
     { name: 'handlingMin', type: 'int' },
     { name: 'handlingMax', type: 'int' },
+    { name: 'manufacturingMin', type: 'int' },
+    { name: 'manufacturingMax', type: 'int' },
+    { name: 'productionMode', type: 'select', options: ['auto', 'manual'] },
     { name: 'warehouseCountryId', type: 'country' },
     { name: 'warehouseStateId', type: 'state' },
     { name: 'timezone', type: 'text' },
@@ -31,14 +34,31 @@ export const DISPLAY_FIELDS = [
     { name: 'showCheckout', type: 'bool', group: 'date' },
     { name: 'showFinish', type: 'bool', group: 'date' },
     { name: 'showCountdown', type: 'bool', group: 'date' },
+    { name: 'countdownMode', type: 'select', group: 'date', options: ['countdown', 'deadline'] },
     { name: 'noticeAboveHeader', type: 'bool', group: 'notice' },
     { name: 'noticeBelowHeader', type: 'bool', group: 'notice' },
     { name: 'noticeBuyBox', type: 'bool', group: 'notice' },
     { name: 'noticeCart', type: 'bool', group: 'notice' },
     { name: 'noticeCheckout', type: 'bool', group: 'notice' },
+    { name: 'noticeVariant', type: 'variant', group: 'notice' },
     { name: 'wishDateEnabled', type: 'bool', group: 'wish' },
     { name: 'wishDateRequired', type: 'bool', group: 'wish' },
     { name: 'wishDateDays', type: 'int', group: 'wish' },
+];
+
+/**
+ * Bootstrap-Varianten für den Urlaubshinweis (alert alert-…), Farben wie Bootstrap 5.3 für die
+ * Vorschau im Admin. Im Shop gelten die Farben des Themes.
+ */
+export const ALERT_VARIANTS = [
+    { value: 'primary', background: '#cfe2ff', border: '#9ec5fe', color: '#052c65' },
+    { value: 'secondary', background: '#e2e3e5', border: '#c4c8cb', color: '#2b2f32' },
+    { value: 'success', background: '#d1e7dd', border: '#a3cfbb', color: '#0a3622' },
+    { value: 'danger', background: '#f8d7da', border: '#f1aeb5', color: '#58151c' },
+    { value: 'warning', background: '#fff3cd', border: '#ffe69c', color: '#664d03' },
+    { value: 'info', background: '#cff4fc', border: '#9eeaf9', color: '#055160' },
+    { value: 'light', background: '#fcfcfd', border: '#e9ecef', color: '#495057' },
+    { value: 'dark', background: '#ced4da', border: '#adb5bd', color: '#495057' },
 ];
 
 export function configKey(name) {

@@ -12,4 +12,19 @@
 - Bestellung → Allgemein → Info: Wunschliefertermin, DHL-Wunschtag (Pickware) und
   voraussichtliche Zustellung.
 - Rechenkern für den Liefertermin (Annahmeschluss, Urlaub, Feiertage, Wiederauffüllzeit,
-  Transportzeit) mit Unit-Tests. Die Ausgabe im Shop folgt in Teil 2.
+  Transportzeit) mit Unit-Tests.
+- Teil 2 (Shop): Warenkorb und Checkout rechnen den Liefertermin mit dem Plugin, die Produktseite
+  zeigt den Lieferzeitraum in Werktagen. Alle Texte als Textbausteine, Tab „Textbausteine“.
+- Urlaubshinweis über oder unter dem Header, in der Kaufbox, im Warenkorb und auf der
+  Bestellprüfung (je schaltbar). Bestellabschluss zeigt die voraussichtliche Zustellung.
+- Produkte in Fertigung (Produkt → Lieferbarkeit): Produktzeit = Herstellungszeit (je Produkt oder
+  Standard der Plugin-Seite) statt der Lieferzeit des Produkts, dazu die Transportzeit.
+- Annahmeschluss auf der Produktseite: „Bestellen Sie bis heute, 14:00 Uhr, dann erhalten Sie Ihre
+  Bestellung bis …“ oder als Countdown, ohne HTTP-Cache nachgeladen.
+- Bestellstatus „In Fertigung“ mit Kundenmail (Flow): Bestellungen mit Produkten in Fertigung gehen
+  automatisch mit dem Zahlungseingang in Fertigung und am geplanten Fertigungsende oder beim Versand
+  auf „In Bearbeitung“, oder der Händler setzt den Status per Klick. Der Lieferstatus bleibt „Offen“
+  bis zum (teilweisen) Versand. Die Bestellung zeigt den geplanten Versand.
+- Gemischte Bestellungen: Mail „wird gefertigt“, Abschlussseite und „Meine Bestellungen“ zeigen je
+  Artikel „Wird für Sie gefertigt“ (mit Versanddatum) oder „Sofort lieferbar“, der Warenkorb markiert
+  Artikel in Fertigung. Unveränderte Mailtexte früherer Stände werden beim Update ersetzt.

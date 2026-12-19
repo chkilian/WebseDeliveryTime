@@ -14,7 +14,8 @@
             "transit": "Transit time",
             "holiday": "Public holidays",
             "shipping": "Shipping & cut-off",
-            "display": "Display"
+            "display": "Display",
+            "snippets": "Text snippets"
         },
         "weekday": {
             "Monday": "Monday",
@@ -52,7 +53,7 @@
         },
         "transit": {
             "title": "Transit time per country",
-            "help": "Delivery days from shipping to the customer.",
+            "help": "Transit time: delivery days from shipping to the customer. Delivery date = product time + transit time.",
             "search": "Search country",
             "showInactive": "Show inactive countries",
             "country": "Country",
@@ -98,9 +99,9 @@
             "cutoffHelp": "Orders up to this time count for the same day. Empty: no cut-off.",
             "invalidTime": "Invalid time for \"{field}\", please use the format 14:00.",
             "shippingWeekdays": "Shipping days",
-            "handlingMin": "Default handling time min. (shipping days)",
-            "handlingMinHelp": "For products without their own Shopware delivery time. The shipping method's delivery time is not used.",
-            "handlingMax": "Default handling time max. (shipping days)",
+            "handlingMin": "Default product time min. (shipping days)",
+            "handlingMinHelp": "Product time = time until shipping. It comes from the product delivery time, for products without one from here, for made-to-order products from the manufacturing time. Transit time is added.",
+            "handlingMax": "Default product time max. (shipping days)",
             "warehouseCountryId": "Warehouse country",
             "warehouseStateId": "Warehouse state",
             "warehouseStateIdHelp": "Public holidays of this state are not shipping days.",
@@ -116,7 +117,7 @@
             "showCart": "Cart and off-canvas",
             "showCheckout": "Confirm page",
             "showFinish": "Finish page",
-            "showCountdown": "Countdown to the cut-off time",
+            "showCountdown": "Cut-off with delivery date",
             "noticeAboveHeader": "Above the header",
             "noticeBelowHeader": "Below the header",
             "noticeBuyBox": "In the buy box",
@@ -125,31 +126,99 @@
             "wishDateEnabled": "Offer a preferred delivery date",
             "wishDateRequired": "Preferred delivery date is required",
             "wishDateDays": "Selectable days",
-            "noCutoff": "no cut-off"
+            "noCutoff": "no cut-off",
+            "noticeVariant": "Vacation notice colour",
+            "variant": {
+                "primary": "Primary",
+                "secondary": "Secondary",
+                "success": "Success (green)",
+                "danger": "Danger (red)",
+                "warning": "Warning (yellow)",
+                "info": "Info (blue)",
+                "light": "Light",
+                "dark": "Dark"
+            },
+            "manufacturingTitle": "Made-to-order products",
+            "manufacturingSubtitle": "Product time = manufacturing time instead of the product delivery time. Transit time is added.",
+            "manufacturingMin": "Manufacturing time min. (working days)",
+            "manufacturingMinHelp": "Applies to made-to-order products without their own manufacturing time.",
+            "manufacturingMax": "Manufacturing time max. (working days)",
+            "productionMode": "Order status “In production”",
+            "productionMode_auto": "Automatic",
+            "productionMode_manual": "On click",
+            "productionMode_autoHelp": "Orders with made-to-order products move to “In production” when payment is received (payment “Paid”), with a customer mail, and to “In progress” at the planned end of production or when shipped. The delivery status stays “Open” until shipping.",
+            "productionMode_manualHelp": "You set the order status “In production” yourself in the order, then “In progress”. The delivery status stays “Open” until shipping.",
+            "countdownMode": "Cut-off display",
+            "countdownMode_deadline": "Time (\"by today, 2:00 pm\")",
+            "countdownMode_countdown": "Countdown (\"within 2 hrs 15 min\")"
         },
         "shippingMethod": {
-            "hint": "The delivery time comes from \"Delivery Time & Vacation\": transit time per country and shipping method plus the product's handling time. The delivery time field below is not used.",
+            "hint": "The delivery time comes from \"Delivery Time & Vacation\": product time (the product delivery time) plus transit time per country and shipping method. The delivery time field below is not used.",
             "link": "Open Delivery Time & Vacation",
             "fieldHelp": "Shopware requires a delivery time per shipping method. While \"Delivery Time & Vacation\" is active, it is not used.",
             "hintShopware": "This shipping method uses the Shopware delivery time below. Weekends, holidays and vacation from \"Delivery Time & Vacation\" still apply.",
             "usePlugin": "Calculate delivery time with \"Delivery Time & Vacation\"",
-            "usePluginHelp": "Off: the Shopware delivery time below applies to this shipping method, e.g. for pickup. On: handling time plus transit time per country."
+            "usePluginHelp": "Off: the Shopware delivery time below applies to this shipping method, e.g. for pickup. On: product time plus transit time per country."
         },
         "product": {
             "customActive": "Individual delivery time",
             "customActiveHelp": "Instead of the calculated delivery date the product page shows your own text.",
             "customText": "Individual delivery time text",
-            "customTextPlaceholder": "e.g. Made to order, delivery in about 3 weeks"
+            "customTextPlaceholder": "e.g. Made to order, delivery in about 3 weeks",
+            "manufacturing": "Made to order",
+            "manufacturingHelp": "Manufactured after the order. Product time = manufacturing time (instead of the delivery time above); transit time is added.",
+            "manufacturingMin": "Manufacturing time from (working days)",
+            "manufacturingMax": "Manufacturing time to (working days)",
+            "manufacturingDefault": "Default: {value}"
         },
         "order": {
             "wishDate": "Preferred delivery date",
             "dhlPreferredDay": "DHL preferred day",
             "deliveryDate": "Expected delivery",
-            "title": "Delivery"
+            "title": "Delivery",
+            "productionShipping": "Shipping after production"
         },
         "deliveryTimeList": {
-            "hint": "These delivery times count as handling time until shipping. Set transit time, vacation and holidays here:",
+            "hint": "These delivery times count as product time until shipping. Set transit time, vacation and holidays here:",
             "link": "Open Delivery Time & Vacation"
+        },
+        "snippets": {
+            "title": "Text snippets",
+            "subtitle": "Texts in the shop. Edit per language via the globe icon, saved in the dialog.",
+            "placeholders": "Placeholders: {list}",
+            "labels": {
+                "available": "Available immediately",
+                "deliveryPeriodDays": "Delivery period in working days, from–to",
+                "deliveryPeriodDaysSingle": "Delivery period in working days, single value",
+                "deliveryPeriodDaysVacation": "Delivery period during a vacation, from–to",
+                "deliveryPeriodDaysSingleVacation": "Delivery period during a vacation, single value",
+                "hours": "Countdown: hours and minutes",
+                "minutes": "Countdown: minutes only",
+                "deliveryPeriod": "Delivery period label",
+                "deliveryPeriodRange": "Delivery period with dates, from–to",
+                "deliveryPeriodDay": "Delivery on a single day",
+                "expectedDelivery": "Expected delivery (finish page, order)",
+                "lineItemManufacturing": "Item made to order (cart)",
+                "lineItemManufacturingShip": "Item made to order with shipping date (order)",
+                "lineItemAvailable": "Item available immediately in a mixed order",
+                "vacationNotice": "Vacation notice (default if the vacation has no text)",
+                "vacationNoticeProduct": "Vacation notice in the buy box (default)",
+                "wishDate": "Preferred delivery date",
+                "wishDatePlaceholder": "Preferred date left empty",
+                "wishDateHelp": "Preferred date: help text",
+                "orderUntilDeadline": "Cut-off with delivery date",
+                "deadlineToday": "Cut-off today",
+                "deadlineTomorrow": "Cut-off tomorrow",
+                "deadlineWeekday": "Cut-off on another day",
+                "orderWithinDelivery": "Countdown with delivery date",
+                "deliveryDateRange": "Delivery date as a range (in the cut-off)"
+            },
+            "groups": {
+                "productPage": "Product page",
+                "checkout": "Cart, checkout and order",
+                "vacation": "Vacation",
+                "wishDate": "Preferred delivery date"
+            }
         }
     }
 }

@@ -12,6 +12,7 @@ use Shopware\Core\Framework\Plugin\Context\UpdateContext;
 use Shopware\Core\Framework\Uuid\Uuid;
 use Shopware\Core\System\CustomField\CustomFieldTypes;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
+use Webse\DeliveryTime\Production\ProductionMailInstaller;
 
 class WebseDeliveryTime extends Plugin
 {
@@ -19,6 +20,11 @@ class WebseDeliveryTime extends Plugin
 
     public const FIELD_CUSTOM_ACTIVE = 'webse_delivery_custom_active';
     public const FIELD_CUSTOM_TEXT = 'webse_delivery_custom_text';
+
+    /** Produkt in Fertigung: Herstellungszeit kommt in die Rechnung (Einstellung der Plugin-Seite oder je Produkt). */
+    public const FIELD_MANUFACTURING = 'webse_delivery_manufacturing';
+    public const FIELD_MANUFACTURING_MIN = 'webse_delivery_manufacturing_min';
+    public const FIELD_MANUFACTURING_MAX = 'webse_delivery_manufacturing_max';
 
     /**
      * Zusatzfeld der Versandart (ohne eigenes Feld-Set, der Schalter sitzt an der Lieferzeit):
@@ -40,6 +46,7 @@ class WebseDeliveryTime extends Plugin
         parent::install($installContext);
         $this->upsertCustomFields($installContext->getContext());
         $this->defaultWarehouseCountry();
+        $this->mailInstaller()->install($installContext->getContext());
     }
 
     public function update(UpdateContext $updateContext): void
@@ -47,6 +54,7 @@ class WebseDeliveryTime extends Plugin
         parent::update($updateContext);
         $this->upsertCustomFields($updateContext->getContext());
         $this->defaultWarehouseCountry();
+        $this->mailInstaller()->install($updateContext->getContext());
     }
 
     public function uninstall(UninstallContext $uninstallContext): void
@@ -56,6 +64,8 @@ class WebseDeliveryTime extends Plugin
         if ($uninstallContext->keepUserData()) {
             return;
         }
+
+        $this->mailInstaller()->uninstall($uninstallContext->getContext());
 
         $connection = $this->container->get(Connection::class);
         \assert($connection instanceof Connection);
@@ -71,6 +81,29 @@ class WebseDeliveryTime extends Plugin
         $connection->executeStatement(
             'DELETE FROM `system_config` WHERE `configuration_key` LIKE :prefix',
             ['prefix' => self::CONFIG_DOMAIN . '%'],
+        );
+    }
+
+    /**
+     * Kundenmail und Flow zum Bestellstatus „In Fertigung“. Im Lifecycle stehen die Plugin-Services
+     * noch nicht im Container, daher hier von Hand gebaut.
+     */
+    private function mailInstaller(): ProductionMailInstaller
+    {
+        $repository = function (string $id): EntityRepository {
+            $service = $this->container->get($id);
+            \assert($service instanceof EntityRepository);
+
+            return $service;
+        };
+        $connection = $this->container->get(Connection::class);
+        \assert($connection instanceof Connection);
+
+        return new ProductionMailInstaller(
+            $connection,
+            $repository('mail_template_type.repository'),
+            $repository('mail_template.repository'),
+            $repository('flow.repository'),
         );
     }
 
@@ -140,6 +173,44 @@ class WebseDeliveryTime extends Plugin
                         'customFieldType' => 'text',
                         'customFieldPosition' => 2,
                         'label' => ['de-DE' => 'Text der individuellen Lieferzeit', 'en-GB' => 'Individual delivery time text'],
+                    ],
+                ],
+                [
+                    'id' => Uuid::fromStringToHex('webse-delivery-time.field.manufacturing'),
+                    'name' => self::FIELD_MANUFACTURING,
+                    'type' => CustomFieldTypes::BOOL,
+                    'config' => [
+                        'type' => 'switch',
+                        'componentName' => 'sw-field',
+                        'customFieldType' => 'switch',
+                        'customFieldPosition' => 3,
+                        'label' => ['de-DE' => 'Produkt in Fertigung', 'en-GB' => 'Made to order'],
+                    ],
+                ],
+                [
+                    'id' => Uuid::fromStringToHex('webse-delivery-time.field.manufacturing_min'),
+                    'name' => self::FIELD_MANUFACTURING_MIN,
+                    'type' => CustomFieldTypes::INT,
+                    'config' => [
+                        'type' => 'number',
+                        'numberType' => 'int',
+                        'componentName' => 'sw-field',
+                        'customFieldType' => 'number',
+                        'customFieldPosition' => 4,
+                        'label' => ['de-DE' => 'Herstellungszeit von (Werktage)', 'en-GB' => 'Manufacturing time from (working days)'],
+                    ],
+                ],
+                [
+                    'id' => Uuid::fromStringToHex('webse-delivery-time.field.manufacturing_max'),
+                    'name' => self::FIELD_MANUFACTURING_MAX,
+                    'type' => CustomFieldTypes::INT,
+                    'config' => [
+                        'type' => 'number',
+                        'numberType' => 'int',
+                        'componentName' => 'sw-field',
+                        'customFieldType' => 'number',
+                        'customFieldPosition' => 5,
+                        'label' => ['de-DE' => 'Herstellungszeit bis (Werktage)', 'en-GB' => 'Manufacturing time to (working days)'],
                     ],
                 ],
             ],

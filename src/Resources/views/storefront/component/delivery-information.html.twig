@@ -24,3 +24,24 @@
         {{ parent() }}
     {% endif %}
 {% endblock %}
+
+{# Lieferzeitraum wie im Warenkorb, berechnet vom Plugin (Erweiterung webseDeliveryEstimate am Produkt). #}
+{% block component_delivery_information_available %}
+    {% set webseEstimate = product.extensions.webseDeliveryEstimate|default(null) %}
+    {% if webseEstimate %}
+        <link itemprop="availability" href="http://schema.org/InStock">
+        {% sw_include '@Storefront/storefront/component/webse-delivery-live.html.twig' with { estimate: webseEstimate, variant: 'available' } %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block component_delivery_information_restock %}
+    {% set webseEstimate = product.extensions.webseDeliveryEstimate|default(null) %}
+    {% if webseEstimate %}
+        <link itemprop="availability" href="http://schema.org/LimitedAvailability">
+        {% sw_include '@Storefront/storefront/component/webse-delivery-live.html.twig' with { estimate: webseEstimate, variant: 'restock' } %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

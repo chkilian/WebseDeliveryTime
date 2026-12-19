@@ -24,7 +24,7 @@ Shopware.Component.register('webse-delivery-time-settings', {
 
     computed: {
         tabItems() {
-            return ['vacation', 'transit', 'holiday', 'shipping', 'display'].map((name) => ({
+            return ['vacation', 'transit', 'holiday', 'shipping', 'display', 'snippets'].map((name) => ({
                 name,
                 label: this.$t(`webse-delivery-time.tabs.${name}`),
             }));

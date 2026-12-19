@@ -86,3 +86,85 @@
     color: var(--color-text-secondary-default, #52667a);
     font-size: var(--font-size-xs, 14px);
 }
+
+// Tab „Textbausteine“: Abstand zwischen den Feldern, Platzhalter klein unter dem Feld.
+.webse-delivery-snippet-tab {
+    &__field {
+        margin-bottom: 24px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        .sw-field,
+        .mt-field,
+        .sw-block-field {
+            margin-bottom: 0;
+        }
+    }
+
+    &__hint {
+        margin-top: 6px;
+        font-size: var(--font-size-xs, 12px);
+        color: var(--color-text-secondary-default, #52667a);
+    }
+}
+
+// Dialog „Urlaub anlegen“: Abstand zwischen den Feldern.
+.webse-delivery-vacation-modal {
+    .mt-field,
+    .sw-field,
+    .mt-datepicker,
+    .sw-block-field {
+        margin-bottom: 24px;
+    }
+
+    .sw-container {
+        row-gap: 0;
+    }
+}
+
+// Tab „Anzeige“: Farbe des Urlaubshinweises als Kacheln wie Bootstrap-Alerts.
+.webse-delivery-variant {
+    margin-top: 8px;
+
+    &__label {
+        margin-bottom: 8px;
+        font-size: var(--font-size-xs, 14px);
+        font-weight: 600;
+        color: var(--color-text-primary-default, #1c1c1c);
+    }
+
+    &__tiles {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 12px;
+    }
+
+    &__tile {
+        position: relative;
+        padding: 14px 16px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        font-size: 14px;
+        text-align: left;
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            filter: brightness(0.97);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+        }
+
+        &.is--selected {
+            outline: 2px solid var(--color-border-brand-selected, #0870ff);
+            outline-offset: 2px;
+        }
+    }
+
+    &__check {
+        margin-right: 6px;
+    }
+}

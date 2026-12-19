@@ -1,0 +1,64 @@
+{% sw_extends '@Storefront/storefront/component/line-item/element/delivery-date.html.twig' %}
+
+{# Individuelle Lieferzeit: Text vom Produkt. Ein einziger Zustelltag (das Plugin rechnet ohne künstlichen
+   zweiten Tag): „Lieferung am …“. Sonst „Lieferzeitraum:“ und in der nächsten Zeile die Daten. #}
+{# Produkte in Fertigung: im Warenkorb Hinweis „Wird für Sie gefertigt“. In Bestellungen (Abschlussseite,
+   Mein Konto) je Artikel „Wird für Sie gefertigt, Versand voraussichtlich ab …“ oder, bei gemischter
+   Bestellung, „Sofort lieferbar“ (Christian 19.12.2026). #}
+{% block component_line_item_delivery_date %}
+    {{ parent() }}
+    {% set webseManufacturing = lineItem.payload.customFields.webse_delivery_manufacturing|default(false) %}
+    {% set webseOrder = page.order|default(order|default(null)) %}
+    {% if page.cart is not defined or page.cart is null %}
+        {% if webseOrder and webseOrder.deliveries and webseOrder.deliveries.first %}
+            {% set webseShipFrom = webseOrder.deliveries.first.customFields.webse_delivery_ship_from|default(null) %}
+            {% if webseManufacturing %}
+                <div class="line-item-delivery-date webse-delivery-line-item webse-delivery-line-item--production">
+                    {% if webseShipFrom %}
+                        {{ 'webseDeliveryTime.lineItemManufacturingShip'|trans({
+                            '%date%': (webseShipFrom ~ ' 12:00')|format_date('short', locale=app.request.locale)
+                        })|sw_sanitize }}
+                    {% else %}
+                        {{ 'webseDeliveryTime.lineItemManufacturing'|trans|sw_sanitize }}
+                    {% endif %}
+                </div>
+            {% elseif webseShipFrom and lineItem.type == 'product' %}
+                <div class="line-item-delivery-date webse-delivery-line-item webse-delivery-line-item--available">
+                    {{ 'webseDeliveryTime.lineItemAvailable'|trans|sw_sanitize }}
+                </div>
+            {% endif %}
+        {% endif %}
+    {% elseif webseManufacturing %}
+        <div class="line-item-delivery-date webse-delivery-line-item webse-delivery-line-item--production">
+            {{ 'webseDeliveryTime.lineItemManufacturing'|trans|sw_sanitize }}
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block component_line_item_delivery_date_inner %}
+    {% set webseCustomFields = lineItem.payload.customFields|default({}) %}
+    {% if webseCustomFields.webse_delivery_custom_active|default(false) and webseCustomFields.webse_delivery_custom_text|default('')|trim is not empty %}
+        {# Individuelle Lieferzeit: der Text vom Produkt statt eines Termins #}
+        <div class="line-item-delivery-date">
+            {{ webseCustomFields.webse_delivery_custom_text|sw_sanitize }}
+        </div>
+    {% elseif deliveryPosition is defined and deliveryPosition
+        and deliveryPosition.deliveryDate.earliest|date('Y-m-d') == deliveryPosition.deliveryDate.latest|date('Y-m-d') %}
+        <div class="line-item-delivery-date">
+            {{ 'webseDeliveryTime.deliveryPeriodDay'|trans({
+                '%date%': deliveryPosition.deliveryDate.earliest|format_date('short', locale=app.request.locale)
+            })|sw_sanitize }}
+        </div>
+    {% elseif deliveryPosition is defined and deliveryPosition %}
+        {# Zeitraum: Beschriftung, darunter die Daten ohne Umbruch (Christian 19.12.2026) #}
+        <div class="line-item-delivery-date">
+            {{ 'webseDeliveryTime.deliveryPeriod'|trans|sw_sanitize }}:<br>
+            <span class="text-nowrap">{{ 'webseDeliveryTime.deliveryDateRange'|trans({
+                '%from%': deliveryPosition.deliveryDate.earliest|format_date('short', locale=app.request.locale),
+                '%to%': deliveryPosition.deliveryDate.latest|format_date('short', locale=app.request.locale)
+            })|sw_sanitize }}</span>
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

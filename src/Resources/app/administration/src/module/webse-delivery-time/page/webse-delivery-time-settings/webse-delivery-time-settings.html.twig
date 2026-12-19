@@ -97,6 +97,9 @@
                 :sales-channel-id="salesChannelId"
                 :can-edit="canEdit"
             />
+            <webse-delivery-snippet-tab
+                v-if="activeTab === 'snippets'"
+            />
             {% endblock %}
 
             {% block webse_delivery_time_settings_plugin_info %}

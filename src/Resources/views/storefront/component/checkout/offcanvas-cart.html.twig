@@ -1,0 +1,9 @@
+{% sw_extends '@Storefront/storefront/component/checkout/offcanvas-cart.html.twig' %}
+
+{# WebseDeliveryTime: Urlaubshinweis im Offcanvas-Warenkorb unter den Meldungen (Einstellung „Im Warenkorb“). #}
+{% block component_offcanvas_cart_flashbags %}
+    {{ parent() }}
+    {% if page.cart.lineItems.count > 0 and config('WebseDeliveryTime.config.noticeCart') is not same as(false) %}
+        {% sw_include '@Storefront/storefront/component/webse-vacation-notice.html.twig' with { vacation: webse_delivery_vacation(context), variant: 'box' } %}
+    {% endif %}
+{% endblock %}

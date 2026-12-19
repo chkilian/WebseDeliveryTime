@@ -1,0 +1,29 @@
+{
+    "webseDeliveryTime": {
+        "deliveryPeriod": "Lieferzeitraum",
+        "deliveryPeriodRange": "Lieferzeitraum: %from% – %to%",
+        "deliveryPeriodDay": "Lieferung am %date%",
+        "deliveryPeriodDays": "Lieferzeitraum: %from%–%to% Werktage",
+        "deliveryPeriodDaysSingle": "Lieferzeitraum: %days% Werktage",
+        "deliveryPeriodDaysVacation": "Lieferzeitraum wegen Urlaub: %from%–%to% Werktage",
+        "deliveryPeriodDaysSingleVacation": "Lieferzeitraum wegen Urlaub: %days% Werktage",
+        "available": "Sofort verfügbar",
+        "orderUntilDeadline": "Lieferung <strong>%date%</strong>. Bestellung bis <span class=\"text-success text-nowrap\">%deadline%</span>.",
+        "orderWithinDelivery": "Lieferung <strong>%date%</strong>. Bestellung innerhalb <span class=\"text-success text-nowrap\">%time%</span>",
+        "deliveryDateRange": "%from% – %to%",
+        "deadlineToday": "heute, %time% Uhr",
+        "deadlineTomorrow": "morgen, %time% Uhr",
+        "deadlineWeekday": "%weekday%, %time% Uhr",
+        "hours": "%hours% Std. %minutes% Min.",
+        "minutes": "%minutes% Min.",
+        "expectedDelivery": "Voraussichtliche Zustellung",
+        "vacationNotice": "Wir sind vom %from% bis %to% im Urlaub. Bestellungen versenden wir ab %shipFrom%.",
+        "vacationNoticeProduct": "Bestellungen während unseres Urlaubs versenden wir ab %shipFrom%.",
+        "wishDate": "Wunschliefertermin",
+        "wishDatePlaceholder": "Frühestmöglich",
+        "wishDateHelp": "Wählen Sie einen Tag, an dem die Lieferung ankommen soll.",
+        "lineItemManufacturing": "Wird für Sie gefertigt",
+        "lineItemManufacturingShip": "Wird für Sie gefertigt, Versand voraussichtlich ab %date%",
+        "lineItemAvailable": "Sofort lieferbar"
+    }
+}

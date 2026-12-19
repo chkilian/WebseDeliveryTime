@@ -3,7 +3,7 @@ import { formatDate } from '../../util/config';
 
 /**
  * Bestellung → Allgemein → Info: Wunschliefertermin (eigener oder DHL-Wunschtag von Pickware)
- * und berechneter Liefertermin der ersten Lieferung.
+ * und berechneter Liefertermin der ersten Lieferung, bei Produkten in Fertigung der geplante Versand.
  */
 Shopware.Component.register('webse-delivery-order-info', {
     template,
@@ -48,8 +48,20 @@ Shopware.Component.register('webse-delivery-order-info', {
             return earliest === latest ? earliest : `${earliest} – ${latest}`;
         },
 
+        /** Produkte in Fertigung: geplanter Versand (ab Fertigungsende), gespeichert beim Bestellabschluss. */
+        productionRange() {
+            const fields = this.delivery?.customFields || {};
+            const from = fields.webse_delivery_ship_from;
+            const to = fields.webse_delivery_production_end;
+            if (!from) {
+                return null;
+            }
+
+            return !to || to === from ? formatDate(from) : `${formatDate(from)} – ${formatDate(to)}`;
+        },
+
         hasContent() {
-            return !!(this.wishDate || this.dhlPreferredDay || this.deliveryRange);
+            return !!(this.wishDate || this.dhlPreferredDay || this.deliveryRange || this.productionRange);
         },
     },
 

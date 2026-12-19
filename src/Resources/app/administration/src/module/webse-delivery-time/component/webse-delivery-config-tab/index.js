@@ -1,5 +1,5 @@
 import template from './webse-delivery-config-tab.html.twig';
-import { CONFIG_DOMAIN, DISPLAY_FIELDS, SHIPPING_FIELDS, WEEKDAYS, configKey } from '../../util/config';
+import { ALERT_VARIANTS, CONFIG_DOMAIN, DISPLAY_FIELDS, SHIPPING_FIELDS, WEEKDAYS, configKey } from '../../util/config';
 
 const { Criteria } = Shopware.Data;
 
@@ -58,6 +58,38 @@ Shopware.Component.register('webse-delivery-config-tab', {
                 name: group,
                 fields: this.fields.filter((field) => field.group === group),
             }));
+        },
+
+        /**
+         * Kacheln für die Farbe des Urlaubshinweises. Beim Verkaufskanal zusätzlich „Wie alle
+         * Verkaufskanäle“ (null).
+         */
+        variantTiles() {
+            const inheritedValue = this.inherited.noticeVariant || 'warning';
+            const tiles = ALERT_VARIANTS.map((variant) => ({
+                ...variant,
+                label: this.$t(`webse-delivery-time.config.variant.${variant.value}`),
+            }));
+            if (this.isChannel) {
+                const source = ALERT_VARIANTS.find((variant) => variant.value === inheritedValue) ?? ALERT_VARIANTS[4];
+                tiles.unshift({
+                    ...source,
+                    value: null,
+                    label: `${this.$t('webse-delivery-time.config.inherit')} (${this.$t(`webse-delivery-time.config.variant.${source.value}`)})`,
+                });
+            }
+
+            return tiles;
+        },
+
+        selectedVariant() {
+            const value = this.values.noticeVariant ?? null;
+
+            return value === null && !this.isChannel ? 'warning' : value;
+        },
+
+        productionModeField() {
+            return SHIPPING_FIELDS.find((field) => field.name === 'productionMode');
         },
 
         weekdayOptions() {
@@ -128,6 +160,30 @@ Shopware.Component.register('webse-delivery-config-tab', {
             }
 
             return value ? 'true' : 'false';
+        },
+
+        selectVariant(value) {
+            if (!this.canEdit) {
+                return;
+            }
+            this.values.noticeVariant = value;
+        },
+
+        /** Hilfetext passend zum gewählten Ablauf (productionMode_autoHelp / _manualHelp). */
+        productionMode(value) {
+            return `productionMode_${value === 'manual' ? 'manual' : 'auto'}`;
+        },
+
+        selectOptions(field) {
+            const options = field.options.map((value) => ({
+                value,
+                label: this.$t(`webse-delivery-time.config.${field.name}_${value}`),
+            }));
+            if (this.isChannel) {
+                options.unshift({ value: 'inherit', label: this.$t('webse-delivery-time.config.inherit') });
+            }
+
+            return options;
         },
 
         setBool(name, selected) {

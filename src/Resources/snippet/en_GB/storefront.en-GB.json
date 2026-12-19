@@ -1,0 +1,29 @@
+{
+    "webseDeliveryTime": {
+        "deliveryPeriod": "Delivery period",
+        "deliveryPeriodRange": "Delivery period: %from% – %to%",
+        "deliveryPeriodDay": "Delivery on %date%",
+        "deliveryPeriodDays": "Delivery period: %from%–%to% working days",
+        "deliveryPeriodDaysSingle": "Delivery period: %days% working days",
+        "deliveryPeriodDaysVacation": "Delivery period due to vacation: %from%–%to% working days",
+        "deliveryPeriodDaysSingleVacation": "Delivery period due to vacation: %days% working days",
+        "available": "Available immediately",
+        "orderUntilDeadline": "Delivery <strong>%date%</strong>. Order by <span class=\"text-success text-nowrap\">%deadline%</span>.",
+        "orderWithinDelivery": "Delivery <strong>%date%</strong>. Order within <span class=\"text-success text-nowrap\">%time%</span>",
+        "deliveryDateRange": "%from% – %to%",
+        "deadlineToday": "today, %time%",
+        "deadlineTomorrow": "tomorrow, %time%",
+        "deadlineWeekday": "%weekday%, %time%",
+        "hours": "%hours% hrs %minutes% min",
+        "minutes": "%minutes% min",
+        "expectedDelivery": "Expected delivery",
+        "vacationNotice": "We are on vacation from %from% to %to%. Orders will ship from %shipFrom%.",
+        "vacationNoticeProduct": "Orders placed during our vacation will ship from %shipFrom%.",
+        "wishDate": "Preferred delivery date",
+        "wishDatePlaceholder": "As soon as possible",
+        "wishDateHelp": "Choose the day the delivery should arrive.",
+        "lineItemManufacturing": "Made for you",
+        "lineItemManufacturingShip": "Made for you, expected to ship from %date%",
+        "lineItemAvailable": "Available immediately"
+    }
+}

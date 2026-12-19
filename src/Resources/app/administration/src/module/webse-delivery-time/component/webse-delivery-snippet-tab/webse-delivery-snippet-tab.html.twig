@@ -1,0 +1,29 @@
+{% block webse_delivery_snippet_tab %}
+<div class="webse-delivery-snippet-tab">
+    <mt-card
+        v-for="(group, index) in groups"
+        :key="group.name"
+        :position-identifier="`webse-delivery-snippets-${group.name}`"
+        :title="group.title"
+        :subtitle="index === 0 ? $t('webse-delivery-time.snippets.subtitle') : null"
+    >
+        <div
+            v-for="item in group.snippets"
+            :key="item.snippet"
+            class="webse-delivery-snippet-tab__field"
+        >
+            <sw-snippet-field
+                :snippet="item.snippet"
+                :field-type="item.type || 'text'"
+                :label="item.label"
+            />
+            <p
+                v-if="item.hint"
+                class="webse-delivery-snippet-tab__hint"
+            >
+                {{ item.hint }}
+            </p>
+        </div>
+    </mt-card>
+</div>
+{% endblock %}
