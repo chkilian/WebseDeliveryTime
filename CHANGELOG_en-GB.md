@@ -30,4 +30,5 @@
   texts of earlier versions are replaced on update.
 - Product page in a plain style: "(FREE) Delivery 4 – 11 January. Order within …", below it
   "Available immediately". Occasions (display tab): "Arrives 4 days before Christmas", likewise
-  St Nicholas, Easter, Mother's Day, Valentine's Day and custom occasions, each switchable.
+  St Nicholas, Easter, Mother's Day, Valentine's Day and custom occasions, each switchable. If a
+  vacation extends delivery, an info icon with a tooltip after the delivery line explains why.

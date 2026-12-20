@@ -223,6 +223,7 @@
                 "lineItemAvailable": "Sofort lieferbarer Artikel in gemischter Bestellung",
                 "vacationNotice": "Urlaubshinweis (Standard, wenn am Urlaub kein Text steht)",
                 "vacationNoticeProduct": "Urlaubshinweis in der Kaufbox (Standard)",
+                "vacationTooltip": "Tooltip an der Lieferzeile (Produktseite)",
                 "wishDate": "Wunschliefertermin",
                 "wishDatePlaceholder": "Wunschtermin leer gelassen",
                 "wishDateHelp": "Wunschtermin: Hilfetext",

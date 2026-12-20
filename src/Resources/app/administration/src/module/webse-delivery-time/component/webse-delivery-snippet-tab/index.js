@@ -50,6 +50,7 @@ const GROUPS = [
         snippets: [
             { key: 'vacationNotice', placeholders: '%from%, %to%, %shipFrom%', type: 'textarea' },
             { key: 'vacationNoticeProduct', placeholders: '%shipFrom%', type: 'textarea' },
+            { key: 'vacationTooltip', placeholders: '%from%, %to%, %shipFrom%', type: 'textarea' },
         ],
     },
     {

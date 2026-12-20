@@ -30,4 +30,5 @@
   Artikel in Fertigung. Unveränderte Mailtexte früherer Stände werden beim Update ersetzt.
 - Produktseite schlicht wie im Vorbild: „(GRATIS) Lieferung 4. – 11. Januar. Bestellung innerhalb …“,
   darunter „Sofort verfügbar“. Anlässe (Tab Anzeige): „Kommt 4 Tage vor Weihnachten an“, ebenso
-  Nikolaus, Ostern, Muttertag, Valentinstag und eigene Anlässe, je schaltbar.
+  Nikolaus, Ostern, Muttertag, Valentinstag und eigene Anlässe, je schaltbar. Verlängert ein Urlaub
+  die Lieferung, erklärt ein Info-Symbol mit Tooltip hinter der Lieferzeile den Grund.

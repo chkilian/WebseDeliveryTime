@@ -29,6 +29,18 @@
                     '%weekday%': estimate.deadlineDate|format_date(pattern='EEEE', locale=webseLocale)
                 }) %}
                 {% set webseFree = estimate.shippingFree|default(false) ? 'Free' : '' %}
+                {# Urlaub verlängert die Lieferung: Info-Symbol mit Tooltip hinter der Zeile (Christian 20.12.2026) #}
+                {% set webseTooltip = null %}
+                {% if estimate.vacation|default(false) %}
+                    {% set webseVacation = webse_delivery_vacation(context) %}
+                    {% if webseVacation %}
+                        {% set webseTooltip = 'webseDeliveryTime.vacationTooltip'|trans({
+                            '%from%': webseVacation.from|format_date('medium', locale=webseLocale),
+                            '%to%': webseVacation.to|format_date('medium', locale=webseLocale),
+                            '%shipFrom%': webseVacation.shipFrom|format_date('medium', locale=webseLocale)
+                        })|striptags|trim %}
+                    {% endif %}
+                {% endif %}
                 {% set webseDeadlineText = ('webseDeliveryTime.orderUntilDeadline' ~ webseFree)|trans({ '%deadline%': webseDeadline, '%date%': webseDate })|sw_sanitize %}
 
                 {% if config('WebseDeliveryTime.config.countdownMode')|default('countdown') == 'countdown' %}
@@ -39,10 +51,26 @@
                          data-webse-hours="{{ 'webseDeliveryTime.hours'|trans({ '%hours%': '%hours%', '%minutes%': '%minutes%' }) }}"
                          data-webse-minutes="{{ 'webseDeliveryTime.minutes'|trans({ '%minutes%': '%minutes%' }) }}">
                         <span class="webse-delivery-cutoff__text">{{ webseDeadlineText|raw }}</span>
+                        {% if webseTooltip %}
+                            <button type="button"
+                                    class="webse-delivery-cutoff__info"
+                                    data-bs-toggle="tooltip"
+                                    data-bs-placement="top"
+                                    data-bs-title="{{ webseTooltip }}"
+                                    aria-label="{{ webseTooltip }}">{% sw_icon 'info' style { size: 'xs' } %}</button>
+                        {% endif %}
                     </div>
                 {% else %}
                     <div class="webse-delivery-cutoff" data-webse-deadline="{{ estimate.deadline }}">
                         <span class="webse-delivery-cutoff__text">{{ webseDeadlineText|raw }}</span>
+                        {% if webseTooltip %}
+                            <button type="button"
+                                    class="webse-delivery-cutoff__info"
+                                    data-bs-toggle="tooltip"
+                                    data-bs-placement="top"
+                                    data-bs-title="{{ webseTooltip }}"
+                                    aria-label="{{ webseTooltip }}">{% sw_icon 'info' style { size: 'xs' } %}</button>
+                        {% endif %}
                     </div>
                 {% endif %}
             {% endif %}
@@ -98,8 +126,16 @@
                     window.webseDeliveryLive.last[url] = now;
                     fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' })
                         .then(function (response) { return response.status === 200 ? response.text() : null; })
-                        .then(function (html) { if (html && box.isConnected) { box.outerHTML = html; tick(); } })
+                        .then(function (html) { if (html && box.isConnected) { box.outerHTML = html; tooltips(); tick(); } })
                         .catch(function () {});
+                }
+
+                // Neu geladene Zeile: Bootstrap-Tooltips (Urlaubshinweis) starten
+                function tooltips() {
+                    if (!window.bootstrap || !window.bootstrap.Tooltip) { return; }
+                    document.querySelectorAll('.webse-delivery-live [data-bs-toggle="tooltip"]').forEach(function (element) {
+                        window.bootstrap.Tooltip.getOrCreateInstance(element);
+                    });
                 }
 
                 function tick() {
@@ -125,6 +161,7 @@
 
                 function start() {
                     document.querySelectorAll('[data-webse-delivery-live]').forEach(refresh);
+                    tooltips();
                     tick();
                     window.setInterval(tick, 15000);
                 }

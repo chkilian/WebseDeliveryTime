@@ -223,6 +223,7 @@
                 "lineItemAvailable": "Item available immediately in a mixed order",
                 "vacationNotice": "Vacation notice (default if the vacation has no text)",
                 "vacationNoticeProduct": "Vacation notice in the buy box (default)",
+                "vacationTooltip": "Tooltip on the delivery line (product page)",
                 "wishDate": "Preferred delivery date",
                 "wishDatePlaceholder": "Preferred date left empty",
                 "wishDateHelp": "Preferred date: help text",

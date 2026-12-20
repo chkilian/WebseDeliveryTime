@@ -29,6 +29,22 @@
     &__text .text-success {
         font-variant-numeric: tabular-nums;
     }
+
+    // Info-Symbol mit Tooltip (Urlaub)
+    &__info {
+        display: inline-flex;
+        margin-left: 0.25rem;
+        padding: 0;
+        vertical-align: -0.125em;
+        color: var(--bs-secondary-color, #6c757d);
+        background: none;
+        border: 0;
+        cursor: help;
+
+        .icon {
+            color: inherit;
+        }
+    }
 }
 
 // Urlaubshinweis in der Kaufbox: kompakt

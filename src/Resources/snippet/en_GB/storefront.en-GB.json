@@ -35,6 +35,7 @@
             "mothersDay": "Mother's Day",
             "nicholas": "St Nicholas Day",
             "christmas": "Christmas"
-        }
+        },
+        "vacationTooltip": "We are on vacation from %from% to %to%. We will ship orders from %shipFrom%, so delivery takes a little longer."
     }
 }
