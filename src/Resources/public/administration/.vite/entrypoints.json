@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/websedeliverytime/administration/",
+  "entryPoints": {
+    "webse-delivery-time": {
+      "css": [
+        "/bundles/websedeliverytime/administration/assets/webse-delivery-time-D0Nc30rK.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/bundles/websedeliverytime/administration/assets/webse-delivery-time-DTt-4sXS.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}
