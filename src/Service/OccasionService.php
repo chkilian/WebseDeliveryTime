@@ -19,15 +19,16 @@ class OccasionService
     public const RULE_MOTHERS_DAY = 'mothersDay';
 
     /**
-     * Standardliste, solange in den Einstellungen nichts gespeichert ist. Namen der festen Anlässe
+     * Standardliste, solange in den Einstellungen nichts gespeichert ist. Nach der Installation ist alles aus,
+     * der Shopbetreiber schaltet den Hinweis und die gewünschten Anlässe selbst ein (Christian 20.12.2026). Namen der festen Anlässe
      * kommen aus den Textbausteinen webseDeliveryTime.occasion.<key> (mit Artikel, z. B. „dem Muttertag“).
      */
     public const DEFAULTS = [
-        ['key' => 'valentine', 'rule' => self::RULE_FIXED, 'date' => '14.02.', 'active' => true],
-        ['key' => 'easter', 'rule' => self::RULE_EASTER, 'active' => true],
-        ['key' => 'mothersDay', 'rule' => self::RULE_MOTHERS_DAY, 'active' => true],
-        ['key' => 'nicholas', 'rule' => self::RULE_FIXED, 'date' => '06.12.', 'active' => true],
-        ['key' => 'christmas', 'rule' => self::RULE_FIXED, 'date' => '24.12.', 'active' => true],
+        ['key' => 'valentine', 'rule' => self::RULE_FIXED, 'date' => '14.02.', 'active' => false],
+        ['key' => 'easter', 'rule' => self::RULE_EASTER, 'active' => false],
+        ['key' => 'mothersDay', 'rule' => self::RULE_MOTHERS_DAY, 'active' => false],
+        ['key' => 'nicholas', 'rule' => self::RULE_FIXED, 'date' => '06.12.', 'active' => false],
+        ['key' => 'christmas', 'rule' => self::RULE_FIXED, 'date' => '24.12.', 'active' => false],
     ];
 
     public function __construct(private readonly SystemConfigService $config)
@@ -39,7 +40,7 @@ class OccasionService
      */
     public function next(?string $salesChannelId, \DateTimeImmutable $latestDelivery): ?array
     {
-        if ($this->config->get(WebseDeliveryTime::CONFIG_DOMAIN . 'showOccasions', $salesChannelId) === false) {
+        if ($this->config->get(WebseDeliveryTime::CONFIG_DOMAIN . 'showOccasions', $salesChannelId) !== true) {
             return null;
         }
         $window = (int) ($this->config->get(WebseDeliveryTime::CONFIG_DOMAIN . 'occasionWindow', $salesChannelId) ?: 21);

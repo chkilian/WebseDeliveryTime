@@ -213,7 +213,7 @@
             <name>showOccasions</name>
             <label lang="de-DE">Hinweis „Kommt … Tage vor Weihnachten an“ (Anlässe)</label>
             <label lang="en-GB">Hint "Arrives … days before Christmas" (occasions)</label>
-            <defaultValue>true</defaultValue>
+            <defaultValue>false</defaultValue>
         </input-field>
 
         <input-field type="int">

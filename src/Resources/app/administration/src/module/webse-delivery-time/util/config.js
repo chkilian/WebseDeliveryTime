@@ -54,11 +54,11 @@ export const DISPLAY_FIELDS = [
  * rule: fixed (date TT.MM.), easter (Ostersonntag), mothersDay (2. Sonntag im Mai). key = fester Anlass.
  */
 export const DEFAULT_OCCASIONS = [
-    { key: 'valentine', rule: 'fixed', date: '14.02.', active: true },
-    { key: 'easter', rule: 'easter', active: true },
-    { key: 'mothersDay', rule: 'mothersDay', active: true },
-    { key: 'nicholas', rule: 'fixed', date: '06.12.', active: true },
-    { key: 'christmas', rule: 'fixed', date: '24.12.', active: true },
+    { key: 'valentine', rule: 'fixed', date: '14.02.', active: false },
+    { key: 'easter', rule: 'easter', active: false },
+    { key: 'mothersDay', rule: 'mothersDay', active: false },
+    { key: 'nicholas', rule: 'fixed', date: '06.12.', active: false },
+    { key: 'christmas', rule: 'fixed', date: '24.12.', active: false },
 ];
 
 /**
