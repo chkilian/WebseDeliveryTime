@@ -1,0 +1,15 @@
+{% sw_extends '@Storefront/storefront/page/checkout/confirm/index.html.twig' %}
+
+{#
+    WebseDeliveryTime: Wunschliefertermin unter der Versandart. Nur auf der Bestellprüfung (der Block steckt
+    auch in „Bestellung bearbeiten“ im Kundenkonto). Die Auswahl gehört per form-Attribut zum Bestellformular.
+#}
+{% block page_checkout_confirm_shipping %}
+    {{ parent() }}
+    {% if app.request.attributes.get('_route') == 'frontend.checkout.confirm.page' and page.cart is defined %}
+        {% sw_include '@Storefront/storefront/component/webse-delivery-wish.html.twig' with {
+            wish: webse_delivery_wish(page.cart, context),
+            webseWishForm: 'confirmOrderForm'
+        } %}
+    {% endif %}
+{% endblock %}

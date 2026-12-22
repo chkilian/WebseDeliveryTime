@@ -7,3 +7,11 @@
     {% endif %}
     {{ parent() }}
 {% endblock %}
+
+{# WebseDeliveryTime: Wunschliefertermin unter den Positionen (neben „Produkt hinzufügen“/Versandkosten). #}
+{% block page_checkout_cart_add_product_and_shipping %}
+    {{ parent() }}
+    {% sw_include '@Storefront/storefront/component/webse-delivery-wish.html.twig' with {
+        wish: webse_delivery_wish(page.cart, context)
+    } %}
+{% endblock %}

@@ -32,6 +32,9 @@ class WebseDeliveryTime extends Plugin
      */
     public const FIELD_SHIPPING_USE_SHOPWARE = 'webse_delivery_use_shopware';
 
+    /** Wunschliefertermin an der Bestellung, dasselbe Feld wie im CheckoutEnhancer. */
+    public const FIELD_WISH_DATE = 'webse_delivery_date';
+
     private const CUSTOM_FIELD_SET = 'webse_delivery_time';
 
     private const TABLES = [

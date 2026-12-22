@@ -1,5 +1,15 @@
 # Changelog (Deutsch)
 
+## 0.2.0
+- Wunschliefertermin in Warenkorb und Bestellprüfung (Tab Anzeige: anbieten, Pflicht, Anzahl Tage). Wählbar sind
+  nur echte Zustelltage: ab dem spätesten Versandtag des Warenkorbs plus Transportzeit, ohne Wochenende und
+  Feiertage im Lieferland, ohne Tage, die nur mit Versand im Urlaub erreichbar wären. Die Wahl wird sofort gemerkt,
+  beim Bestellen noch einmal geprüft und in das Bestellfeld `webse_delivery_date` geschrieben (wie im
+  CheckoutEnhancer). Pflicht-Wunschtermin sperrt den Bestellabschluss ohne Auswahl. Die Abschlussseite nennt ihn.
+- Pickware DHL: Bei DHL-Versandarten mit eingeschaltetem Wunschtag zeigt das Plugin kein eigenes Feld. Im
+  Formular „DHL Wunschpaket“ fallen Tage weg, an denen wir nicht liefern können; ein trotzdem gesetzter
+  unmöglicher Wunschtag wird beim Bestellen entfernt.
+
 ## 0.1.0
 - Erste Version, Teil 1 (Administration): Einstellungsseite „Lieferzeit & Urlaub“ unter Einstellungen → Erweiterungen mit den Tabs
   Urlaub, Transportzeit, Feiertage, Versand & Annahmeschluss und Anzeige, je Verkaufskanal und

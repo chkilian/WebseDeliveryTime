@@ -14,6 +14,11 @@ use Webse\DeliveryTime\Extension\CountryExtension;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
 use Webse\DeliveryTime\Checkout\CartSerializationSubscriber;
 use Webse\DeliveryTime\Checkout\DeliveryDateProcessor;
+use Webse\DeliveryTime\Checkout\WishDateService;
+use Webse\DeliveryTime\Checkout\WishDateSubscriber;
+use Webse\DeliveryTime\Checkout\WishDateValidator;
+use Webse\DeliveryTime\Storefront\WishDateExtension;
+use Shopware\Core\Checkout\Cart\SalesChannel\CartService;
 use Webse\DeliveryTime\Service\DeliveryTimeService;
 use Webse\DeliveryTime\Storefront\ProductPageSubscriber;
 use Webse\DeliveryTime\Storefront\VacationNoticeExtension;
@@ -63,6 +68,24 @@ return static function (ContainerConfigurator $configurator): void {
         ->tag('shopware.cart.processor', ['priority' => -5050]);
     $services->set(CartSerializationSubscriber::class)->tag('kernel.event_subscriber');
 
+    // Wunschliefertermin (Warenkorb, Bestellprüfung, Bestellung) und Pickware-DHL-Wunschtag begrenzen
+    $services->set(WishDateService::class)
+        ->args([
+            service(DeliveryTimeService::class),
+            service(SystemConfigService::class),
+            service(Connection::class),
+            service('request_stack'),
+        ]);
+    $services->set(WishDateSubscriber::class)
+        ->args([service(WishDateService::class), service(CartService::class)])
+        ->tag('kernel.event_subscriber');
+    $services->set(WishDateValidator::class)
+        ->args([service(WishDateService::class), service('request_stack')])
+        ->tag('shopware.cart.validator');
+    $services->set(WishDateExtension::class)
+        ->args([service(WishDateService::class)])
+        ->tag('twig.extension');
+
     // Produktseite
     $services->set(OccasionService::class)
         ->args([service(SystemConfigService::class)]);
@@ -78,7 +101,7 @@ return static function (ContainerConfigurator $configurator): void {
     // Produktseite: Lieferzeitraum und Annahmeschluss frisch nachladen (ohne HTTP-Cache)
     $services->set(DeliveryInfoController::class)
         ->public()
-        ->args([service('sales_channel.product.repository'), service(ProductPageSubscriber::class)])
+        ->args([service('sales_channel.product.repository'), service(ProductPageSubscriber::class), service(WishDateService::class)])
         ->call('setContainer', [service('service_container')])
         ->tag('controller.service_arguments');
 

@@ -30,6 +30,18 @@
                 </div>
             {% endblock %}
         {% endif %}
+        {% set webseWish = webseOrder ? webseOrder.customFields.webse_delivery_date|default(null) : null %}
+        {% if webseWish %}
+            {% block webse_delivery_finish_wish %}
+                <div class="webse-delivery-cutoff webse-delivery-wish-finish mt-2">
+                    <span class="webse-delivery-cutoff__icon">{% sw_icon 'calendar' style { size: 'sm' } %}</span>
+                    <span class="webse-delivery-cutoff__text">
+                        {{ 'webseDeliveryTime.wishDate'|trans|sw_sanitize }}:
+                        <strong>{{ webseWish|format_date(pattern='EEEE, d. MMMM', locale=app.request.locale) }}</strong>
+                    </span>
+                </div>
+            {% endblock %}
+        {% endif %}
     {% endif %}
     {{ parent() }}
 {% endblock %}

@@ -1,6 +1,6 @@
 {
   "name": "webse/delivery-time",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "shopware-platform-plugin",
   "description": "Concrete delivery dates from Shopware delivery times: vacation, weekends, public holidays per federal state, transit time per country and shipping method, order cut-off time.",
   "license": "proprietary",

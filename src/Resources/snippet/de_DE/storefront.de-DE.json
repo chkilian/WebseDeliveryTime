@@ -37,5 +37,8 @@
             "christmas": "Weihnachten"
         },
         "vacationTooltip": "Wir sind vom %from% bis %to% im Urlaub. Bestellungen versenden wir ab %shipFrom%, deshalb dauert die Lieferung etwas länger."
+    },
+    "checkout": {
+        "webse-delivery-wish-required": "Bitte wählen Sie einen Wunschliefertermin."
     }
 }

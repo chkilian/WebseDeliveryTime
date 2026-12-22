@@ -17,6 +17,7 @@ use Shopware\Core\Checkout\Cart\LineItem\LineItem;
 use Shopware\Core\Checkout\Shipping\ShippingMethodEntity;
 use Shopware\Core\Defaults;
 use Shopware\Core\System\SalesChannel\SalesChannelContext;
+use Webse\DeliveryTime\Calculation\DeliveryEstimate;
 use Webse\DeliveryTime\Calculation\DeliveryInput;
 use Webse\DeliveryTime\Calculation\DeliveryRequest;
 use Webse\DeliveryTime\Service\DeliveryTimeService;
@@ -31,6 +32,8 @@ use Webse\DeliveryTime\WebseDeliveryTime;
  */
 class DeliveryDateProcessor implements CartProcessorInterface
 {
+    public const EXTENSION = 'webseDeliveryWish';
+
     public function __construct(private readonly DeliveryTimeService $service)
     {
     }
@@ -63,14 +66,19 @@ class DeliveryDateProcessor implements CartProcessorInterface
 
         $positions = new DeliveryPositionCollection();
         $changed = false;
+        $shippingFrom = null;
         foreach ($delivery->getPositions() as $position) {
-            $date = $this->positionDate($position, $method, $countryId, $stateId, $context);
-            if ($date === null) {
+            $estimate = $this->positionEstimate($position, $method, $countryId, $stateId, $context);
+            if ($estimate === null) {
                 $positions->add($position);
 
                 continue;
             }
             $changed = true;
+            if ($shippingFrom === null || $estimate->shippingLatest > $shippingFrom) {
+                $shippingFrom = $estimate->shippingLatest;
+            }
+            $date = new DeliveryDate($estimate->deliveryEarliest, $estimate->deliveryLatest);
             $positions->add(new DeliveryPosition(
                 $position->getIdentifier(),
                 $position->getLineItem(),
@@ -95,11 +103,16 @@ class DeliveryDateProcessor implements CartProcessorInterface
         foreach ($delivery->getExtensions() as $name => $extension) {
             $new->addExtension($name, $extension);
         }
+        // Grundlage für den Wunschtermin: spätester Versandtag aller Positionen, die das Plugin rechnet.
+        $new->addArrayExtension(self::EXTENSION, [
+            'shippingFrom' => $shippingFrom?->format('Y-m-d'),
+            'useShippingMethodTime' => ($method->getCustomFields()[WebseDeliveryTime::FIELD_SHIPPING_USE_SHOPWARE] ?? false) === true,
+        ]);
 
         return $new;
     }
 
-    private function positionDate(DeliveryPosition $position, ShippingMethodEntity $method, string $countryId, ?string $stateId, SalesChannelContext $context): ?DeliveryDate
+    private function positionEstimate(DeliveryPosition $position, ShippingMethodEntity $method, string $countryId, ?string $stateId, SalesChannelContext $context): ?DeliveryEstimate
     {
         $item = $position->getLineItem();
         $information = $item->getDeliveryInformation();
@@ -134,12 +147,7 @@ class DeliveryDateProcessor implements CartProcessorInterface
             DeliveryInput::manufacturingFrom(\is_array($customFields) ? $customFields : []),
         );
 
-        $estimate = $this->service->estimate($context->getSalesChannelId(), $input);
-        if ($estimate === null) {
-            return null;
-        }
-
-        return new DeliveryDate($estimate->deliveryEarliest, $estimate->deliveryLatest);
+        return $this->service->estimate($context->getSalesChannelId(), $input);
     }
 
     /**

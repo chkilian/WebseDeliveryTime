@@ -110,6 +110,69 @@ class DeliveryTimeService
     }
 
     /**
+     * Mögliche Wunschtermine: Zustelltage im Lieferland, an denen ein Paket ankommen kann, das an einem
+     * Versandtag ab $shippingFrom verschickt wird (Transportzeit min. bis max.). Tage, die nur mit Versand
+     * im Urlaub oder an einem Feiertag im Lager erreichbar wären, fallen weg. Höchstens $count Tage.
+     *
+     * @return list<\DateTimeImmutable>
+     */
+    public function wishDates(
+        string $salesChannelId,
+        string $countryId,
+        ?string $stateId,
+        ?string $shippingMethodId,
+        bool $useShippingMethodTime,
+        \DateTimeImmutable $shippingFrom,
+        \DateTimeImmutable $notBefore,
+        int $count,
+    ): array {
+        if ($count <= 0) {
+            return [];
+        }
+        $settings = $this->settings($salesChannelId);
+        if ($useShippingMethodTime) {
+            $transit = ['min' => 0, 'max' => 0, 'saturday' => false];
+        } else {
+            $transit = $this->transit($countryId, $shippingMethodId);
+            if ($transit === null) {
+                return [];
+            }
+        }
+
+        $from = $shippingFrom->setTime(0, 0);
+        $years = [(int) $from->format('Y'), (int) $from->format('Y') + 1];
+        $shipping = new WorkdayCalendar(
+            $settings['weekdays'],
+            $settings['warehouseCountryId'] !== null
+                ? $this->holidays($settings['warehouseCountryId'], $settings['warehouseStateId'], $years)
+                : [],
+            $this->vacations($salesChannelId),
+        );
+        $delivery = new WorkdayCalendar(
+            $transit['saturday'] ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5],
+            $this->holidays($countryId, $stateId, $years),
+        );
+
+        // Für jeden Versandtag das Zustellfenster bestimmen; ein Tag ist möglich, wenn er in einem Fenster liegt.
+        $possible = [];
+        $day = $shipping->onOrAfter($from);
+        $limit = $notBefore->setTime(0, 0);
+        for ($i = 0; $i < 400 && \count($possible) < $count + 1; ++$i) {
+            $earliest = $this->addDeliveryDays($delivery, $day, $transit['min']);
+            $latest = $this->addDeliveryDays($delivery, $day, $transit['max']);
+            for ($cursor = $earliest; $cursor <= $latest; $cursor = $cursor->modify('+1 day')) {
+                if ($cursor >= $limit && $delivery->isOpen($cursor)) {
+                    $possible[$cursor->format('Y-m-d')] = $cursor;
+                }
+            }
+            $day = $shipping->onOrAfter($day->modify('+1 day'));
+        }
+        ksort($possible);
+
+        return \array_slice(array_values($possible), 0, $count);
+    }
+
+    /**
      * Werktage (Mo–Fr ohne Feiertage im Lieferland) von heute bis $day, für „Lieferzeitraum: 6–9 Werktage“.
      */
     public function workdaysUntil(string $salesChannelId, string $countryId, ?string $stateId, \DateTimeImmutable $day, ?\DateTimeImmutable $now = null): int
@@ -310,6 +373,19 @@ class DeliveryTimeService
         }
 
         return $this->vacations[$salesChannelId] = $ranges;
+    }
+
+    private function addDeliveryDays(WorkdayCalendar $delivery, \DateTimeImmutable $shippingDay, int $days): \DateTimeImmutable
+    {
+        if ($days === 0) {
+            return $shippingDay;
+        }
+        $day = $shippingDay;
+        for ($i = 0; $i < $days; ++$i) {
+            $day = $delivery->onOrAfter($day->modify('+1 day'));
+        }
+
+        return $day;
     }
 
     /**

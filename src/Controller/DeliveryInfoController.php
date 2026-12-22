@@ -13,6 +13,7 @@ use Shopware\Storefront\Framework\Routing\StorefrontRouteScope;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Webse\DeliveryTime\Checkout\WishDateService;
 use Webse\DeliveryTime\Storefront\ProductPageSubscriber;
 
 /**
@@ -28,7 +29,33 @@ class DeliveryInfoController extends StorefrontController
     public function __construct(
         private readonly SalesChannelRepository $productRepository,
         private readonly ProductPageSubscriber $estimator,
+        private readonly WishDateService $wishDates,
     ) {
+    }
+
+    /**
+     * Wunschliefertermin merken (Warenkorb und Bestellprüfung). Leer = kein Wunschtermin. Ob der Tag
+     * noch möglich ist, prüft der Bestellabschluss.
+     */
+    #[Route(
+        path: '/webse-delivery/wish-date',
+        name: 'frontend.webse-delivery.wish-date',
+        defaults: ['XmlHttpRequest' => true, '_httpCache' => false],
+        methods: ['POST'],
+    )]
+    public function wishDate(Request $request, SalesChannelContext $context): Response
+    {
+        $value = $request->request->get('date');
+        if (!\is_string($value) || $value === '') {
+            $data = json_decode($request->getContent(), true);
+            $value = \is_array($data) && \is_string($data['date'] ?? null) ? $data['date'] : '';
+        }
+        $this->wishDates->store(WishDateService::isDate($value) ? $value : null);
+
+        $response = new Response('', Response::HTTP_NO_CONTENT);
+        $response->headers->set('Cache-Control', 'no-store, private');
+
+        return $response;
     }
 
     #[Route(

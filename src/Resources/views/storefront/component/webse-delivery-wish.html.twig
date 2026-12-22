@@ -1,0 +1,79 @@
+{#
+    WebseDeliveryTime: Wunschliefertermin in Warenkorb und Bestellprüfung.
+    wish = webse_delivery_wish(page.cart, context). Die Tage sind echte Zustelltage (Urlaub, Feiertage,
+    Annahmeschluss, Transportzeit), die Wahl wird sofort gemerkt (Session) und geht auf der Bestellprüfung
+    zusätzlich mit dem Bestellformular mit. Bei DHL mit Pickware-Wunschtag gibt es kein eigenes Feld.
+#}
+{% set wish = wish|default(null) %}
+{% if wish and not wish.dhl %}
+    {% set webseWishForm = webseWishForm|default(null) %}
+    {% block webse_delivery_wish %}
+        <div class="card checkout-card webse-delivery-wish"
+             data-webse-delivery-wish
+             data-url="{{ path('frontend.webse-delivery.wish-date') }}">
+            <div class="card-body">
+                {% block webse_delivery_wish_title %}
+                    <div class="card-title">
+                        {{ 'webseDeliveryTime.wishDate'|trans|sw_sanitize }}{% if wish.required %}*{% endif %}
+                    </div>
+                {% endblock %}
+                {% block webse_delivery_wish_help %}
+                    <p class="webse-delivery-wish__help text-muted">{{ 'webseDeliveryTime.wishDateHelp'|trans|sw_sanitize }}</p>
+                {% endblock %}
+                {% block webse_delivery_wish_options %}
+                    <div class="webse-delivery-wish__options" role="radiogroup" aria-label="{{ 'webseDeliveryTime.wishDate'|trans|striptags }}">
+                        {% if not wish.required %}
+                            <label class="webse-delivery-wish__chip webse-delivery-wish__chip--none">
+                                <input type="radio"
+                                       class="webse-delivery-wish__input"
+                                       name="webseDeliveryWishDate"
+                                       value=""
+                                       {% if webseWishForm %}form="{{ webseWishForm }}"{% endif %}
+                                       {% if wish.selected is null %}checked{% endif %}>
+                                <span class="webse-delivery-wish__label">{{ 'webseDeliveryTime.wishDatePlaceholder'|trans|sw_sanitize }}</span>
+                            </label>
+                        {% endif %}
+                        {% for date in wish.dates %}
+                            {% set value = date|date('Y-m-d') %}
+                            <label class="webse-delivery-wish__chip">
+                                <input type="radio"
+                                       class="webse-delivery-wish__input"
+                                       name="webseDeliveryWishDate"
+                                       value="{{ value }}"
+                                       {% if webseWishForm %}form="{{ webseWishForm }}"{% endif %}
+                                       {% if wish.required and loop.first %}required{% endif %}
+                                       {% if wish.selected == value %}checked{% endif %}>
+                                <span class="webse-delivery-wish__label">
+                                    <span class="webse-delivery-wish__weekday">{{ date|format_date(pattern='EEE', locale=app.request.locale)|trim('.') }}</span>
+                                    <span class="webse-delivery-wish__date">{{ date|format_date(pattern='d. MMM', locale=app.request.locale) }}</span>
+                                </span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                {% endblock %}
+            </div>
+        </div>
+        <script>
+            (function () {
+                var box = document.currentScript && document.currentScript.previousElementSibling;
+                if (!box || !box.matches('[data-webse-delivery-wish]')) {
+                    return;
+                }
+                box.addEventListener('change', function (event) {
+                    var input = event.target;
+                    if (!input.matches('.webse-delivery-wish__input')) {
+                        return;
+                    }
+                    var body = new FormData();
+                    body.append('date', input.value);
+                    fetch(box.dataset.url, {
+                        method: 'POST',
+                        body: body,
+                        credentials: 'same-origin',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                    }).catch(function () {});
+                });
+            })();
+        </script>
+    {% endblock %}
+{% endif %}
