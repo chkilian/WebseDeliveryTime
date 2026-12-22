@@ -9,6 +9,7 @@
 - Pickware DHL: For DHL shipping methods with preferred day enabled the plugin shows no own field. The
   "DHL Wunschpaket" form no longer offers days we cannot deliver on; an impossible preferred day set anyway is
   removed when ordering.
+- "Configure" in Extensions opens the "Lieferzeit & Urlaub" page instead of the default configuration.
 
 ## 0.1.0
 - First version, part 1 (administration): settings page "Delivery Time & Vacation" under Settings → Extensions with the tabs

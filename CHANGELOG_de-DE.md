@@ -9,6 +9,7 @@
 - Pickware DHL: Bei DHL-Versandarten mit eingeschaltetem Wunschtag zeigt das Plugin kein eigenes Feld. Im
   Formular „DHL Wunschpaket“ fallen Tage weg, an denen wir nicht liefern können; ein trotzdem gesetzter
   unmöglicher Wunschtag wird beim Bestellen entfernt.
+- „Konfigurieren“ unter Erweiterungen öffnet die Seite „Lieferzeit & Urlaub“ statt der Standard-Konfiguration.
 
 ## 0.1.0
 - Erste Version, Teil 1 (Administration): Einstellungsseite „Lieferzeit & Urlaub“ unter Einstellungen → Erweiterungen mit den Tabs
