@@ -174,11 +174,11 @@ class DeliveryTimeService
 
     /**
      * Versandtag für eine Bestellung, vom Zieltermin zurückgerechnet (Bestellung in der Administration):
-     * - latest: spätester Versandtag, an dem das Paket auch mit der längsten Transportzeit bis zum Ziel ankommt;
-     * - earliest: nur mit Wunschtermin, frühester sinnvoller Versandtag. Ohne DHL-Wunschtag der Tag, ab dem das
-     *   Paket auch mit der kürzesten Transportzeit nicht vor dem Wunschtermin ankommt; mit DHL-Wunschtag
-     *   (DHL lagert ein) 6 Werktage vorher, und latest höchstens 2 Werktage vorher.
-     * Werktage für DHL: Montag bis Samstag ohne Feiertage im Lieferland. null, wenn keine Transportzeit hinterlegt ist.
+     * - ohne DHL-Wunschtag: latest = spätester Versandtag, an dem das Paket auch mit der längsten Transportzeit bis
+     *   zum Ziel (Wunschtermin oder spätester Liefertermin) ankommt; earliest = null;
+     * - mit DHL-Wunschtag (DHL lagert ein und stellt am Wunschtag zu): Einlieferung 2 bis 6 Werktage vorher
+     *   (Montag bis Samstag ohne Feiertage im Lieferland), latest = 2, earliest = 6 Werktage vorher.
+     * null, wenn keine Transportzeit hinterlegt ist oder kein Versandtag passt.
      *
      * @return array{latest: \DateTimeImmutable, earliest: ?\DateTimeImmutable}|null
      */
@@ -189,13 +189,11 @@ class DeliveryTimeService
         ?string $shippingMethodId,
         bool $useShippingMethodTime,
         \DateTimeImmutable $target,
-        bool $isWish,
         bool $dhlPreferredDay,
     ): ?array {
         $settings = $this->settings($salesChannelId);
-        if ($useShippingMethodTime) {
-            $transit = ['min' => 0, 'max' => 0, 'saturday' => false];
-        } else {
+        $transit = ['min' => 0, 'max' => 0, 'saturday' => false];
+        if (!$useShippingMethodTime && !$dhlPreferredDay) {
             $transit = $this->transit($countryId, $shippingMethodId);
             if ($transit === null) {
                 return null;
@@ -212,9 +210,10 @@ class DeliveryTimeService
             $this->vacations($salesChannelId),
         );
         $holidays = $this->holidays($countryId, $stateId, $years);
-        $delivery = new WorkdayCalendar($transit['saturday'] ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5], $holidays);
-        $dhl = new WorkdayCalendar([1, 2, 3, 4, 5, 6], $holidays);
-        $dhlPreferredDay = $dhlPreferredDay && $isWish;
+        $delivery = $dhlPreferredDay
+            ? new WorkdayCalendar([1, 2, 3, 4, 5, 6], $holidays)
+            : new WorkdayCalendar($transit['saturday'] ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5], $holidays);
+        $lead = $dhlPreferredDay ? 2 : $transit['max'];
 
         $latest = null;
         $earliest = null;
@@ -222,23 +221,16 @@ class DeliveryTimeService
             if (!$shipping->isOpen($day)) {
                 continue;
             }
-            $arrives = $this->addDeliveryDays($delivery, $day, $transit['max']) <= $target;
-            if ($dhlPreferredDay) {
-                $arrives = $arrives && $this->addDeliveryDays($dhl, $day, 2) <= $target;
-            }
-            if ($latest === null && $arrives) {
-                $latest = $day;
-            }
-            if (!$isWish) {
-                if ($latest !== null) {
-                    break;
+            if ($latest === null) {
+                if ($this->addDeliveryDays($delivery, $day, $lead) <= $target) {
+                    $latest = $day;
+                    if (!$dhlPreferredDay) {
+                        break;
+                    }
                 }
                 continue;
             }
-            $tooEarly = $dhlPreferredDay
-                ? $this->addDeliveryDays($dhl, $day, 6) < $target
-                : $this->addDeliveryDays($delivery, $day, $transit['min']) < $target;
-            if ($tooEarly) {
+            if ($this->addDeliveryDays($delivery, $day, 6) < $target) {
                 break;
             }
             $earliest = $day;
@@ -247,8 +239,12 @@ class DeliveryTimeService
         if ($latest === null) {
             return null;
         }
+        if ($dhlPreferredDay) {
+            // Der späteste Tag selbst liegt immer im Fenster, wenn er höchstens 6 Werktage vorher ist.
+            $earliest ??= $this->addDeliveryDays($delivery, $latest, 6) >= $target ? $latest : null;
+        }
 
-        return ['latest' => $latest, 'earliest' => $earliest !== null && $earliest <= $latest ? $earliest : null];
+        return ['latest' => $latest, 'earliest' => $earliest];
     }
 
     /**

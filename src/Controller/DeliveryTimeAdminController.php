@@ -121,7 +121,6 @@ class DeliveryTimeAdminController extends AbstractController
                 $row['shipping_method_id'],
                 ($methodFields[WebseDeliveryTime::FIELD_SHIPPING_USE_SHOPWARE] ?? false) === true,
                 new \DateTimeImmutable($target),
-                $wish !== null,
                 $dhl,
             );
         } catch (\Throwable) {

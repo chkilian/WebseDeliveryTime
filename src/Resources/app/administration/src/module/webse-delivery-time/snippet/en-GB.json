@@ -206,7 +206,6 @@
             "wishDateColumn": "Preferred date",
             "shipBy": "Ship by",
             "shipFrom": "Ship not before",
-            "shipFromWish": "(otherwise the parcel arrives before the preferred date)",
             "shipFromDhl": "(DHL preferred day: hand over 2 to 6 working days before)",
             "shipDue": {"today": "today", "overdue": "overdue"}
         },

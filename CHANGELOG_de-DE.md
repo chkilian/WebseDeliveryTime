@@ -22,8 +22,8 @@
   (dort änderbar, auch bei älteren Bestellungen). Einstellung „Wunschtermin ins DHL-Etikett übernehmen“,
   Standard an. Ohne Pickware DHL ohne Wirkung.
 - Bestellung → Lieferung: „Versand bis“ hervorgehoben (wie bei Amazon), aus dem spätesten Liefertermin bzw. dem
-  Wunschtermin zurückgerechnet (Transportzeit, Versandtage, Feiertage, Urlaub), rot wenn überfällig. Mit Wunschtermin
-  zusätzlich „Versand frühestens“, bei DHL-Wunschtag passend zur Einlieferung 2 bis 6 Werktage vorher.
+  Wunschtermin zurückgerechnet (Transportzeit, Versandtage, Feiertage, Urlaub), rot wenn überfällig. Mit DHL-Wunschtag
+  „Versand frühestens“ und „bis“ passend zur Einlieferung 2 bis 6 Werktage vorher.
 
 ## 0.1.0
 - Erste Version, Teil 1 (Administration): Einstellungsseite „Lieferzeit & Urlaub“ unter Einstellungen → Erweiterungen mit den Tabs

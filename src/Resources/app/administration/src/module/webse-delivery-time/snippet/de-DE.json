@@ -206,7 +206,6 @@
             "wishDateColumn": "Wunschtermin",
             "shipBy": "Versand bis",
             "shipFrom": "Versand frühestens",
-            "shipFromWish": "(sonst kommt das Paket vor dem Wunschtermin an)",
             "shipFromDhl": "(DHL-Wunschtag: Einlieferung 2 bis 6 Werktage vorher)",
             "shipDue": {"today": "heute", "overdue": "überfällig"}
         },
