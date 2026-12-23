@@ -90,9 +90,9 @@ class DeliveryTimeAdminController extends AbstractController
             return new JsonResponse(['latest' => null, 'earliest' => null]);
         }
 
-        $customFields = $this->json($row['custom_fields']);
-        $deliveryFields = $this->json($row['delivery_custom_fields']);
-        $methodFields = $this->json($row['method_custom_fields']);
+        $customFields = $this->decodeJson($row['custom_fields']);
+        $deliveryFields = $this->decodeJson($row['delivery_custom_fields']);
+        $methodFields = $this->decodeJson($row['method_custom_fields']);
 
         $pickwareDay = $this->day($customFields[WishDateSubscriber::PICKWARE_FIELD] ?? null);
         $wish = $this->day($customFields[WebseDeliveryTime::FIELD_WISH_DATE] ?? null) ?? $pickwareDay;
@@ -137,7 +137,7 @@ class DeliveryTimeAdminController extends AbstractController
     }
 
     /** @return array<string, mixed> */
-    private function json(mixed $value): array
+    private function decodeJson(mixed $value): array
     {
         $decoded = \is_string($value) ? json_decode($value, true) : null;
 
