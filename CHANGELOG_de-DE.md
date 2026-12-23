@@ -13,6 +13,7 @@
 - Alle Einstellungen auf der Plugin-Seite: Der Schalter „Lieferzeit berechnen“ je Versandart steht jetzt im Tab
   Transportzeit (Karte „Versandarten“). Die Versandart selbst zeigt nur noch den Hinweis mit Link. Gespeicherte
   Werte bleiben unverändert.
+- Bestellungen: Spalte „Wunschtermin“ (eigener Wunschliefertermin oder DHL-Wunschtag von Pickware), hervorgehoben.
 
 ## 0.1.0
 - Erste Version, Teil 1 (Administration): Einstellungsseite „Lieferzeit & Urlaub“ unter Einstellungen → Erweiterungen mit den Tabs

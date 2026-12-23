@@ -200,7 +200,8 @@
             "dhlPreferredDay": "DHL-Wunschtag",
             "deliveryDate": "Voraussichtliche Zustellung",
             "title": "Lieferung",
-            "productionShipping": "Versand nach Fertigung"
+            "productionShipping": "Versand nach Fertigung",
+            "wishDateColumn": "Wunschtermin"
         },
         "deliveryTimeList": {
             "hint": "Diese Lieferzeiten gelten als Produktzeit bis zum Versand. Transportzeit, Urlaub und Feiertage stellst du hier ein:",

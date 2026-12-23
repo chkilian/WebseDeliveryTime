@@ -200,7 +200,8 @@
             "dhlPreferredDay": "DHL preferred day",
             "deliveryDate": "Expected delivery",
             "title": "Delivery",
-            "productionShipping": "Shipping after production"
+            "productionShipping": "Shipping after production",
+            "wishDateColumn": "Preferred date"
         },
         "deliveryTimeList": {
             "hint": "These delivery times count as product time until shipping. Set transit time, vacation and holidays here:",

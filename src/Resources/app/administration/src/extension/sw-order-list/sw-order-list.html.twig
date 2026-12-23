@@ -1,0 +1,19 @@
+{% block sw_order_list_grid_columns_state %}
+    {% parent() %}
+
+    {% block sw_order_list_grid_columns_webse_wish_date %}
+    <template #column-webseWishDate="{ item }">
+        <sw-label
+            v-if="webseWishDate(item)"
+            size="small"
+            appearance="pill"
+            variant="warning"
+            :caps="false"
+            :ghost="false"
+        >
+            {{ webseFormatWishDate(webseWishDate(item)) }}
+        </sw-label>
+        <template v-else>—</template>
+    </template>
+    {% endblock %}
+{% endblock %}
