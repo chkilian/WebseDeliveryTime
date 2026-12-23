@@ -52,6 +52,14 @@ Shopware.Component.register('webse-delivery-transit-tab', {
             return this.repositoryFactory.create('shipping_method');
         },
 
+        /**
+         * Zusatzfelder der Versandart sind übersetzt. Der Schalter gilt für alle Sprachen, daher immer in
+         * der Standardsprache lesen und schreiben (andere Sprachen fallen auf sie zurück).
+         */
+        systemLanguageContext() {
+            return { ...Shopware.Context.api, languageId: Shopware.Context.api.systemLanguageId };
+        },
+
         shippingMethods() {
             return this.allMethods.filter((method) => method.customFields?.[FIELD_USE_SHOPWARE] !== true);
         },
@@ -161,7 +169,7 @@ Shopware.Component.register('webse-delivery-transit-tab', {
 
                 const [countries, methods, transits] = await Promise.all([
                     this.repositoryFactory.create('country').search(countryCriteria, Shopware.Context.api),
-                    this.shippingMethodRepository.search(methodCriteria, Shopware.Context.api),
+                    this.shippingMethodRepository.search(methodCriteria, this.systemLanguageContext),
                     this.loadAllTransits(),
                 ]);
 
@@ -380,7 +388,7 @@ Shopware.Component.register('webse-delivery-transit-tab', {
         async save() {
             const methods = this.allMethods.filter((method) => this.shippingMethodRepository.hasChanges(method));
             if (methods.length > 0) {
-                await this.shippingMethodRepository.saveAll(methods, Shopware.Context.api);
+                await this.shippingMethodRepository.saveAll(methods, this.systemLanguageContext);
             }
 
             const changed = [];
