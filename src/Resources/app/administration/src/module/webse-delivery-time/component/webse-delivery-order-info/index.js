@@ -8,12 +8,20 @@ import { formatDate } from '../../util/config';
 Shopware.Component.register('webse-delivery-order-info', {
     template,
 
+    inject: ['webseDeliveryTimeApiService'],
+
     props: {
         order: {
             type: Object,
             required: false,
             default: null,
         },
+    },
+
+    data() {
+        return {
+            shipping: { latest: null, earliest: null, dhlPreferredDay: false },
+        };
     },
 
     computed: {
@@ -96,12 +104,73 @@ Shopware.Component.register('webse-delivery-order-info', {
             return !to || to === from ? formatDate(from) : `${formatDate(from)} – ${formatDate(to)}`;
         },
 
+        /** Versand bis: Lieferung noch offen und der Tag ist heute oder vorbei. */
+        shippingDue() {
+            const state = this.delivery?.stateMachineState?.technicalName;
+            if (!this.shipping.latest || state !== 'open') {
+                return null;
+            }
+            const today = new Date();
+            const pad = (value) => String(value).padStart(2, '0');
+            const todayString = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+
+            if (this.shipping.latest < todayString) {
+                return 'overdue';
+            }
+
+            return this.shipping.latest === todayString ? 'today' : null;
+        },
+
         hasContent() {
-            return !!(this.wishDate || this.dhlPreferredDay || this.deliveryRange || this.productionRange);
+            return !!(this.wishDate || this.dhlPreferredDay || this.deliveryRange || this.productionRange || this.shipping.latest);
+        },
+    },
+
+    watch: {
+        'order.id': {
+            immediate: true,
+            handler() {
+                this.loadShipping();
+            },
         },
     },
 
     methods: {
         formatDate,
+
+        /** Mit Wochentag wie „Di., 05.01.2027“. */
+        formatDay(value) {
+            if (!value) {
+                return '–';
+            }
+            const [year, month, day] = String(value).substring(0, 10).split('-').map(Number);
+            try {
+                return new Date(year, month - 1, day).toLocaleDateString(this.$i18n?.locale || 'de-DE', {
+                    weekday: 'short',
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                });
+            } catch {
+                return formatDate(value);
+            }
+        },
+
+        async loadShipping() {
+            this.shipping = { latest: null, earliest: null, dhlPreferredDay: false };
+            if (!this.order?.id) {
+                return;
+            }
+            try {
+                const result = await this.webseDeliveryTimeApiService.shippingDay(this.order.id);
+                this.shipping = {
+                    latest: result?.latest ?? null,
+                    earliest: result?.latest && result?.earliest && result.earliest !== result.latest ? result.earliest : null,
+                    dhlPreferredDay: !!result?.dhlPreferredDay,
+                };
+            } catch {
+                // Ohne Versandtag bleibt der Block wie bisher.
+            }
+        },
     },
 });

@@ -21,6 +21,19 @@ class WebseDeliveryTimeApiService extends ApiService {
             })
             .then((response) => ApiService.handleResponse(response));
     }
+
+    /**
+     * Versandtag einer Bestellung (Bestellung → Lieferung).
+     *
+     * @returns {Promise<{ latest: ?string, earliest: ?string, wish: boolean, dhlPreferredDay: boolean }>}
+     */
+    shippingDay(orderId) {
+        return this.httpClient
+            .get(`${this.getApiBasePath()}/order/${orderId}/shipping-day`, {
+                headers: this.getBasicHeaders(),
+            })
+            .then((response) => ApiService.handleResponse(response));
+    }
 }
 
 Application.addServiceProvider('webseDeliveryTimeApiService', () => {

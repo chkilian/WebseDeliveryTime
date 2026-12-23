@@ -173,6 +173,85 @@ class DeliveryTimeService
     }
 
     /**
+     * Versandtag für eine Bestellung, vom Zieltermin zurückgerechnet (Bestellung in der Administration):
+     * - latest: spätester Versandtag, an dem das Paket auch mit der längsten Transportzeit bis zum Ziel ankommt;
+     * - earliest: nur mit Wunschtermin, frühester sinnvoller Versandtag. Ohne DHL-Wunschtag der Tag, ab dem das
+     *   Paket auch mit der kürzesten Transportzeit nicht vor dem Wunschtermin ankommt; mit DHL-Wunschtag
+     *   (DHL lagert ein) 6 Werktage vorher, und latest höchstens 2 Werktage vorher.
+     * Werktage für DHL: Montag bis Samstag ohne Feiertage im Lieferland. null, wenn keine Transportzeit hinterlegt ist.
+     *
+     * @return array{latest: \DateTimeImmutable, earliest: ?\DateTimeImmutable}|null
+     */
+    public function shippingWindow(
+        string $salesChannelId,
+        string $countryId,
+        ?string $stateId,
+        ?string $shippingMethodId,
+        bool $useShippingMethodTime,
+        \DateTimeImmutable $target,
+        bool $isWish,
+        bool $dhlPreferredDay,
+    ): ?array {
+        $settings = $this->settings($salesChannelId);
+        if ($useShippingMethodTime) {
+            $transit = ['min' => 0, 'max' => 0, 'saturday' => false];
+        } else {
+            $transit = $this->transit($countryId, $shippingMethodId);
+            if ($transit === null) {
+                return null;
+            }
+        }
+
+        $target = $target->setTime(0, 0);
+        $years = [(int) $target->format('Y') - 1, (int) $target->format('Y')];
+        $shipping = new WorkdayCalendar(
+            $settings['weekdays'],
+            $settings['warehouseCountryId'] !== null
+                ? $this->holidays($settings['warehouseCountryId'], $settings['warehouseStateId'], $years)
+                : [],
+            $this->vacations($salesChannelId),
+        );
+        $holidays = $this->holidays($countryId, $stateId, $years);
+        $delivery = new WorkdayCalendar($transit['saturday'] ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5], $holidays);
+        $dhl = new WorkdayCalendar([1, 2, 3, 4, 5, 6], $holidays);
+        $dhlPreferredDay = $dhlPreferredDay && $isWish;
+
+        $latest = null;
+        $earliest = null;
+        for ($day = $target, $i = 0; $i < 90; ++$i, $day = $day->modify('-1 day')) {
+            if (!$shipping->isOpen($day)) {
+                continue;
+            }
+            $arrives = $this->addDeliveryDays($delivery, $day, $transit['max']) <= $target;
+            if ($dhlPreferredDay) {
+                $arrives = $arrives && $this->addDeliveryDays($dhl, $day, 2) <= $target;
+            }
+            if ($latest === null && $arrives) {
+                $latest = $day;
+            }
+            if (!$isWish) {
+                if ($latest !== null) {
+                    break;
+                }
+                continue;
+            }
+            $tooEarly = $dhlPreferredDay
+                ? $this->addDeliveryDays($dhl, $day, 6) < $target
+                : $this->addDeliveryDays($delivery, $day, $transit['min']) < $target;
+            if ($tooEarly) {
+                break;
+            }
+            $earliest = $day;
+        }
+
+        if ($latest === null) {
+            return null;
+        }
+
+        return ['latest' => $latest, 'earliest' => $earliest !== null && $earliest <= $latest ? $earliest : null];
+    }
+
+    /**
      * Werktage (Mo–Fr ohne Feiertage im Lieferland) von heute bis $day, für „Lieferzeitraum: 6–9 Werktage“.
      */
     public function workdaysUntil(string $salesChannelId, string $countryId, ?string $stateId, \DateTimeImmutable $day, ?\DateTimeImmutable $now = null): int

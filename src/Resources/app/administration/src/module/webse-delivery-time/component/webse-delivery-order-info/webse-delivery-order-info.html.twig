@@ -21,9 +21,31 @@
     </mt-banner>
 
     <dl
-        v-if="deliveryRange || productionRange"
+        v-if="deliveryRange || productionRange || shipping.latest"
         class="webse-delivery-order-info__dates"
     >
+        <template v-if="shipping.latest">
+            <dt>{{ $t('webse-delivery-time.order.shipBy') }}</dt>
+            <dd
+                class="webse-delivery-order-info__ship-by"
+                :class="shippingDue ? `is--${shippingDue}` : ''"
+            >
+                {{ formatDay(shipping.latest) }}
+                <span
+                    v-if="shippingDue"
+                    class="webse-delivery-order-info__ship-due"
+                >({{ $t(`webse-delivery-time.order.shipDue.${shippingDue}`) }})</span>
+            </dd>
+        </template>
+        <template v-if="shipping.earliest">
+            <dt>{{ $t('webse-delivery-time.order.shipFrom') }}</dt>
+            <dd>
+                {{ formatDay(shipping.earliest) }}
+                <span class="webse-delivery-order-info__ship-hint">
+                    {{ $t(shipping.dhlPreferredDay ? 'webse-delivery-time.order.shipFromDhl' : 'webse-delivery-time.order.shipFromWish') }}
+                </span>
+            </dd>
+        </template>
         <template v-if="productionRange">
             <dt>{{ $t('webse-delivery-time.order.productionShipping') }}</dt>
             <dd>{{ productionRange }}</dd>

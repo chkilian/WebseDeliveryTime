@@ -84,3 +84,19 @@
 .webse-delivery-order-info__original {
     color: var(--color-gray-500, #758ca3);
 }
+
+// Bestellung: „Versand bis“ hervorgehoben wie bei Amazon, überfällig rot
+.webse-delivery-order-info__ship-by {
+    font-weight: 600;
+    color: var(--color-text-attention-default, #c45200);
+
+    &.is--overdue {
+        color: var(--color-text-critical-default, #de294c);
+    }
+}
+
+.webse-delivery-order-info__ship-hint,
+.webse-delivery-order-info__ship-due {
+    font-weight: 400;
+    color: var(--color-gray-500, #758ca3);
+}

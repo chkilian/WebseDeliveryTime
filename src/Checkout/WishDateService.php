@@ -182,6 +182,27 @@ class WishDateService
      * Versandart mit dem Wunschtag von Pickware DHL? Nur, wenn Pickware DHL aktiv ist, die Versandart den
      * Carrier DHL hat und dort der Wunschtag eingeschaltet ist (storefront_config.showPreferredDay).
      */
+    /**
+     * Versandart mit Carrier DHL in Pickware DHL (aktiv), unabhängig vom Wunschtag im Checkout. Dort kann der
+     * Wunschtag beim Etikett gebucht werden. Ohne Pickware false.
+     */
+    public function isPickwareDhlCarrier(string $shippingMethodId): bool
+    {
+        try {
+            if (!(bool) $this->connection->fetchOne('SELECT `active` FROM `plugin` WHERE `name` = :name', ['name' => 'PickwareDhl'])) {
+                return false;
+            }
+            $carrier = $this->connection->fetchOne(
+                'SELECT `carrier_technical_name` FROM `pickware_shipping_shipping_method_config` WHERE `shipping_method_id` = :id',
+                ['id' => Uuid::fromHexToBytes($shippingMethodId)],
+            );
+
+            return strtolower((string) $carrier) === 'dhl';
+        } catch (\Throwable) {
+            return false;
+        }
+    }
+
     public function isPickwareDhl(string $shippingMethodId): bool
     {
         if (isset($this->dhlMethods[$shippingMethodId])) {

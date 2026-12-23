@@ -203,7 +203,12 @@
             "deliveryDate": "Voraussichtliche Zustellung",
             "title": "Lieferung",
             "productionShipping": "Versand nach Fertigung",
-            "wishDateColumn": "Wunschtermin"
+            "wishDateColumn": "Wunschtermin",
+            "shipBy": "Versand bis",
+            "shipFrom": "Versand frühestens",
+            "shipFromWish": "(sonst kommt das Paket vor dem Wunschtermin an)",
+            "shipFromDhl": "(DHL-Wunschtag: Einlieferung 2 bis 6 Werktage vorher)",
+            "shipDue": {"today": "heute", "overdue": "überfällig"}
         },
         "deliveryTimeList": {
             "hint": "Diese Lieferzeiten gelten als Produktzeit bis zum Versand. Transportzeit, Urlaub und Feiertage stellst du hier ein:",

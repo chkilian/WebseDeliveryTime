@@ -21,6 +21,9 @@
 - Pickware DHL: the preferred date prefills the DHL preferred day in the "Create shipping label" window
   (editable there, also for older orders). Setting "Use preferred date for the DHL label", on by default.
   No effect without Pickware DHL.
+- Order → Delivery: "Ship by" highlighted (like Amazon), calculated back from the latest delivery date or the
+  preferred date (transit time, shipping days, holidays, vacation), red when overdue. With a preferred date also
+  "Ship not before", for DHL preferred day matching the hand-over 2 to 6 working days before.
 
 ## 0.1.0
 - First version, part 1 (administration): settings page "Delivery Time & Vacation" under Settings → Extensions with the tabs

@@ -133,7 +133,14 @@ return static function (ContainerConfigurator $configurator): void {
     // Admin-API
     $services->set(DeliveryTimeAdminController::class)
         ->public()
-        ->args([service(HolidayService::class), service(HolidayCalendar::class)])
+        ->args([
+            service(HolidayService::class),
+            service(HolidayCalendar::class),
+            service(DeliveryTimeService::class),
+            service(WishDateService::class),
+            service(Connection::class),
+            service(SystemConfigService::class),
+        ])
         ->call('setContainer', [service('service_container')])
         ->tag('controller.service_arguments');
 };
