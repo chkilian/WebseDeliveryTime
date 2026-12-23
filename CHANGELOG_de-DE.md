@@ -14,6 +14,7 @@
   Transportzeit (Karte „Versandarten“). Die Versandart selbst zeigt nur noch den Hinweis mit Link. Gespeicherte
   Werte bleiben unverändert.
 - Bestellungen: Spalte „Wunschtermin“ (eigener Wunschliefertermin oder DHL-Wunschtag von Pickware), hervorgehoben.
+- Mit Wunschtermin ist die voraussichtliche Zustellung der Bestellung der Wunschtermin (Bestellung, Mails, Dokumente).
 
 ## 0.1.0
 - Erste Version, Teil 1 (Administration): Einstellungsseite „Lieferzeit & Urlaub“ unter Einstellungen → Erweiterungen mit den Tabs

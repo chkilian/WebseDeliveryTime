@@ -14,6 +14,7 @@
   time tab ("Shipping methods" card). The shipping method itself only shows the hint with a link. Stored values
   stay unchanged.
 - Orders: column "Preferred date" (own preferred delivery date or Pickware DHL preferred day), highlighted.
+- With a preferred date, the expected delivery of the order is the preferred date (order, mails, documents).
 
 ## 0.1.0
 - First version, part 1 (administration): settings page "Delivery Time & Vacation" under Settings → Extensions with the tabs

@@ -5,13 +5,14 @@ namespace Webse\DeliveryTime\Checkout;
 use Shopware\Core\Checkout\Cart\Event\CheckoutOrderPlacedEvent;
 use Shopware\Core\Checkout\Cart\Order\CartConvertedEvent;
 use Shopware\Core\Checkout\Cart\SalesChannel\CartService;
+use Shopware\Core\Defaults;
 use Shopware\Storefront\Event\StorefrontRenderEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Webse\DeliveryTime\WebseDeliveryTime;
 
 /**
  * Wunschtermin in die Bestellung schreiben (Zusatzfeld webse_delivery_date, dasselbe Feld wie im
- * CheckoutEnhancer) und den Wunschtag von Pickware DHL auf mögliche Tage begrenzen:
+ * CheckoutEnhancer, und als voraussichtliche Zustellung der Lieferung) und den Wunschtag von Pickware DHL auf mögliche Tage begrenzen:
  * - im Formular „DHL Wunschpaket“ fallen Tage weg, an denen wir nicht liefern können (zu früh, Urlaub,
  *   Feiertage, Annahmeschluss); das Pickware-Template hat keine Blöcke, daher über StorefrontRenderEvent;
  * - beim Bestellen wird ein trotzdem gesetzter, unmöglicher Pickware-Wunschtag wieder entfernt.
@@ -52,6 +53,7 @@ class WishDateSubscriber implements EventSubscriberInterface
         if ($wish !== null) {
             $customFields[WebseDeliveryTime::FIELD_WISH_DATE] = $wish;
             $changed = true;
+            $converted = $this->deliverOnWishDate($converted, $wish);
         }
 
         $pickware = $customFields[self::PICKWARE_FIELD] ?? null;
@@ -67,6 +69,32 @@ class WishDateSubscriber implements EventSubscriberInterface
             $converted['customFields'] = $customFields;
             $event->setConvertedCart($converted);
         }
+    }
+
+    /**
+     * Mit Wunschtermin ist der Wunschtermin die voraussichtliche Zustellung der Lieferung: So nennen
+     * Bestellung, Mails und Dokumente denselben Tag. Der Wunschtermin liegt nie vor dem berechneten Termin.
+     *
+     * @param array<string, mixed> $converted
+     *
+     * @return array<string, mixed>
+     */
+    private function deliverOnWishDate(array $converted, string $wish): array
+    {
+        if (!\is_array($converted['deliveries'] ?? null)) {
+            return $converted;
+        }
+        $date = (new \DateTimeImmutable($wish))->setTime(0, 0)->format(Defaults::STORAGE_DATE_TIME_FORMAT);
+        foreach ($converted['deliveries'] as $key => $delivery) {
+            if (!\is_array($delivery)) {
+                continue;
+            }
+            $delivery['shippingDateEarliest'] = $date;
+            $delivery['shippingDateLatest'] = $date;
+            $converted['deliveries'][$key] = $delivery;
+        }
+
+        return $converted;
     }
 
     public function onOrderPlaced(CheckoutOrderPlacedEvent $event): void
