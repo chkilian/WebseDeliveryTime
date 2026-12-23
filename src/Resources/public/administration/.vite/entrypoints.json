@@ -3,11 +3,11 @@
   "entryPoints": {
     "webse-delivery-time": {
       "css": [
-        "/bundles/websedeliverytime/administration/assets/webse-delivery-time-D0Nc30rK.css"
+        "/bundles/websedeliverytime/administration/assets/webse-delivery-time-CNtOW_x7.css"
       ],
       "dynamic": [],
       "js": [
-        "/bundles/websedeliverytime/administration/assets/webse-delivery-time-DTt-4sXS.js"
+        "/bundles/websedeliverytime/administration/assets/webse-delivery-time-BMNFgkO2.js"
       ],
       "legacy": false,
       "preload": []
