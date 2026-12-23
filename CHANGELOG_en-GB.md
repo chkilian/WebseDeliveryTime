@@ -18,6 +18,9 @@
 - Order → Delivery: with a preferred date (also DHL preferred day) the originally calculated delivery is shown
   struck through, also for older orders. The DHL preferred day becomes the expected delivery like our own
   preferred date.
+- Pickware DHL: the preferred date prefills the DHL preferred day in the "Create shipping label" window
+  (editable there, also for older orders). Setting "Use preferred date for the DHL label", on by default.
+  No effect without Pickware DHL.
 
 ## 0.1.0
 - First version, part 1 (administration): settings page "Delivery Time & Vacation" under Settings → Extensions with the tabs

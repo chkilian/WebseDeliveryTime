@@ -163,7 +163,12 @@ Shopware.Component.register('webse-delivery-config-tab', {
         boolValue(name) {
             const value = this.values[name];
             if (value === null || value === undefined) {
-                return this.isChannel ? 'inherit' : 'false';
+                if (this.isChannel) {
+                    return 'inherit';
+                }
+
+                // Nie gespeichert: Standardwert aus util/config.js (wie in der config.xml)
+                return this.fields.find((field) => field.name === name)?.default ? 'true' : 'false';
             }
 
             return value ? 'true' : 'false';

@@ -130,6 +130,8 @@
             "wishDateEnabled": "Offer a preferred delivery date",
             "wishDateRequired": "Preferred delivery date is required",
             "wishDateDays": "Selectable days",
+            "wishDateDhlLabel": "Use preferred date for the DHL label (Pickware)",
+            "wishDateDhlLabelHelp": "Prefills the preferred day in Pickware DHL's \"Create shipping label\" window, editable there. DHL charges extra for the preferred day (01/2026: €0.99 net) and expects the parcel 2 to 6 working days before.",
             "noCutoff": "no cut-off",
             "noticeVariant": "Vacation notice colour",
             "variant": {

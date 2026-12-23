@@ -299,5 +299,14 @@
             <min>1</min>
             <defaultValue>14</defaultValue>
         </input-field>
+
+        <input-field type="bool">
+            <name>wishDateDhlLabel</name>
+            <label lang="de-DE">Wunschtermin ins DHL-Etikett übernehmen (Pickware)</label>
+            <label lang="en-GB">Use preferred date for the DHL label (Pickware)</label>
+            <helpText lang="de-DE">Belegt im Fenster „Versandetikett erstellen“ von Pickware DHL den Wunschtag vor, dort änderbar. DHL berechnet den Wunschtag extra und erwartet das Paket 2 bis 6 Werktage vorher.</helpText>
+            <helpText lang="en-GB">Prefills the preferred day in Pickware DHL's "Create shipping label" window, editable there. DHL charges extra for the preferred day and expects the parcel 2 to 6 working days before.</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
     </card>
 </config>

@@ -47,6 +47,7 @@ export const DISPLAY_FIELDS = [
     { name: 'wishDateEnabled', type: 'bool', group: 'wish' },
     { name: 'wishDateRequired', type: 'bool', group: 'wish' },
     { name: 'wishDateDays', type: 'int', group: 'wish' },
+    { name: 'wishDateDhlLabel', type: 'bool', group: 'wish', default: true },
 ];
 
 /**

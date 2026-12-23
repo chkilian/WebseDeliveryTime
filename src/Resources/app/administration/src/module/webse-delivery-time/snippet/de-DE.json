@@ -130,6 +130,8 @@
             "wishDateEnabled": "Wunschliefertermin anbieten",
             "wishDateRequired": "Wunschliefertermin ist Pflicht",
             "wishDateDays": "Auswählbare Tage",
+            "wishDateDhlLabel": "Wunschtermin ins DHL-Etikett übernehmen (Pickware)",
+            "wishDateDhlLabelHelp": "Belegt im Fenster „Versandetikett erstellen“ von Pickware DHL den Wunschtag vor, dort änderbar. DHL berechnet den Wunschtag extra (Stand 01/2026: 0,99 € netto) und erwartet das Paket 2 bis 6 Werktage vorher.",
             "noCutoff": "kein Annahmeschluss",
             "noticeVariant": "Farbe des Urlaubshinweises",
             "variant": {

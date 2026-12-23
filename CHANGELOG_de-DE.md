@@ -18,6 +18,9 @@
 - Bestellung → Lieferung: Mit Wunschtermin (auch DHL-Wunschtag) steht die ursprünglich berechnete Zustellung
   durchgestrichen da, auch bei älteren Bestellungen. Der DHL-Wunschtag wird wie der eigene Wunschtermin zur
   voraussichtlichen Zustellung.
+- Pickware DHL: Der Wunschtermin wird im Fenster „Versandetikett erstellen“ als DHL-Wunschtag vorbelegt
+  (dort änderbar, auch bei älteren Bestellungen). Einstellung „Wunschtermin ins DHL-Etikett übernehmen“,
+  Standard an. Ohne Pickware DHL ohne Wirkung.
 
 ## 0.1.0
 - Erste Version, Teil 1 (Administration): Einstellungsseite „Lieferzeit & Urlaub“ unter Einstellungen → Erweiterungen mit den Tabs

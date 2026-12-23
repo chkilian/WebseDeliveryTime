@@ -17,6 +17,7 @@ use Webse\DeliveryTime\Checkout\DeliveryDateProcessor;
 use Webse\DeliveryTime\Checkout\WishDateService;
 use Webse\DeliveryTime\Checkout\WishDateSubscriber;
 use Webse\DeliveryTime\Checkout\WishDateValidator;
+use Webse\DeliveryTime\Pickware\DhlLabelSubscriber;
 use Webse\DeliveryTime\Storefront\WishDateExtension;
 use Shopware\Core\Checkout\Cart\SalesChannel\CartService;
 use Webse\DeliveryTime\Service\DeliveryTimeService;
@@ -78,6 +79,10 @@ return static function (ContainerConfigurator $configurator): void {
         ]);
     $services->set(WishDateSubscriber::class)
         ->args([service(WishDateService::class), service(CartService::class)])
+        ->tag('kernel.event_subscriber');
+    // Pickware DHL (optional): Wunschtermin als Wunschtag im Fenster „Versandetikett erstellen“
+    $services->set(DhlLabelSubscriber::class)
+        ->args([service(Connection::class), service(SystemConfigService::class)])
         ->tag('kernel.event_subscriber');
     $services->set(WishDateValidator::class)
         ->args([service(WishDateService::class), service('request_stack')])
