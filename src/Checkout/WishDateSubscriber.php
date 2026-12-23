@@ -22,6 +22,10 @@ class WishDateSubscriber implements EventSubscriberInterface
     public const PICKWARE_VIEW = '@Storefront/storefront/pickware-dhl/preferred-delivery-form/preferred-delivery-form.html.twig';
     public const PICKWARE_FIELD = 'pickware_dhl_preferred_day';
 
+    /** Ursprünglich berechnete Zustellung (Y-m-d) an der Lieferung, die Administration zeigt sie durchgestrichen. */
+    public const FIELD_ORIGINAL_EARLIEST = 'webse_delivery_original_earliest';
+    public const FIELD_ORIGINAL_LATEST = 'webse_delivery_original_latest';
+
     /** Pickware prüft die Tage bis weit in die Zukunft, wir rechnen dafür entsprechend viele Tage. */
     private const PICKWARE_HORIZON = 60;
 
@@ -62,6 +66,10 @@ class WishDateSubscriber implements EventSubscriberInterface
             if ($allowed !== null && !isset($allowed[substr($pickware, 0, 10)])) {
                 unset($customFields[self::PICKWARE_FIELD]);
                 $changed = true;
+            } elseif ($wish === null && WishDateService::isDate(substr($pickware, 0, 10))) {
+                // DHL-Wunschtag von Pickware: wie der eigene Wunschtermin die voraussichtliche Zustellung.
+                $converted = $this->deliverOnWishDate($converted, substr($pickware, 0, 10));
+                $changed = true;
             }
         }
 
@@ -89,6 +97,10 @@ class WishDateSubscriber implements EventSubscriberInterface
             if (!\is_array($delivery)) {
                 continue;
             }
+            $deliveryFields = \is_array($delivery['customFields'] ?? null) ? $delivery['customFields'] : [];
+            $deliveryFields[self::FIELD_ORIGINAL_EARLIEST] = substr((string) ($delivery['shippingDateEarliest'] ?? ''), 0, 10) ?: null;
+            $deliveryFields[self::FIELD_ORIGINAL_LATEST] = substr((string) ($delivery['shippingDateLatest'] ?? ''), 0, 10) ?: null;
+            $delivery['customFields'] = $deliveryFields;
             $delivery['shippingDateEarliest'] = $date;
             $delivery['shippingDateLatest'] = $date;
             $converted['deliveries'][$key] = $delivery;

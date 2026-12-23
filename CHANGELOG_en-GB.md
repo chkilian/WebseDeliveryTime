@@ -15,6 +15,9 @@
   stay unchanged.
 - Orders: column "Preferred date" (own preferred delivery date or Pickware DHL preferred day), highlighted.
 - With a preferred date, the expected delivery of the order is the preferred date (order, mails, documents).
+- Order → Delivery: with a preferred date (also DHL preferred day) the originally calculated delivery is shown
+  struck through, also for older orders. The DHL preferred day becomes the expected delivery like our own
+  preferred date.
 
 ## 0.1.0
 - First version, part 1 (administration): settings page "Delivery Time & Vacation" under Settings → Extensions with the tabs

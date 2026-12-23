@@ -15,6 +15,9 @@
   Werte bleiben unverändert.
 - Bestellungen: Spalte „Wunschtermin“ (eigener Wunschliefertermin oder DHL-Wunschtag von Pickware), hervorgehoben.
 - Mit Wunschtermin ist die voraussichtliche Zustellung der Bestellung der Wunschtermin (Bestellung, Mails, Dokumente).
+- Bestellung → Lieferung: Mit Wunschtermin (auch DHL-Wunschtag) steht die ursprünglich berechnete Zustellung
+  durchgestrichen da, auch bei älteren Bestellungen. Der DHL-Wunschtag wird wie der eigene Wunschtermin zur
+  voraussichtlichen Zustellung.
 
 ## 0.1.0
 - Erste Version, Teil 1 (Administration): Einstellungsseite „Lieferzeit & Urlaub“ unter Einstellungen → Erweiterungen mit den Tabs

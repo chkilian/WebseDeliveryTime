@@ -48,6 +48,42 @@ Shopware.Component.register('webse-delivery-order-info', {
             return earliest === latest ? earliest : `${earliest} – ${latest}`;
         },
 
+        /**
+         * Mit Wunschtermin (eigener oder DHL-Wunschtag): der ursprünglich berechnete Zeitraum, durchgestrichen
+         * angezeigt. Neue Bestellungen merken ihn an der Lieferung, bei älteren ist er noch der Liefertermin.
+         */
+        originalRange() {
+            if (!(this.wishDate || this.dhlPreferredDay) || !this.delivery) {
+                return null;
+            }
+            const fields = this.delivery.customFields || {};
+            if (fields.webse_delivery_original_earliest) {
+                const earliest = formatDate(fields.webse_delivery_original_earliest);
+                const latest = formatDate(fields.webse_delivery_original_latest || fields.webse_delivery_original_earliest);
+
+                return earliest === latest ? earliest : `${earliest} – ${latest}`;
+            }
+
+            return this.deliveryRange;
+        },
+
+        /**
+         * Liefertermin neben dem durchgestrichenen Zeitraum nur, wenn er vom Wunschtermin abweicht
+         * (z. B. nach hinten geschoben, weil die Fertigung länger dauert).
+         */
+        currentRange() {
+            if (!this.originalRange) {
+                return this.deliveryRange;
+            }
+            const fields = this.delivery?.customFields || {};
+            if (!fields.webse_delivery_original_earliest) {
+                return null;
+            }
+            const wish = formatDate(this.wishDate || this.dhlPreferredDay);
+
+            return this.deliveryRange && this.deliveryRange !== wish ? this.deliveryRange : null;
+        },
+
         /** Produkte in Fertigung: geplanter Versand (ab Fertigungsende), gespeichert beim Bestellabschluss. */
         productionRange() {
             const fields = this.delivery?.customFields || {};

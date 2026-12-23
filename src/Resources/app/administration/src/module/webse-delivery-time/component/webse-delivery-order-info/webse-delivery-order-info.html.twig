@@ -30,7 +30,14 @@
         </template>
         <template v-if="deliveryRange">
             <dt>{{ $t('webse-delivery-time.order.deliveryDate') }}</dt>
-            <dd>{{ deliveryRange }}</dd>
+            <dd>
+                <s
+                    v-if="originalRange"
+                    class="webse-delivery-order-info__original"
+                >{{ originalRange }}</s>
+                <span v-if="originalRange && currentRange">&nbsp;</span>
+                <span v-if="currentRange">{{ currentRange }}</span>
+            </dd>
         </template>
     </dl>
 </div>

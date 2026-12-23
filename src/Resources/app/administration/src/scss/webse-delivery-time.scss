@@ -79,3 +79,8 @@
     background: var(--color-elevation-surface-raised, #fff);
     font-size: var(--font-size-xs, 14px);
 }
+
+// Bestellung: ursprünglich berechnete Zustellung, durch den Wunschtermin ersetzt
+.webse-delivery-order-info__original {
+    color: var(--color-gray-500, #758ca3);
+}
