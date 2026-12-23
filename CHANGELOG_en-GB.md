@@ -10,6 +10,9 @@
   "DHL Wunschpaket" form no longer offers days we cannot deliver on; an impossible preferred day set anyway is
   removed when ordering.
 - "Configure" in Extensions opens the "Lieferzeit & Urlaub" page instead of the default configuration.
+- All settings on the plugin page: the "calculate delivery time" switch per shipping method is now in the Transit
+  time tab ("Shipping methods" card). The shipping method itself only shows the hint with a link. Stored values
+  stay unchanged.
 
 ## 0.1.0
 - First version, part 1 (administration): settings page "Delivery Time & Vacation" under Settings → Extensions with the tabs

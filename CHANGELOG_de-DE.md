@@ -10,6 +10,9 @@
   Formular „DHL Wunschpaket“ fallen Tage weg, an denen wir nicht liefern können; ein trotzdem gesetzter
   unmöglicher Wunschtag wird beim Bestellen entfernt.
 - „Konfigurieren“ unter Erweiterungen öffnet die Seite „Lieferzeit & Urlaub“ statt der Standard-Konfiguration.
+- Alle Einstellungen auf der Plugin-Seite: Der Schalter „Lieferzeit berechnen“ je Versandart steht jetzt im Tab
+  Transportzeit (Karte „Versandarten“). Die Versandart selbst zeigt nur noch den Hinweis mit Link. Gespeicherte
+  Werte bleiben unverändert.
 
 ## 0.1.0
 - Erste Version, Teil 1 (Administration): Einstellungsseite „Lieferzeit & Urlaub“ unter Einstellungen → Erweiterungen mit den Tabs

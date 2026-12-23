@@ -12,16 +12,6 @@
         </router-link>
     </mt-banner>
 
-    <mt-switch
-        v-if="shippingMethod"
-        v-model="webseUsePluginDeliveryTime"
-        class="webse-delivery-shipping-hint__switch"
-        :label="$t('webse-delivery-time.shippingMethod.usePlugin')"
-        :help-text="$t('webse-delivery-time.shippingMethod.usePluginHelp')"
-        :disabled="!acl.can('shipping.editor') || undefined"
-        bordered
-    />
-
     <sw-entity-single-select
         v-model:value="shippingMethod.deliveryTimeId"
         name="sw-field--shippingMethod-deliveryTimeId"

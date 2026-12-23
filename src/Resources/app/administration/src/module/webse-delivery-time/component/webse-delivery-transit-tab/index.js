@@ -10,6 +10,8 @@ const FIELD_USE_SHOPWARE = 'webse_delivery_use_shopware';
  * Samstagszustellung. „Alle Versandarten“ ist der Standard je Land. Bei einer
  * einzelnen Versandart überschreiben gefüllte Felder diesen Standard, leere
  * Felder übernehmen ihn. Versandarten mit Shopware-Lieferzeit stehen nicht in der Auswahl.
+ * Darüber die Karte „Versandarten“: je aktiver Versandart der Schalter, ob die Lieferzeit aus dem Plugin
+ * kommt oder die Shopware-Lieferzeit gilt (Zusatzfeld webse_delivery_use_shopware der Versandart).
  * Gespeichert wird über „Speichern“ der Seite.
  */
 Shopware.Component.register('webse-delivery-transit-tab', {
@@ -31,8 +33,7 @@ Shopware.Component.register('webse-delivery-transit-tab', {
             showInactive: false,
             search: '',
             countries: [],
-            shippingMethods: [],
-            shopwareMethods: [],
+            allMethods: [],
             methodKey: DEFAULT_KEY,
             // { [methodKey]: { [countryId]: transit } }
             transits: {},
@@ -45,6 +46,18 @@ Shopware.Component.register('webse-delivery-transit-tab', {
     computed: {
         transitRepository() {
             return this.repositoryFactory.create('webse_delivery_transit');
+        },
+
+        shippingMethodRepository() {
+            return this.repositoryFactory.create('shipping_method');
+        },
+
+        shippingMethods() {
+            return this.allMethods.filter((method) => method.customFields?.[FIELD_USE_SHOPWARE] !== true);
+        },
+
+        shopwareMethods() {
+            return this.allMethods.filter((method) => method.customFields?.[FIELD_USE_SHOPWARE] === true);
         },
 
         isDefault() {
@@ -148,14 +161,12 @@ Shopware.Component.register('webse-delivery-transit-tab', {
 
                 const [countries, methods, transits] = await Promise.all([
                     this.repositoryFactory.create('country').search(countryCriteria, Shopware.Context.api),
-                    this.repositoryFactory.create('shipping_method').search(methodCriteria, Shopware.Context.api),
+                    this.shippingMethodRepository.search(methodCriteria, Shopware.Context.api),
                     this.loadAllTransits(),
                 ]);
 
                 this.countries = Array.from(countries);
-                const allMethods = Array.from(methods);
-                this.shippingMethods = allMethods.filter((method) => method.customFields?.[FIELD_USE_SHOPWARE] !== true);
-                this.shopwareMethods = allMethods.filter((method) => method.customFields?.[FIELD_USE_SHOPWARE] === true);
+                this.allMethods = Array.from(methods);
 
                 const map = {};
                 Array.from(transits).forEach((transit) => {
@@ -218,6 +229,27 @@ Shopware.Component.register('webse-delivery-transit-tab', {
                 current[country.id] = transit;
             });
             this.transits = { ...this.transits, [key]: current };
+        },
+
+        usesPlugin(method) {
+            return method.customFields?.[FIELD_USE_SHOPWARE] !== true;
+        },
+
+        /**
+         * Schalter „Lieferzeit berechnen“ je Versandart. Aus: Shopware-Lieferzeit der Versandart (z. B. Abholung).
+         */
+        setUsesPlugin(method, value) {
+            method.customFields = {
+                ...(method.customFields ?? {}),
+                [FIELD_USE_SHOPWARE]: !value,
+            };
+            if (!value && this.methodKey === method.id) {
+                this.onChangeMethod(DEFAULT_KEY);
+            }
+        },
+
+        methodName(method) {
+            return method.translated?.name || method.name;
         },
 
         onChangeMethod(value) {
@@ -346,6 +378,11 @@ Shopware.Component.register('webse-delivery-transit-tab', {
         },
 
         async save() {
+            const methods = this.allMethods.filter((method) => this.shippingMethodRepository.hasChanges(method));
+            if (methods.length > 0) {
+                await this.shippingMethodRepository.saveAll(methods, Shopware.Context.api);
+            }
+
             const changed = [];
             const removed = [];
 
@@ -367,6 +404,10 @@ Shopware.Component.register('webse-delivery-transit-tab', {
             });
 
             if (changed.length === 0 && removed.length === 0) {
+                if (methods.length > 0) {
+                    await this.load();
+                }
+
                 return;
             }
 

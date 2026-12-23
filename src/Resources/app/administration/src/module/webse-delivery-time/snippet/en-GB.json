@@ -72,7 +72,11 @@
             "bulkReset": "Reset to default",
             "standard": "Country default",
             "standardValue": "Default ({value})",
-            "saturdayLong": "Saturday delivery"
+            "saturdayLong": "Saturday delivery",
+            "methodsTitle": "Shipping methods",
+            "methodsHelp": "On: delivery time from product time plus transit time per country. Off: the Shopware delivery time of the shipping method, e.g. for pickup.",
+            "methodPlugin": "Product time plus transit time per country",
+            "methodShopware": "Shopware delivery time of the shipping method"
         },
         "holiday": {
             "title": "Public holidays",
@@ -174,7 +178,7 @@
         },
         "shippingMethod": {
             "hint": "The delivery time comes from \"Delivery Time & Vacation\": product time (the product delivery time) plus transit time per country and shipping method. The delivery time field below is not used.",
-            "link": "Open Delivery Time & Vacation",
+            "link": "Change in Delivery Time & Vacation → Transit time",
             "fieldHelp": "Shopware requires a delivery time per shipping method. While \"Delivery Time & Vacation\" is active, it is not used.",
             "hintShopware": "This shipping method uses the Shopware delivery time below. Weekends, holidays and vacation from \"Delivery Time & Vacation\" still apply.",
             "usePlugin": "Calculate delivery time with \"Delivery Time & Vacation\"",

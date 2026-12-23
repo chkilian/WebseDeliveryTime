@@ -1,5 +1,27 @@
 {% block webse_delivery_transit_tab %}
 <div class="webse-delivery-transit-tab">
+    {% block webse_delivery_transit_methods %}
+    <mt-card
+        position-identifier="webse-delivery-transit-methods"
+        :title="$t('webse-delivery-time.transit.methodsTitle')"
+        :subtitle="$t('webse-delivery-time.transit.methodsHelp')"
+        :is-loading="isLoading"
+    >
+        <div class="webse-delivery-transit-tab__methods">
+            <mt-switch
+                v-for="method in allMethods"
+                :key="method.id"
+                :model-value="usesPlugin(method)"
+                :label="methodName(method)"
+                :help-text="usesPlugin(method) ? $t('webse-delivery-time.transit.methodPlugin') : $t('webse-delivery-time.transit.methodShopware')"
+                :disabled="!canEdit || undefined"
+                bordered
+                @update:model-value="setUsesPlugin(method, $event)"
+            />
+        </div>
+    </mt-card>
+    {% endblock %}
+
     {% block webse_delivery_transit_countries %}
     <mt-card
         position-identifier="webse-delivery-transit"

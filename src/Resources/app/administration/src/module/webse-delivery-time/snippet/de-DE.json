@@ -72,7 +72,11 @@
             "bulkReset": "Auf Standard zurücksetzen",
             "standard": "Standard des Landes",
             "standardValue": "Standard ({value})",
-            "saturdayLong": "Zustellung samstags"
+            "saturdayLong": "Zustellung samstags",
+            "methodsTitle": "Versandarten",
+            "methodsHelp": "Ein: Lieferzeit aus Produktzeit plus Transportzeit je Land. Aus: Shopware-Lieferzeit der Versandart, z. B. bei Abholung im Lager.",
+            "methodPlugin": "Produktzeit plus Transportzeit je Land",
+            "methodShopware": "Shopware-Lieferzeit der Versandart"
         },
         "holiday": {
             "title": "Feiertage",
@@ -174,7 +178,7 @@
         },
         "shippingMethod": {
             "hint": "Die Lieferzeit kommt aus „Lieferzeit & Urlaub“: Produktzeit (Lieferzeit des Produkts) plus Transportzeit je Land und Versandart. Das Feld Lieferzeit unten wird nicht gerechnet.",
-            "link": "Zu Lieferzeit & Urlaub",
+            "link": "Umstellen unter Lieferzeit & Urlaub → Transportzeit",
             "fieldHelp": "Shopware verlangt eine Lieferzeit je Versandart. Solange „Lieferzeit & Urlaub“ aktiv ist, wird sie nicht genutzt.",
             "hintShopware": "Diese Versandart nutzt die Shopware-Lieferzeit unten. Wochenenden, Feiertage und Urlaub aus „Lieferzeit & Urlaub“ zählen trotzdem.",
             "usePlugin": "Lieferzeit aus „Lieferzeit & Urlaub“ berechnen",
